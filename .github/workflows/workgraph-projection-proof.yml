@@ -36,3 +36,4 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/projection_test.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/workgraph/projection_authority.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/projection_authority_test.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/projection_realtime_test.sql
