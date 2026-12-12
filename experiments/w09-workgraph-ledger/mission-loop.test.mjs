@@ -22,7 +22,7 @@ const worker = ['-e',
 const independent = ['-c',
   'import hashlib,pathlib,sys;print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest(),end="")'];
 
-test('real local subprocess and verifier close one disposable WorkGraph mission', async () => {
+test('real local subprocess and verifier close disposable WorkGraph missions', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'aspace-v6-w09-loop-'));
   const listen = createServer();
   await new Promise((ok,err) => listen.listen(0,'127.0.0.1',ok).on('error',err));
@@ -87,6 +87,70 @@ test('real local subprocess and verifier close one disposable WorkGraph mission'
     assert.equal(await value('select count(*)::int r from aspace_v6.mission_receipt where mission_id=$1',[mission]),1);
     assert.deepEqual(await value("select array_agg(new_state order by id) r from aspace_v6.mission_event where mission_id=$1 and event_type='state_changed'",[mission]),['ready','running','done']);
     assert.equal(await value('select evidence_sha256 r from aspace_v6.mission_receipt where mission_id=$1',[mission]),digest);
+    await t.test('bounded batch resumes after a lost database session without repeating work', async t => {
+      const began = performance.now();
+      const jobs = new Map();
+      let launches = 0;
+      async function reserve(id) {
+        await q("insert into aspace_v6.mission(id,front_id,title,owner_agent,wave,acceptance) values ($1,'V6-W09','Batch lab check','dot',0,'Pinned file hash')",[id]);
+        await q("update aspace_v6.mission set state='ready' where id=$1",[id]);
+        const event = await value("select id::text r from aspace_v6.mission_event where mission_id=$1 and new_state='ready'",[id]);
+        await q("insert into w09_lab.source_event select id,event_type,new_state from aspace_v6.mission_event where id=$1",[event]);
+        assert.equal(await roleCall('w09_lab_dispatcher',reserveSql,[event,repo,head]),'accepted');
+        await q("update aspace_v6.mission set state='running' where id=$1",[id]);
+        return event;
+      }
+      async function close(id, event) {
+        await q('begin');
+        try {
+          const state = await value("select state r from aspace_v6.mission where id=$1 for update",[id]);
+          if (state === 'done') { await q('commit'); return false; }
+          assert.equal(state,'running');
+          assert.equal((await q(`insert into aspace_v6.mission_receipt(mission_id,evidence_url,evidence_sha256,verified_by)
+            select $1,$2,a.evidence_sha256,'ci' from w09_lab.admission a
+            join aspace_v6.mission_event e on e.id=a.event_id and e.mission_id=$1
+            where a.event_id=$3 and a.approved_head=$4 and a.provider_run is not null`,
+            [id,evidence,event,head])).rowCount,1);
+          assert.equal((await q("update aspace_v6.mission set state='done' where id=$1 and state='running'",[id])).rowCount,1);
+          await q('commit');
+          return true;
+        } catch(e) { await q('rollback'); throw e; }
+      }
+      // At most two worker/verifier pairs at a time. No hosted jobs or credentials.
+      for (let wave=0; wave<5; wave++) {
+        const pair=[];
+        for (let i=0;i<2;i++) {
+          const id='V6-W09-M'+(80+wave*2+i);
+          const event=await reserve(id);
+          jobs.set(id,event);
+          pair.push([id,event]);
+        }
+        const verifiedPair=await Promise.all(pair.map(async ([id,event])=>{
+          launches++;
+          const [a,b]=await Promise.all([run(process.execPath,[...worker,migration],opts),
+            run('python3',[...independent,migration],opts)]);
+          return [id,event,checked(a.stdout,b.stdout)];
+        }));
+        for (const [,event,bytes] of verifiedPair)
+          assert.equal(await roleCall('w09_lab_verified_ci',proofSql,[event,repo,head,100+Number(event),bytes]),'recorded');
+        for (const [id,event] of pair) if (id !== 'V6-W09-M89') assert.equal(await close(id,event),true);
+      }
+      const last='V6-W09-M89', event=jobs.get(last);
+      // Simulate exit after a durable proof but before committing the mission receipt.
+      await q('begin');
+      assert.equal((await q("insert into aspace_v6.mission_receipt(mission_id,evidence_url,evidence_sha256,verified_by) values($1,$2,$3,'ci')",[last,evidence,digest])).rowCount,1);
+      await c.end(); c=undefined;
+      c=server.getPgClient(); await c.connect();
+      assert.equal(await value("select count(*)::int r from aspace_v6.mission_receipt where mission_id=$1",[last]),0);
+      assert.equal(await value("select evidence_sha256 r from w09_lab.admission where event_id=$1",[event]),digest);
+      assert.equal(await close(last,event),true);
+      for (const [id,event] of jobs) assert.equal(await close(id,event),false);
+      assert.equal(launches,10);
+      assert.equal(await value("select count(*)::int r from aspace_v6.mission where id=any($1::text[]) and state='done'",[[...jobs.keys()]]),10);
+      assert.equal(await value("select count(*)::int r from aspace_v6.mission_receipt where mission_id=any($1::text[])",[[...jobs.keys()]]),10);
+      t.diagnostic(JSON.stringify({missions:10,verified:10,receipts:10,replayedWorkers:0,
+        maxWorkerPairs:2,wallMs:Math.round(performance.now()-began),scope:'local pinned-byte fixture; excludes setup'}));
+    });
   } finally {
     if(c)await c.end();
     if(running)await server.stop();
