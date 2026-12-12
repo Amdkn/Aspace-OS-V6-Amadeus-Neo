@@ -1,0 +1,41 @@
+name: V6 release-engine isolated canary
+on:
+  pull_request_target:
+    branches: [release-canary]
+    types: [labeled]
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+concurrency:
+  group: v6-release-canary-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  merge-canary:
+    if: github.event.label.name == 'type:preuve' && github.event.sender.login == 'Amdkn'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The target revision is trusted; never run code from the PR.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Verify CI and write receipt
+        run: python3 .github/release-engine/canary.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v6-premerge-receipt
+          path: v6-premerge-receipt.json
+          if-no-files-found: error
+      - name: Reconcile receipt and merge the exact canary revision
+        run: python3 .github/release-engine/canary.py merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v6-postmerge-receipt
+          path: v6-postmerge-receipt.json
+          if-no-files-found: error
