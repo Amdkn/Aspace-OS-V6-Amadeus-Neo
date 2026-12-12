@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -151,6 +151,43 @@ test('real local subprocess and verifier close disposable WorkGraph missions', a
       t.diagnostic(JSON.stringify({missions:10,verified:10,receipts:10,replayedWorkers:0,
         maxWorkerPairs:2,wallMs:Math.round(performance.now()-began),scope:'local pinned-byte fixture; excludes setup'}));
     });
+
+    if (process.env.W09_VERIFY_PUBLIC_CI === '1') {
+      await t.test('read-only public GitHub evidence closes a disposable verification mission', async t => {
+        const [repoId, runId, expectedHead] =
+          [1493262659,48991941857,'015dc6a4e69093278db23a9a90f97ead8ce85077'];
+        const workerPath = fileURLToPath(new URL('./verify_workgraph_ci.py',import.meta.url));
+        const provider = JSON.parse((await run('python3',[workerPath],
+          {cwd:dir,timeout:20000,maxBuffer:4096})).stdout);
+        assert.deepEqual(provider.fields, ['aspace.v6.public-workgraph-ci.v1',repoId,17,
+          450668511,runId,1,150688284133,13,expectedHead,'success']);
+        assert.equal(createHash('sha256').update(JSON.stringify(provider.fields)).digest('hex'),provider.sha256);
+        assert.equal(provider.altered_metadata_refused,6);
+        const id='V6-W09-M97', url='https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/actions/runs/'+runId;
+        await q("insert into aspace_v6.mission(id,front_id,title,owner_agent,wave,acceptance) values ($1,'V6-W09','Verify pinned public CI evidence','dot',0,'Verified exact run, attempt and job step')",[id]);
+        await q("update aspace_v6.mission set state='ready' where id=$1",[id]);
+        const event=await value("select id::text r from aspace_v6.mission_event where mission_id=$1 and new_state='ready'",[id]);
+        await q("insert into w09_lab.source_event select id,event_type,new_state from aspace_v6.mission_event where id=$1",[event]);
+        assert.equal(await roleCall('w09_lab_dispatcher',reserveSql,[event,repoId,expectedHead]),'accepted');
+        await q("update aspace_v6.mission set state='running' where id=$1",[id]);
+        const argumentsForProof=[event,repoId,expectedHead,runId,provider.sha256];
+        assert.equal(await roleCall('w09_lab_verified_ci',proofSql,[event,repoId,head,runId,provider.sha256]),'stale');
+        assert.equal(await roleCall('w09_lab_verified_ci',proofSql,argumentsForProof),'recorded');
+        await q('begin');
+        try {
+          assert.equal((await q(`insert into aspace_v6.mission_receipt(mission_id,evidence_url,evidence_sha256,verified_by)
+            select $1,$2,evidence_sha256,'ci' from w09_lab.admission
+            where event_id=$3 and approved_head=$4 and provider_run=$5`,[id,url,event,expectedHead,runId])).rowCount,1);
+          assert.equal((await q("update aspace_v6.mission set state='done' where id=$1 and state='running'",[id])).rowCount,1);
+          await q('commit');
+        } catch(e) { await q('rollback'); throw e; }
+        assert.equal(await roleCall('w09_lab_verified_ci',proofSql,argumentsForProof),'duplicate');
+        assert.equal(await value("select count(*)::int r from aspace_v6.mission_receipt where mission_id=$1",[id]),1);
+        assert.equal(await value("select state r from aspace_v6.mission where id=$1",[id]),'done');
+        t.diagnostic(JSON.stringify({providerRun:runId,sha256:provider.sha256,
+          receipts:1,alteredMetadataRefused:6,scope:'external evidence read; local verification mission only'}));
+      });
+    }
   } finally {
     if(c)await c.end();
     if(running)await server.stop();
