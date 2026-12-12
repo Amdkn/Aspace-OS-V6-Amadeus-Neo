@@ -1,0 +1,1 @@
+W01-M01 isolated merge canary. This file has no runtime effects.
