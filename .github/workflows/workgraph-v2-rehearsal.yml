@@ -65,3 +65,9 @@ jobs:
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_missions.sql
           psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/outbox_test.sql
+      - name: Rehearse additive SAGA-001 catalogue
+        working-directory: experiments/saga001-catalogue
+        timeout-minutes: 2
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
