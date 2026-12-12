@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 REPO = "Amdkn/Aspace-OS-V6-Amadeus-Neo"
 BASE = "release-canary"
-PREFIX = "release-canary/"
+PREFIX = "canary/v6-release-"
 CANARY_FILE = "release-canary/receipt-canary.txt"
 LABEL = "type:preuve"
 CHECKS = {
