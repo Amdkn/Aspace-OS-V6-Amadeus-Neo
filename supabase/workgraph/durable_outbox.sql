@@ -41,7 +41,7 @@ BEGIN
     END IF;
   END LOOP;
 
-  FOR message IN SELECT q.msg_id,q.message FROM pgmq.read('v6_missions',30,batch,NULL::jsonb) AS q
+  FOR message IN SELECT q.msg_id,q.message FROM pgmq.read('v6_missions',30,batch,'{}'::jsonb) AS q
   LOOP
     SELECT event_id INTO e FROM aspace_v6.mission_event_delivery
       WHERE msg_id=message.msg_id AND event_id::text=message.message->>'event_id'
@@ -57,7 +57,7 @@ BEGIN
       IF FOUND THEN consumed := consumed + 1; END IF;
     END IF;
     -- Archive and the durable receipt commit in the same transaction.
-    IF NOT pgmq.archive('v6_missions',message.msg_id) THEN
+    IF pgmq.archive('v6_missions',message.msg_id) IS DISTINCT FROM true THEN
       RAISE EXCEPTION 'could not confirm archive for queue message %',message.msg_id;
     END IF;
   END LOOP;
