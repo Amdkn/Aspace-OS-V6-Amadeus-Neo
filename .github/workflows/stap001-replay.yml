@@ -42,3 +42,27 @@ jobs:
           END;
           $verify$;
           SQL
+          # Frozen catalog signatures match the independent Supabase V6 metadata readback.
+          # This job needs no production credential and never reads production data.
+          psql -X -v ON_ERROR_STOP=1 -At -h 127.0.0.1 -U postgres -d postgres <<'PARITY' > actual-stap-schema.txt
+          WITH targets(schema_name, relation_name) AS (
+           VALUES ('aspace_v6','asset'),('aspace_v6','observation'),('aspace_v6','coverage'),('aspace_v6','graph_node'),('aspace_v6','asset_relation'),('aspace_v6','stap_passport'),('aspace_semantic','approved_entity')
+          ), rel AS (
+           SELECT n.nspname AS ns, c.relname AS name, c.oid, c.relkind, c.relrowsecurity, c.relforcerowsecurity, c.relacl, c.relowner
+           FROM targets t JOIN pg_namespace n ON n.nspname=t.schema_name JOIN pg_class c ON c.relnamespace=n.oid AND c.relname=t.relation_name
+          ), entries(section, value) AS (
+           SELECT 'tables',jsonb_build_array(ns,name,relkind,relrowsecurity,relforcerowsecurity) FROM rel
+           UNION ALL SELECT 'columns',jsonb_build_array(ns,name,a.attnum,a.attname,format_type(a.atttypid,a.atttypmod),a.attnotnull,a.attidentity,a.attgenerated,pg_get_expr(d.adbin,d.adrelid)) FROM rel JOIN pg_attribute a ON a.attrelid=rel.oid LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum WHERE a.attnum>0 AND NOT a.attisdropped
+           UNION ALL SELECT 'constraints',jsonb_build_array(ns,name,c.conname,c.contype,pg_get_constraintdef(c.oid,false),c.convalidated,c.condeferrable,c.condeferred) FROM rel JOIN pg_constraint c ON c.conrelid=rel.oid
+           UNION ALL SELECT 'policies',jsonb_build_array(schemaname,tablename,policyname,permissive,roles,cmd,qual,with_check) FROM pg_policies p JOIN rel ON rel.ns=p.schemaname AND rel.name=p.tablename
+           UNION ALL SELECT 'non_owner_grants',jsonb_build_array(ns,name,CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee)::text END,a.privilege_type,a.is_grantable) FROM rel CROSS JOIN LATERAL aclexplode(coalesce(rel.relacl,acldefault('r',rel.relowner))) a WHERE a.grantee<>rel.relowner
+          ) SELECT section,count(*) AS entries,encode(sha256(convert_to(jsonb_agg(value ORDER BY value::text COLLATE "C")::text,'UTF8')),'hex') AS fingerprint FROM entries GROUP BY section ORDER BY section;
+          PARITY
+          cat <<'EXPECTED' > expected-stap-schema.txt
+          columns|46|2eb5d40cbae74ea4254c8ac30b1d16687e6241682d540a2d823e66a23e33521a
+          constraints|26|ac6eaf6486ed1a4ee2fa325f1777054de11988c5ad68be9b407e89850cc5edaf
+          non_owner_grants|13|2ac23a24f57b2738946944d357380398236e8235292ef58462c125ec647b42bf
+          policies|13|685e4fa820eefd7bab61b187fed0af653d966cc40a48f53f1e2f80296aa39eed
+          tables|7|e8a5032d5bc02bd8f90a53a4358d2615cd128c0bb4fbb5bf16a611e476c0eae8
+          EXPECTED
+          diff -u expected-stap-schema.txt actual-stap-schema.txt
