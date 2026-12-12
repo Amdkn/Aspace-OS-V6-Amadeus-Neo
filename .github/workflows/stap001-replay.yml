@@ -1,0 +1,44 @@
+name: V6 STAP-001 migration
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  stap001-replay:
+    name: STAP-001 reproducible migration
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify deployed bytes and replay on disposable Postgres
+        shell: bash
+        env:
+          PGPASSWORD: fixture-only
+        run: |
+          set -euo pipefail
+          migration=supabase/migrations/20261211222705_stap001_estate_foundation.sql
+          printf '%s  %s\n' d77d8f2909bf14e9bdbbdf4e5813a2b1ecca37ed0066aac7249c71e9e3910d9d "$migration" | sha256sum --check --strict
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -f "$migration"
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres <<'SQL'
+          DO $verify$
+          BEGIN
+            IF (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+                WHERE c.relkind='r' AND c.relrowsecurity AND
+                ((n.nspname='aspace_v6' AND c.relname IN ('asset','observation','coverage','graph_node','asset_relation','stap_passport'))
+                 OR (n.nspname='aspace_semantic' AND c.relname='approved_entity'))) <> 7 THEN
+              RAISE EXCEPTION 'Missing expected RLS-protected STAP-001 tables';
+            END IF;
+          END;
+          $verify$;
+          SQL
