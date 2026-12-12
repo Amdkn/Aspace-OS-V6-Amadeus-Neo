@@ -86,13 +86,43 @@ def prepare(event):
     checks = {wf: api(f"/actions/workflows/{wf}/runs?{parameters}")["workflow_runs"] for wf in CHECKS}
     return approve(event, pr, files, checks)
 
+def trigger_event(raw):
+    run_info = raw.get("workflow_run") or {}
+    ref = run_info.get("head_branch") or ""
+    head = run_info.get("head_sha") or ""
+    if (raw.get("action") != "completed" or run_info.get("event") != "pull_request" or
+        run_info.get("conclusion") != "success" or not ref.startswith(PREFIX) or
+        not re.fullmatch(r"[a-f0-9]{40}", head) or
+        (run_info.get("head_repository") or {}).get("full_name") != REPO):
+        reject("not an eligible source workflow")
+    prs = api("/pulls?" + urlencode({"base": BASE, "state": "open", "head": REPO.split("/")[0]+":"+ref}))
+    targets = [pr for pr in prs if pr.get("head", {}).get("sha") == head]
+    if len(targets) != 1:
+        reject("no open unique matching canary")
+    number = targets[0]["number"]
+    relevant = [e for e in api(f"/issues/{number}/events?per_page=100")
+                if e.get("event") in ("labeled","unlabeled") and (e.get("label") or {}).get("name") == LABEL]
+    last = max(relevant, key=lambda e: e["id"], default={})
+    if last.get("event") != "labeled":
+        reject("canary was not approved")
+    return {"action":"labeled","sender":last.get("actor") or {},"label":{"name":LABEL},
+            "pull_request":{"number":number,"head":{"sha":head}}}
+
 def run(mode):
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-    receipt = prepare(event)
+    raw = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    try:
+        receipt = prepare(trigger_event(raw))
+    except ValueError as error:
+        if mode == "prepare":
+            print("Hold:", error)
+            return
+        raise
     payload = (json.dumps(receipt, sort_keys=True, separators=(",", ":"))+"\n").encode()
     artifact = Path("v6-premerge-receipt.json")
     if mode == "prepare":
         artifact.write_bytes(payload)
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write("prepared=true\n")
         print("Receipt SHA-256:", hashlib.sha256(payload).hexdigest())
     elif mode == "merge":
         if artifact.read_bytes() != payload:
