@@ -9,7 +9,7 @@ CREATE TABLE aspace_v6.work_package (
 );
 
 CREATE FUNCTION aspace_v6.require_work_identity()
-RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $$
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $workgraph$
 BEGIN
   PERFORM 1 FROM aspace_v6.graph_node WHERE id = NEW.id AND graph = 'work';
   IF NOT FOUND THEN
@@ -17,7 +17,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$workgraph$;
 CREATE TRIGGER work_identity
 BEFORE INSERT OR UPDATE OF id ON aspace_v6.work_package
 FOR EACH ROW EXECUTE FUNCTION aspace_v6.require_work_identity();
@@ -38,7 +38,7 @@ CREATE TABLE aspace_v6.work_receipt (
 );
 
 CREATE FUNCTION aspace_v6.require_work_evidence()
-RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $$
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $workgraph$
 BEGIN
   PERFORM 1 FROM aspace_semantic.approved_entity WHERE id = NEW.evidence_id AND graph = 'evidence';
   IF NOT FOUND THEN
@@ -46,23 +46,23 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$workgraph$;
 CREATE TRIGGER work_receipt_evidence
 BEFORE INSERT OR UPDATE ON aspace_v6.work_receipt
 FOR EACH ROW EXECUTE FUNCTION aspace_v6.require_work_evidence();
 
 CREATE FUNCTION aspace_v6.keep_work_receipt()
-RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $workgraph$
 BEGIN
   RAISE EXCEPTION 'work receipts are append-only' USING ERRCODE = '23514';
 END;
-$;
+$workgraph$;
 CREATE TRIGGER work_receipt_append_only
 BEFORE UPDATE OR DELETE ON aspace_v6.work_receipt
 FOR EACH ROW EXECUTE FUNCTION aspace_v6.keep_work_receipt();
 
 CREATE FUNCTION aspace_v6.require_work_receipt()
-RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $$
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $workgraph$
 BEGIN
   IF NEW.state = 'capitalize' AND NOT EXISTS (
     SELECT 1 FROM aspace_v6.work_receipt AS r
@@ -73,7 +73,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$workgraph$;
 CREATE TRIGGER work_finish
 BEFORE INSERT OR UPDATE ON aspace_v6.work_package
 FOR EACH ROW EXECUTE FUNCTION aspace_v6.require_work_receipt();
