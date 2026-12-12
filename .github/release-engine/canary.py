@@ -1,4 +1,4 @@
-"""V6 release-engine canary. This pilot cannot merge main."""
+"""V6 release engine: isolated canary and owner-approved static docs on main."""
 import hashlib
 import json
 import os
@@ -14,6 +14,8 @@ BASE = "release-canary"
 PREFIX = "canary/v6-release-"
 CANARY_FILE = "release-canary/receipt-canary.txt"
 LABEL = "type:preuve"
+DOCS_PREFIX = "release/v6-docs-"
+DOCS_LABEL = "release:docs-approved"
 CHECKS = {
     "mission-receipt-proof.yml": "V6 mission receipt proof",
     "stap001-replay.yml": "V6 STAP-001 migration",
@@ -24,7 +26,28 @@ CHECKS = {
 def reject(reason):
     raise ValueError(reason)
 
-def approve(event, pr, files, checks):
+def target_for(ref, head):
+    if ref.startswith(PREFIX):
+        return BASE, LABEL
+    if ref == DOCS_PREFIX + head and re.fullmatch(r"[0-9a-f]{40}", head):
+        return "main", DOCS_LABEL
+    reject("not an allowed source branch")
+
+def verify_main_protection(rules):
+    if not any(r.get("type") == "pull_request" for r in rules):
+        reject("main has no active PR requirement")
+    expected = {"Mission receipt proof", "STAP-001 reproducible migration",
+                "WorkGraph V2 PostgreSQL 17", "Release canary policy"}
+    for r in rules:
+        if r.get("type") != "required_status_checks":
+            continue
+        p = r.get("parameters") or {}
+        pinned = {c.get("context") for c in p.get("required_status_checks", []) if c.get("integration_id") == 15368}
+        if expected <= pinned and p.get("strict_required_status_checks_policy") is True:
+            return True
+    reject("main CI is not strictly enforced by GitHub Actions")
+
+def approve(event, pr, files, checks, rules=()):
     """Return stable, exact-head proof from trusted GitHub API responses."""
     number = pr.get("number")
     h, b = pr.get("head", {}), pr.get("base", {})
@@ -32,20 +55,30 @@ def approve(event, pr, files, checks):
     head = h.get("sha", "")
     if actor != REPO.split("/")[0] or event.get("action") != "labeled":
         reject("canary must be labeled by owner")
-    if event.get("label", {}).get("name") != LABEL or not any(x.get("name") == LABEL for x in pr.get("labels", [])):
+    ref = h.get("ref") or ""
+    expected_base, label = target_for(ref, head)
+    if event.get("label", {}).get("name") != label or not any(x.get("name") == label for x in pr.get("labels", [])):
         reject("canary approval label absent")
     event_pr = event.get("pull_request", {})
     if number != event_pr.get("number") or head != event_pr.get("head", {}).get("sha"):
         reject("PR or approved revision changed")
     if pr.get("draft") or pr.get("state") != "open" or pr.get("mergeable") is not True:
         reject("PR not ready")
-    ref = h.get("ref") or ""
     if (h.get("repo") or {}).get("full_name") != REPO or (b.get("repo") or {}).get("full_name") != REPO:
         reject("wrong repository")
-    if b.get("ref") != BASE or not ref.startswith(PREFIX) or not re.fullmatch(r"[0-9a-f]{40}", head) or not re.fullmatch(r"[0-9a-f]{40}", b.get("sha", "")):
+    if b.get("ref") != expected_base or not re.fullmatch(r"[0-9a-f]{40}", head) or not re.fullmatch(r"[0-9a-f]{40}", b.get("sha", "")):
         reject("wrong target, source or revision")
-    if pr.get("changed_files") != 1 or len(files) != 1 or files[0].get("filename") != CANARY_FILE or files[0].get("status") != "added":
-        reject("pilot may only add its inert canary file")
+    if expected_base == BASE:
+        if pr.get("changed_files") != 1 or len(files) != 1 or files[0].get("filename") != CANARY_FILE or files[0].get("status") != "added":
+            reject("pilot may only add its inert canary file")
+    else:
+        verify_main_protection(rules)
+        if not 1 <= len(files) <= 3 or pr.get("changed_files") != len(files):
+            reject("unexpected docs file count")
+        for c in files:
+            if (c.get("status") not in ("added", "modified") or c.get("previous_filename") or
+                not re.fullmatch(r"docs/operations/[a-z0-9][a-z0-9-]{0,63}\.md", c.get("filename") or "")):
+                reject("only static operations docs can merge through this lane")
     proof = {}
     for file, name in CHECKS.items():
         candidates = [r for r in checks.get(file, []) if r.get("head_sha") == head and r.get("name") == name and r.get("event") == "pull_request" and r.get("head_branch") == ref and (r.get("head_repository") or {}).get("full_name") == REPO]
@@ -55,7 +88,8 @@ def approve(event, pr, files, checks):
         if newest.get("conclusion") != "success" or newest.get("status") != "completed":
             reject("latest run is not successful")
         proof[name] = newest["id"]
-    return {"schema": "aspace.v6.release-canary.v1", "repo": REPO, "number": number,
+    return {"schema": "aspace.v6.release-canary.v1" if expected_base == BASE else "aspace.v6.release-docs.v1",
+            "repo": REPO, "number": number, "base_ref": expected_base,
             "head_sha": head, "base_sha": b["sha"], "approval_actor": actor, "checks": proof}
 
 def api(path, method="GET", body=None):
@@ -78,34 +112,37 @@ def prepare(event):
     if type(number) is not int or number < 1:
         reject("invalid PR number")
     pr = api(f"/pulls/{number}")
-    # Enforce endpoint scope even if requested from an unexpected event.
-    if pr.get("base", {}).get("ref") != BASE:
-        reject("not the canary branch")
-    files = api(f"/pulls/{number}/files?per_page=2")
+    # Check the same target in both preparation and the step before merge.
+    base, _ = target_for(pr["head"]["ref"], pr["head"]["sha"])
+    if pr.get("base", {}).get("ref") != base:
+        reject("target mismatch")
+    rules = api("/rules/branches/main") if base == "main" else ()
+    files = api(f"/pulls/{number}/files?per_page=4")
     parameters = urlencode({"head_sha": pr["head"]["sha"], "event": "pull_request", "per_page": 20})
     checks = {wf: api(f"/actions/workflows/{wf}/runs?{parameters}")["workflow_runs"] for wf in CHECKS}
-    return approve(event, pr, files, checks)
+    return approve(event, pr, files, checks, rules)
 
 def trigger_event(raw):
     run_info = raw.get("workflow_run") or {}
     ref = run_info.get("head_branch") or ""
     head = run_info.get("head_sha") or ""
     if (raw.get("action") != "completed" or run_info.get("event") != "pull_request" or
-        run_info.get("conclusion") != "success" or not ref.startswith(PREFIX) or
+        run_info.get("conclusion") != "success" or
         not re.fullmatch(r"[a-f0-9]{40}", head) or
         (run_info.get("head_repository") or {}).get("full_name") != REPO):
         reject("not an eligible source workflow")
-    prs = api("/pulls?" + urlencode({"base": BASE, "state": "open", "head": REPO.split("/")[0]+":"+ref}))
+    target, label = target_for(ref, head)
+    prs = api("/pulls?" + urlencode({"base": target, "state": "open", "head": REPO.split("/")[0]+":"+ref}))
     targets = [pr for pr in prs if pr.get("head", {}).get("sha") == head]
     if len(targets) != 1:
         reject("no open unique matching canary")
     number = targets[0]["number"]
     relevant = [e for e in api(f"/issues/{number}/events?per_page=100")
-                if e.get("event") in ("labeled","unlabeled") and (e.get("label") or {}).get("name") == LABEL]
+                if e.get("event") in ("labeled","unlabeled") and (e.get("label") or {}).get("name") == label]
     last = max(relevant, key=lambda e: e["id"], default={})
     if last.get("event") != "labeled":
         reject("canary was not approved")
-    return {"action":"labeled","sender":last.get("actor") or {},"label":{"name":LABEL},
+    return {"action":"labeled","sender":last.get("actor") or {},"label":{"name":label},
             "pull_request":{"number":number,"head":{"sha":head}}}
 
 def run(mode):
@@ -129,7 +166,7 @@ def run(mode):
             reject("pre-merge receipt no longer matches current GitHub facts")
         result = api(f"/pulls/{receipt['number']}/merge", "PUT",
                      {"sha": receipt["head_sha"], "merge_method": "squash",
-                      "commit_title": "W01-M01: automated merge of isolated canary"})
+                      "commit_title": ("W01-M01: automated merge of isolated canary" if receipt["base_ref"] == BASE else "docs(v6): release owner-approved operations notes")})
         if result.get("merged") is not True or not re.fullmatch(r"[a-f0-9]{40}", result.get("sha") or ""):
             reject("GitHub did not confirm merge")
         Path("v6-postmerge-receipt.json").write_text(json.dumps({**receipt, "merge_sha": result["sha"], "premerge_sha256": hashlib.sha256(payload).hexdigest()},sort_keys=True)+"\n",encoding="utf-8")
@@ -148,8 +185,33 @@ class CanaryPolicy(unittest.TestCase):
         return approve(self.event,self.pr,self.files,self.checks)
     def test_accepts_exact_success(self):
         self.assertEqual(self.proof()["head_sha"],self.head)
-    def test_never_merges_main(self):
+    def test_canary_never_merges_main(self):
         self.pr["base"]["ref"]="main"
+        with self.assertRaises(ValueError): self.proof()
+    def docs_fixture(self):
+        ref = DOCS_PREFIX + self.head
+        self.pr["head"]["ref"] = ref
+        self.pr["base"]["ref"] = "main"
+        self.pr["labels"] = [{"name":DOCS_LABEL}]
+        self.event["label"]["name"] = DOCS_LABEL
+        self.files[0]["filename"] = "docs/operations/release-proof.md"
+        for rows in self.checks.values():
+            rows[0]["head_branch"] = ref
+        rules = [{"type":"pull_request"},{"type":"required_status_checks","parameters":{
+            "strict_required_status_checks_policy": True,
+            "required_status_checks":[{"context":n,"integration_id":15368} for n in
+               ("Mission receipt proof","STAP-001 reproducible migration","WorkGraph V2 PostgreSQL 17","Release canary policy")],
+        }}]
+        return rules
+    def test_accepts_only_approved_exact_docs_on_protected_main(self):
+        rules = self.docs_fixture()
+        self.assertEqual(approve(self.event,self.pr,self.files,self.checks,rules)["base_ref"],"main")
+        with self.assertRaises(ValueError): approve(self.event,self.pr,self.files,self.checks,[])
+        self.files[0]["filename"] = "api/health.js"
+        with self.assertRaises(ValueError): approve(self.event,self.pr,self.files,self.checks,rules)
+    def test_moved_docs_branch_needs_a_new_admission(self):
+        self.docs_fixture()
+        self.pr["head"]["sha"] = "e"*40
         with self.assertRaises(ValueError): self.proof()
     def test_denies_fork(self):
         self.pr["head"]["repo"]["full_name"]="Fork/test"
