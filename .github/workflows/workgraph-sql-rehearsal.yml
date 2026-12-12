@@ -1,0 +1,37 @@
+name: V6 Supabase WorkGraph rehearsal
+on:
+  push:
+    branches: [feat/workgraph-supabase]
+permissions:
+  contents: read
+jobs:
+  workgraph-sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay the pinned STAP foundation with synthetic data
+        shell: bash
+        env:
+          PGPASSWORD: fixture-only
+        run: |
+          fixture=$(mktemp)
+          curl --fail --silent --show-error --max-time 30 -o "$fixture" https://raw.githubusercontent.com/Amdkn/auto-ontology/3d984d4b325fab29243c46ebba6303aea2170a9b/aspace/stap001/001_estate.sql
+          printf '%s  %s\n' d77d8f2909bf14e9bdbbdf4e5813a2b1ecca37ed0066aac7249c71e9e3910d9d "$fixture" | sha256sum --check --strict
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -f "$fixture"
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -f supabase/workgraph/002_workgraph.sql
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -f supabase/workgraph/workgraph_test.sql
