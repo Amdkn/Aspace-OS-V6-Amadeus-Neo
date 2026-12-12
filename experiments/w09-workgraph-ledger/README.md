@@ -14,3 +14,13 @@ of prior authentication: a future adapter must verify provider identity,
 check all exact-head CI evidence, and be given only that role. Do not deploy
 this SQL directly; the source-event table substitutes synthetic fixtures
 for canonical WorkGraph events.
+
+### Pinned upstream PGMQ boundary
+
+Supply a checkout of PGMQ v1.5.1, commit `7fd411d8ffd53b5313039f59167124c861d46430`. The test verifies the exact SQL digest before loading the upstream standalone SQL into disposable PostgreSQL 17; it never fetches it, installs on Supabase, or invokes a remote worker.
+
+```sh
+W09_PGMQ_SQL=/absolute/path/to/pgmq-extension/sql/pgmq.sql node --test native-queue.test.mjs
+```
+
+The test exercises real send, visibility-read and archive, rollback, replay, and the handoff from consumed canonical events to one reservation. It rejects unbound queue messages and excludes held and stale missions. No worker launch or done status comes from consumption alone. This is not the hosted scheduler, platform-specific extension wrapper, or production dispatch.
