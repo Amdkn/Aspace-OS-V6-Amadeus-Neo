@@ -1,5 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { createHash, randomBytes } from 'node:crypto';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
@@ -11,7 +14,9 @@ const source = process.env.W09_PGMQ_SQL;
 const revision = '7fd411d8ffd53b5313039f59167124c861d46430';
 const digest = '65b9302faa660539584769a572b57f2df76ccf1b3a2153c37cefc57b8db633e9';
 const repo = 1493262659;
-const head = 'b02c864b17dd2840fe3b11efc8f96828c5ba1589';
+const realEvidence = process.env.W09_VERIFY_PUBLIC_CI === '1';
+const head = realEvidence ? '3a6a5c85857b8100290bde670356ea4163a5f93f'
+  : 'b02c864b17dd2840fe3b11efc8f96828c5ba1589';
 
 test('upstream PGMQ delivery feeds a bounded isolated WorkGraph admission',
   {skip: !source && 'Set W09_PGMQ_SQL to the pinned upstream SQL (no network in test)'}, async t => {
@@ -80,8 +85,51 @@ test('upstream PGMQ delivery feeds a bounded isolated WorkGraph admission',
     assert.equal(await one('select count(*)::int r from aspace_v6.mission_receipt'),0);
     await assert.rejects(q("update aspace_v6.mission set state='done' where id='V6-W09-M91'"),/sans reçu/);
     assert.equal(await one("select state r from aspace_v6.mission where id='V6-W09-M91'"),'ready');
+    if (realEvidence) {
+      const verifier = fileURLToPath(new URL('./verify_workgraph_ci.py',import.meta.url));
+      const result = await promisify(execFile)('python3',[verifier,'--saga-projection'],
+        {timeout:20000,maxBuffer:4096});
+      const proof=JSON.parse(result.stdout);
+      assert.deepEqual(proof.fields,['aspace.v6.public-workgraph-ci.v1',repo,17,
+        450668511,49023201388,1,150789488530,13,head,'success']);
+      assert.equal(proof.altered_metadata_refused,6);
+      assert.equal(createHash('sha256').update(JSON.stringify(proof.fields)).digest('hex'),proof.sha256);
+
+      await q('set role w09_lab_verified_ci');
+      const put='select w09_lab.record_proof($1,$2,$3,$4,$5) r';
+      assert.equal(await one(put,[event,repo,'f'.repeat(40),49023201388,proof.sha256]),'stale');
+      assert.equal(await one(put,[event,repo,head,49023201388,proof.sha256]),'recorded');
+      assert.equal(await one(put,[event,repo,head,49023201388,proof.sha256]),'duplicate');
+      await q('reset role');
+
+      async function finalize() {
+        await q('begin');
+        const current=await one("select state r from aspace_v6.mission where id='V6-W09-M91' for update");
+        if(current==='done') { await q('commit'); return 0; }
+        assert.equal(current,'ready');
+        const receipt=await q(`insert into aspace_v6.mission_receipt(mission_id,evidence_url,evidence_sha256,verified_by)
+          select e.mission_id,$1,a.evidence_sha256,'ci' from aspace_v6.mission_event e
+          join aspace_v6.mission_event_delivery d on d.event_id=e.id
+          join w09_lab.admission a on a.event_id=d.event_id
+          where e.id=$2 and d.consumed_at is not null and a.repository_id=$3 and a.approved_head=$4
+          and a.provider_run=$5 and a.evidence_sha256=$6 and e.mission_id='V6-W09-M91'`,
+          ['https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/actions/runs/49023201388',
+            event,repo,head,49023201388,proof.sha256]);
+        assert.equal(receipt.rowCount,1);
+        assert.equal((await q("update aspace_v6.mission set state='done' where id='V6-W09-M91' and state='ready'")).rowCount,1);
+        await q('commit');
+        return 1;
+      }
+      assert.equal(await finalize(),1);
+      assert.equal(await finalize(),0);
+      assert.equal(await one('select count(*)::int r from aspace_v6.mission_receipt'),1);
+      assert.equal(await one("select state r from aspace_v6.mission where id='V6-W09-M92'"),'ready');
+      assert.equal(await one("select state r from aspace_v6.mission where id='V6-W09-M93'"),'blocked');
+      t.diagnostic(JSON.stringify({publicRun:49023201388,sha256:proof.sha256,receipts:1,replayWrites:0,
+        scope:'real public CI proof; disposable queue and mission, no provider dispatch'}));
+    }
     t.diagnostic(JSON.stringify({scope:'upstream SQL on disposable PG17; not Supabase hosted',
-      revision,sha256:digest,consumed:7,quarantined:1,admitted:1,goSkipped:1,staleSkipped:1,done:0}));
+      revision,sha256:digest,consumed:7,quarantined:1,admitted:1,goSkipped:1,staleSkipped:1,done:realEvidence ? 1 : 0}));
   } finally {
     if(c) await c.end();
     if(running) await server.stop();

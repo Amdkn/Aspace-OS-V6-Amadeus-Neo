@@ -24,3 +24,8 @@ W09_PGMQ_SQL=/absolute/path/to/pgmq-extension/sql/pgmq.sql node --test native-qu
 ```
 
 The test exercises real send, visibility-read and archive, rollback, replay, and the handoff from consumed canonical events to one reservation. It rejects unbound queue messages and excludes held and stale missions. No worker launch or done status comes from consumption alone. This is not the hosted scheduler, platform-specific extension wrapper, or production dispatch.
+
+Set `W09_VERIFY_PUBLIC_CI=1` with the same test to consume the pinned public
+SAGA projection rehearsal run without dispatching or modifying GitHub.
+Only that actual proof closes the disposable verification-only mission;
+a second finalize performs no writes. This is not a live mission closure.

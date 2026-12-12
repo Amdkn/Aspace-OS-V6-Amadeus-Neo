@@ -1,6 +1,7 @@
 """Read one pinned public GitHub CI result for a disposable W09 mission."""
 import hashlib
 import json
+import sys
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SLUG = "Amdkn/Aspace-OS-V6-Amadeus-Neo"
@@ -55,6 +56,15 @@ def read(path):
 
 
 def main():
+    global RUN, JOB, HEAD, RUN_PATH
+    profiles = {(): (RUN, JOB, HEAD),
+                ("--saga-projection",): (49023201388, 150789488530,
+                                        "3a6a5c85857b8100290bde670356ea4163a5f93f")}
+    profile = tuple(sys.argv[1:])
+    if profile not in profiles:
+        raise SystemExit("unknown pinned CI profile")
+    RUN, JOB, HEAD = profiles[profile]
+    RUN_PATH = f"/repos/{SLUG}/actions/runs/{RUN}"
     run = read(RUN_PATH)
     jobs = read(RUN_PATH + f"/attempts/{ATTEMPT}/jobs?per_page=20")
     result = verify(run, jobs)
