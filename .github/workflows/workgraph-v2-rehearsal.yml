@@ -1,0 +1,63 @@
+# Répétition CI du WorkGraph V2 sur PostgreSQL 17 (même version majeure que Supabase V6, 17.12 vérifiée le 2026-12-12).
+# Ordre : migration stap001 (réconciliée, GO-2) -> fixture des 10 fronts -> 003 -> 004 -> tests -> down -> 003 à nouveau.
+# Échoue si la migration stap001 n'est pas encore dans le dépôt : c'est voulu, GO-2 passe avant.
+name: workgraph-v2-rehearsal
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    name: WorkGraph V2 PostgreSQL 17
+    timeout-minutes: 8
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rôles Supabase minimaux
+        run: psql -v ON_ERROR_STOP=1 -c "do \$\$ begin if not exists (select 1 from pg_roles where rolname='service_role') then create role service_role; end if; if not exists (select 1 from pg_roles where rolname='authenticated') then create role authenticated; end if; if not exists (select 1 from pg_roles where rolname='anon') then create role anon; end if; end \$\$;"
+      - name: Migration stap001 réconciliée (GO-2)
+        run: |
+          f=$(ls supabase/migrations/*stap001*.sql 2>/dev/null | head -1)
+          if [ -z "$f" ]; then echo "Migration stap001 absente du dépôt : faire GO-2 d'abord"; exit 1; fi
+          psql -v ON_ERROR_STOP=1 -f "$f"
+      - name: Fixture des 10 fronts
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_fronts.sql
+      - name: 003 WorkGraph V2
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/*_workgraph_v2.sql
+      - name: Fixture synthétique de 25 missions (aucune mission privée)
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_missions.sql
+      - name: Comptes attendus
+        run: |
+          test "$(psql -tAc 'select count(*) from aspace_v6.mission')" = 25
+          test "$(psql -tAc 'select count(*) from aspace_v6.mission_dependency')" = 26
+      - name: Tests T1 à T12
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql -X -At -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/003_workgraph_v2_test.sql | tee test.log
+          for i in $(seq 1 12); do grep -Eq "^OK T${i} " test.log; done
+      - name: Down puis réapplication (réversibilité)
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/003_workgraph_v2_down.sql
+          test "$(psql -tAc "select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='aspace_v6' and c.relname like 'mission%'")" = 0
+          test "$(psql -tAc "select count(*) from aspace_v6.graph_node where kind='strategic_front'")" = 10
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/*_workgraph_v2.sql
