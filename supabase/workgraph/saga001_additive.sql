@@ -163,4 +163,32 @@ END $guard$;
 INSERT INTO aspace_v6.saga_mission_link (saga_id,mission_id,phase_id)
 SELECT 'S00',id,front_id FROM aspace_v6.mission;
 
+
+-- Read model for a later authorized adapter. Keep catalogue, mapping and
+-- mission proof distinct. It inherits the caller's underlying RLS.
+CREATE VIEW aspace_v6.saga_phase_projection_v1
+WITH (security_invoker = true) AS
+WITH templates AS (
+  SELECT phase_id, count(*) AS templates
+  FROM aspace_v6.saga_step_template GROUP BY phase_id
+), links AS (
+  SELECT l.saga_id, l.phase_id, count(*) AS missions,
+         count(DISTINCT l.step_ordinal) AS assigned_stages,
+         count(*) FILTER (WHERE l.step_ordinal IS NULL) AS unassigned_missions,
+         count(*) FILTER (WHERE m.state = 'done' AND EXISTS (
+           SELECT 1 FROM aspace_v6.mission_receipt r WHERE r.mission_id = m.id
+         )) AS done_with_receipt
+  FROM aspace_v6.saga_mission_link l
+  JOIN aspace_v6.mission m ON m.id = l.mission_id
+  GROUP BY l.saga_id, l.phase_id
+)
+SELECT s.id AS saga_id, t.phase_id, t.templates,
+       coalesce(l.missions, 0) AS missions,
+       coalesce(l.assigned_stages, 0) AS assigned_stages,
+       coalesce(l.unassigned_missions, 0) AS unassigned_missions,
+       coalesce(l.done_with_receipt, 0) AS done_with_receipt
+FROM aspace_v6.saga s CROSS JOIN templates t
+LEFT JOIN links l ON (l.saga_id, l.phase_id) = (s.id, t.phase_id);
+-- No new application-role access; this is not the public/Madinat endpoint.
+REVOKE ALL ON aspace_v6.saga_phase_projection_v1 FROM PUBLIC, anon, authenticated, service_role;
 COMMIT;

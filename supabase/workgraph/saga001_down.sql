@@ -9,6 +9,7 @@ BEGIN
     RAISE EXCEPTION 'SAGA-001 has newer assignments: preserve and reconcile before rollback';
   END IF;
 END $guard$;
+DROP VIEW aspace_v6.saga_phase_projection_v1;
 DROP TABLE aspace_v6.saga_mission_link;
 DROP TABLE aspace_v6.saga_step_template;
 DROP TABLE aspace_v6.saga;
