@@ -3,7 +3,7 @@ BEGIN;
 INSERT INTO aspace_v6.graph_node (id, graph, kind, label, status, source_ref)
 VALUES ('work:a','work','mission','Fixture A','proposed','fixture'),
        ('work:b','work','mission','Fixture B','proposed','fixture'),
-       ('asset:fixture','asset','artifact','Fixture asset','proposed','fixture');
+       ('knowledge:fixture','knowledge','note','Fixture knowledge','proposed','fixture');
 INSERT INTO aspace_semantic.approved_entity (id, graph, label, kind, source_ref, approval_ref)
 VALUES ('evidence:a','evidence','Fixture evidence','receipt','fixture','fixture-verifier'),
        ('knowledge:a','knowledge','Not evidence','note','fixture','fixture-verifier');
@@ -11,7 +11,7 @@ INSERT INTO aspace_v6.work_package (id, mandate_ref) VALUES ('work:a','fixture-a
 INSERT INTO aspace_v6.work_dependency VALUES ('work:b','work:a');
 DO $test$ BEGIN
   BEGIN
-    INSERT INTO aspace_v6.work_package (id,mandate_ref) VALUES ('asset:fixture','fixture');
+    INSERT INTO aspace_v6.work_package (id,mandate_ref) VALUES ('knowledge:fixture','fixture');
     RAISE EXCEPTION 'non-work identity accepted';
   EXCEPTION WHEN check_violation THEN NULL;
   END;
