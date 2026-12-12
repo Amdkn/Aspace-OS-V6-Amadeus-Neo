@@ -1,0 +1,1 @@
+{"name":"aspace-v6-w09-postgres-lab","type":"module","private":true,"scripts":{"test":"node --test ledger.test.mjs"},"devDependencies":{"embedded-postgres":"17.12.0-beta.19"}}
