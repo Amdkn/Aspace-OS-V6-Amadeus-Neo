@@ -1,40 +1,46 @@
 name: V6 release-engine isolated canary
 on:
-  pull_request_target:
-    branches: [release-canary]
-    types: [labeled]
+  workflow_run:
+    workflows: ["V6 mission receipt proof", "V6 STAP-001 migration", "workgraph-v2-rehearsal", "V6 release canary policy"]
+    branches: ["canary/v6-release-*"]
+    types: [completed]
 permissions:
   actions: read
   contents: write
   pull-requests: write
+  issues: read
 concurrency:
-  group: v6-release-canary-${{ github.event.pull_request.number }}
+  group: v6-release-canary-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: false
 jobs:
   merge-canary:
-    if: github.event.label.name == 'type:preuve' && github.event.sender.login == 'Amdkn'
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       # The target revision is trusted; never run code from the PR.
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Verify CI and write receipt
+        id: prepare
         run: python3 .github/release-engine/canary.py prepare
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.prepare.outputs.prepared == 'true'
         with:
           name: v6-premerge-receipt
           path: v6-premerge-receipt.json
           if-no-files-found: error
       - name: Reconcile receipt and merge the exact canary revision
+        if: steps.prepare.outputs.prepared == 'true'
         run: python3 .github/release-engine/canary.py merge
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.prepare.outputs.prepared == 'true'
         with:
           name: v6-postmerge-receipt
           path: v6-postmerge-receipt.json
