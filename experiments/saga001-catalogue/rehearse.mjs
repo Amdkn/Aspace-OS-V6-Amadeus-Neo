@@ -37,5 +37,10 @@ try {
  assert.equal(await canon(),before);
  await file('supabase/workgraph/saga001_additive.sql');
  assert.equal(await canon(),before);
- console.log(JSON.stringify({postgres:'17.12',sagas:8,phases:10,steps:100,genesisLinks:25,dependencies:26,canonicalUnchanged:true,wrongPhaseDenied:true,clientReadDenied:true,serviceWriteDenied:true,unsafeRollbackDenied:true,rollbackAndReplayVerified:true}));
+ await file('supabase/workgraph/saga001_down.sql');
+ await query("update aspace_v6.mission_dependency set prerequisite_id='V6-W02-M01' where mission_id='V6-W01-M02'");
+ await assert.rejects(file('supabase/workgraph/saga001_additive.sql'),/historical baseline requires reconciliation/);
+ await query("rollback");
+ assert.equal(await val("select to_regclass('aspace_v6.saga') r"),null);
+ console.log(JSON.stringify({postgres:'17.12',sagas:8,phases:10,steps:100,genesisLinks:25,dependencies:26,canonicalUnchanged:true,wrongPhaseDenied:true,clientReadDenied:true,serviceWriteDenied:true,unsafeRollbackDenied:true,rollbackAndReplayVerified:true,sameCountDriftDenied:true}));
 } finally { if(c) await c.end(); if(started)await s.stop(); await rm(d,{recursive:true,force:true}); }

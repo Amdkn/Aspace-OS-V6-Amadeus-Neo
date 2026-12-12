@@ -147,10 +147,16 @@ INSERT INTO aspace_v6.saga_step_template (phase_id,ordinal,outcome) VALUES
   ('V6-W10', 10, 'reconstruction et évolution');
 -- Exactly the Genesis baseline: fail on missing historical missions instead of
 -- silently attaching future production work to Genesis. No guessed step assignment.
+LOCK TABLE aspace_v6.mission, aspace_v6.mission_dependency IN SHARE MODE;
 DO $guard$
 BEGIN
   IF (SELECT count(*) FROM aspace_v6.mission) <> 25
-     OR (SELECT count(*) FROM aspace_v6.mission_dependency) <> 26 THEN
+     OR (SELECT count(*) FROM aspace_v6.mission_dependency) <> 26
+     OR (SELECT encode(sha256(convert_to(string_agg(id, ',' ORDER BY id COLLATE "C"), 'UTF8')), 'hex')
+         FROM aspace_v6.mission) IS DISTINCT FROM '95f2d2de951fc0fe0e2e35112d23ada53f43b47cb838d3f325aeb940ed0151dc'
+     OR (SELECT encode(sha256(convert_to(string_agg(mission_id || '>' || prerequisite_id, ','
+         ORDER BY mission_id COLLATE "C", prerequisite_id COLLATE "C"), 'UTF8')), 'hex')
+         FROM aspace_v6.mission_dependency) IS DISTINCT FROM '68a4d142292aa214c4ed9a6fc38fbb2b8196114ae52390d4072db72e3b8f18f3' THEN
     RAISE EXCEPTION 'SAGA-001 historical baseline requires reconciliation';
   END IF;
 END $guard$;
