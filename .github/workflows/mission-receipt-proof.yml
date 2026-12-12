@@ -1,0 +1,95 @@
+name: V6 mission receipt proof
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  mission-receipt-proof:
+    name: Mission receipt proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      # Bootstrap fixture only. Does not change issues, Projects, merge or deploy.
+      - name: Verify the synthetic completion contract
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          """V6/M00 proof-of-contract, synthetic evidence only."""
+          import hashlib
+          import hmac
+          import re
+          import unittest
+
+
+          def verify_completion(receipt, expected_mission, observed_evidence):
+              """Validate a closure against evidence already acquired by a verifier."""
+              if type(receipt) is not dict or set(receipt) != {
+                  "schema", "mission_id", "status", "evidence_sha256"
+              }:
+                  raise ValueError("invalid receipt fields")
+              if receipt["schema"] != "aspace.v6.mission-receipt.v1":
+                  raise ValueError("unknown receipt schema")
+              if type(expected_mission) is not str or not expected_mission.strip():
+                  raise ValueError("expected mission is required")
+              if receipt["mission_id"] != expected_mission or receipt["status"] != "completed":
+                  raise ValueError("wrong mission or nonterminal state")
+              digest = receipt["evidence_sha256"]
+              if type(digest) is not str or re.fullmatch(r"[a-f0-9]{64}", digest) is None:
+                  raise ValueError("evidence digest is required")
+              if type(observed_evidence) is not bytes or not observed_evidence:
+                  raise ValueError("evidence bytes are required")
+              actual = hashlib.sha256(observed_evidence).hexdigest()
+              if not hmac.compare_digest(actual, digest):
+                  raise ValueError("observed evidence does not match the receipt")
+              return True
+
+
+          class MissionReceiptGate(unittest.TestCase):
+              def setUp(self):
+                  self.mission = "V6-M00-FIXTURE"
+                  self.evidence = b"synthetic completed outcome"
+                  self.receipt = {
+                      "schema": "aspace.v6.mission-receipt.v1",
+                      "mission_id": self.mission,
+                      "status": "completed",
+                      "evidence_sha256": hashlib.sha256(self.evidence).hexdigest(),
+                  }
+
+              def test_accepts_valid_completion(self):
+                  self.assertIs(verify_completion(self.receipt, self.mission, self.evidence), True)
+
+              def test_rejects_missing_evidence_field(self):
+                  incomplete = dict(self.receipt)
+                  del incomplete["evidence_sha256"]
+                  with self.assertRaises(ValueError):
+                      verify_completion(incomplete, self.mission, self.evidence)
+
+              def test_rejects_missing_evidence_bytes(self):
+                  with self.assertRaises(ValueError):
+                      verify_completion(self.receipt, self.mission, b"")
+
+              def test_rejects_modified_evidence(self):
+                  with self.assertRaises(ValueError):
+                      verify_completion(self.receipt, self.mission, b"changed result")
+
+              def test_rejects_evidence_from_another_mission(self):
+                  with self.assertRaises(ValueError):
+                      verify_completion(self.receipt, "V6-M00-OTHER", self.evidence)
+
+              def test_rejects_incomplete_state(self):
+                  with self.assertRaises(ValueError):
+                      verify_completion({**self.receipt, "status": "running"}, self.mission, self.evidence)
+
+              def test_rejects_unknown_schema(self):
+                  with self.assertRaises(ValueError):
+                      verify_completion({**self.receipt, "schema": "unknown"}, self.mission, self.evidence)
+
+
+          if __name__ == "__main__":
+              unittest.main(argv=["mission-receipt"], verbosity=2)
+          PY
