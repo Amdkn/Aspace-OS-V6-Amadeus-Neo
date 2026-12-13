@@ -1,0 +1,43 @@
+WEBVTT
+
+NOTE lot synthétique W05-M03, rédigé pour ce dépôt
+
+c1
+00:00:00.000 --> 00:00:02.500 align:start
+Bonjour, ici l'épisode un de la série synthétique.
+
+c2
+00:00:02.500 --> 00:00:05.000 align:start
+Nous parlons de la chaîne de transcription construite à
+
+c3
+00:00:05.000 --> 00:00:07.500 align:start
+Lyon le 13 décembre 2026.
+
+c4
+00:00:07.500 --> 00:00:10.000 align:start
+Le texte passe d'abord par un lecteur <i>WebVTT</i>, puis
+
+c5
+00:00:10.000 --> 00:00:12.500 align:start
+par une normalisation.
+
+c6
+00:00:12.500 --> 00:00:15.000 align:start
+Ada Lovelace a décrit les premiers programmes, et Alan
+
+c7
+00:00:15.000 --> 00:00:17.500 align:start
+Turing a posé la question des machines qui pensent.
+
+c8
+00:00:17.500 --> 00:00:20.000 align:start
+Le code est écrit en Python et range ses résultats dans PostgreSQL.
+
+c9
+00:00:20.000 --> 00:00:22.500 align:start
+Chaque sortie porte une empreinte SHA-256 &amp; une clé de cache.
+
+c10
+00:00:22.500 --> 00:00:25.000 align:start
+Merci d'avoir écouté, rendez-vous à Marseille pour la suite.

@@ -1,0 +1,47 @@
+WEBVTT
+
+NOTE lot synthétique W05-M03, rédigé pour ce dépôt
+
+c1
+00:00:00.000 --> 00:00:02.500 align:start
+Troisième épisode, consacré aux modèles remplaçables.
+
+c2
+00:00:02.500 --> 00:00:05.000 align:start
+Un modèle de reconnaissance de la parole comme WhisperX
+
+c3
+00:00:05.000 --> 00:00:07.500 align:start
+produit des segments horodatés.
+
+c4
+00:00:07.500 --> 00:00:10.000 align:start
+Un extracteur comme GLiNER repère des entités nommées sans
+
+c5
+00:00:10.000 --> 00:00:12.500 align:start
+liste fermée.
+
+c6
+00:00:12.500 --> 00:00:15.000 align:start
+Tant que la licence des poids n'est pas confirmée, le
+
+c7
+00:00:15.000 --> 00:00:17.500 align:start
+modèle reste une hypothèse.
+
+c8
+00:00:17.500 --> 00:00:20.000 align:start
+Changer d'extracteur ne doit jamais refaire la transcription.
+
+c9
+00:00:20.000 --> 00:00:22.500 align:start
+Le 1er janvier 2027, la chaîne sera rejouée sur un lot autorisé.
+
+c10
+00:00:22.500 --> 00:00:25.000 align:start
+GitHub héberge le dépôt public, Lyon et Marseille en
+
+c11
+00:00:25.000 --> 00:00:27.500 align:start
+hébergent les copies.
