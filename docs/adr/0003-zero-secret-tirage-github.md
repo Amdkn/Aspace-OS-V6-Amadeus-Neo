@@ -20,7 +20,7 @@ La première version de W09-M02 faisait appeler Supabase par GitHub Actions avec
 ## Amendement 2026-12-13
 Statut : proposé, issu de la revue d'architecture du 13 décembre 2026.
 - **Budget.** Un appel par minute pour les exécutions, plus les issues, plus le sens retour de l'ADR 0004, dépasse la limite de 60 requêtes par heure.
-- **Cadence.** Le tirage passe à toutes les deux minutes. Il est porté par deux tâches pg_cron décalées d'une minute, `'*/2 * * * *'` et `'1-59/2 * * * *'`. Chacune fait une seule requête GET non authentifiée : deux GET par cycle de deux minutes, soit 60 par heure au plus, dans la limite de GitHub.
+- **Cadence.** Le tirage passe à toutes les trois minutes. La tâche pg_cron `v6-github-pull-request` (`'*/3 * * * *'`) envoie deux GET non authentifiées (dernier run du workflow, issues modifiées) ; la tâche `v6-github-pull-apply` (`'1-59/3 * * * *'`, décalée d'une minute) ne fait que lire les réponses, sans requête. Cela fait 40 requêtes par heure, sous la limite de 60 de GitHub, avec une marge, car l'adresse sortante de Supabase peut être partagée.
 - **Un seul tireur.** Aucune autre requête non authentifiée vers GitHub ne part de Supabase hors de ce budget.
 - **Adresse partagée.** L'adresse de sortie de pg_net peut être partagée avec d'autres projets. Un 403 ou un 429 n'est donc pas une erreur : le cycle est sauté jusqu'à l'heure de remise à zéro annoncée par GitHub, puis reprend.
 - **Miroir des issues.** Il ne rouvre jamais une issue fermée par un humain tant que la mission est `running` ou `review`. La fermeture humaine est enregistrée comme un événement. L'état de la mission ne change que par `mission_state` et ses règles (reçu avant done).
