@@ -1,0 +1,108 @@
+{
+ "assets": [
+  {
+   "kind": "repository",
+   "name": "fixture-owner/repo-0",
+   "native_id": "1000",
+   "provider": "github",
+   "scope": "fixture-owner",
+   "state": "public"
+  },
+  {
+   "kind": "repository",
+   "name": "fixture-owner/repo-1",
+   "native_id": "1001",
+   "provider": "github",
+   "scope": "fixture-owner",
+   "state": "public"
+  },
+  {
+   "kind": "repository",
+   "name": "fixture-owner/repo-2",
+   "native_id": "1002",
+   "provider": "github",
+   "scope": "fixture-owner",
+   "state": "public"
+  },
+  {
+   "kind": "repository",
+   "name": "fixture-owner/repo-3",
+   "native_id": "1003",
+   "provider": "github",
+   "scope": "fixture-owner",
+   "state": "public"
+  },
+  {
+   "kind": "repository",
+   "name": "fixture-owner/repo-4",
+   "native_id": "1004",
+   "provider": "github",
+   "scope": "fixture-owner",
+   "state": "public"
+  },
+  {
+   "kind": "project",
+   "name": "project-0",
+   "native_id": "prj_fixture0",
+   "provider": "vercel",
+   "scope": "team_fixture",
+   "state": null
+  },
+  {
+   "kind": "project",
+   "name": "project-1",
+   "native_id": "prj_fixture1",
+   "provider": "vercel",
+   "scope": "team_fixture",
+   "state": null
+  },
+  {
+   "kind": "project",
+   "name": "project-2",
+   "native_id": "prj_fixture2",
+   "provider": "vercel",
+   "scope": "team_fixture",
+   "state": null
+  },
+  {
+   "kind": "project",
+   "name": "db-0",
+   "native_id": "fixtureref0000000000",
+   "provider": "supabase",
+   "scope": "observed_organizations",
+   "state": "ACTIVE_HEALTHY"
+  },
+  {
+   "kind": "project",
+   "name": "db-1",
+   "native_id": "fixtureref0000000001",
+   "provider": "supabase",
+   "scope": "observed_organizations",
+   "state": "ACTIVE_HEALTHY"
+  }
+ ],
+ "coverage": [
+  {
+   "api_total": 5,
+   "limitation": "synthetic fixture",
+   "provider": "github",
+   "scope": "fixture-owner",
+   "source_ref": "https://api.github.com/search/repositories?q=user:fixture-owner"
+  },
+  {
+   "api_total": 3,
+   "limitation": "synthetic fixture",
+   "provider": "vercel",
+   "scope": "team_fixture",
+   "source_ref": "https://api.vercel.com/v10/projects?teamId=team_fixture"
+  },
+  {
+   "api_total": 2,
+   "limitation": "synthetic fixture",
+   "provider": "supabase",
+   "scope": "observed_organizations",
+   "source_ref": "https://api.supabase.com/v1/projects"
+  }
+ ],
+ "observed_at": "2026-01-01T00:00:00+00:00"
+}

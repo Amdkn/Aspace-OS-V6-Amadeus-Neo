@@ -1,0 +1,33 @@
+name: V6 W03 estate collectors
+on:
+  pull_request:
+    paths: ['estate/**', '.github/workflows/estate-collectors.yml', 'supabase/migrations/**']
+  push:
+    branches: [main]
+    paths: ['estate/**']
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    name: W03 estate collectors PostgreSQL 17
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay every snapshot on disposable Postgres as the writer role
+        shell: bash
+        env:
+          PGPASSWORD: fixture-only
+          PSQL: psql -h 127.0.0.1 -U postgres
+        run: |
+          set -euo pipefail
+          estate/tests/rehearse.sh estate/tests/fixture_snapshot.json
