@@ -26,6 +26,18 @@ avec provenance. Les faits techniques publics de V6 sont dans `estate/ontology/g
 (ruleset de main, preuve CI STAP-001, file durable). Les entrées knowledge issues de Notion restent dans
 le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
 
+`estate/ontology/graphs_sources.py` (bibliothèque standard, `python3 -I`) tire les quatre graphes des fichiers
+d'un dépôt Git lus à un commit figé, sans saisie : knowledge depuis `docs/adr/` (`supersedes`, `amends`,
+`applies_to` une mission), capability depuis `estate/stap/candidates*.json` (`stap_candidate_of`), authority
+depuis le bloc `permissions:` de chaque workflow (`token_can_read`, `token_can_write`, …) et le relevé du
+ruleset (`governs`), evidence depuis les commits dont le titre nomme une mission (`evidences`, statut
+`hypothesis` : preuve candidate, pas reçu jugé). Le `source_ref` de chaque nœud et relation est un permalien
+GitHub au commit ; une observation porte ce même `source_ref` et le SHA-256 des octets lus. Aucune migration
+nouvelle. `--out` reçoit le chemin du SQL ; le SQL réel va dans le registre privé.
+Répétition : `estate/tests/rehearse_graphs_sources.sh [base]` (dépôt synthétique `tests/fixture_graphs`, ou
+`W02_SQL=…` pour un SQL donné) : toutes les migrations, SQL appliqué deux fois en `aspace_v6_writer`, puis
+`tests/graphs_sources_test.sql` qui affiche `OK W02-M03-GRAPHS`. `rehearse_graphs.sh` l'appelle en CI.
+
 ## W07-M01 — Sovereignty Benchmark
 
 `estate/benchmark/questions.json` : 24 questions vérifiables par exécution SQL sur une réplique locale
