@@ -60,3 +60,7 @@ le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
 ## W07-M02 — test 16, substitution d'intelligence
 
 `estate/benchmark/substitution.py` compare deux bras sur les questions du Sovereignty Benchmark, jugés par comparaison exacte : le traitement (Neo avec l'ontologie V6, réponses SQL de `run.py`) et le contrôle (un modèle frontière qui reçoit la question seule). Le rapport donne les deux scores, l'écart en points, le tableau des concordances et la part des gains qui portent sur des faits du patrimoine. Le contrôle se lance en direct avec `V6_CONTROL_ENDPOINT`, `V6_CONTROL_MODEL` et `V6_CONTROL_KEY`, ou depuis des réponses enregistrées. La répétition `estate/tests/rehearse_substitution.sh` utilise un contrôle synthétique étiqueté comme tel ; ce n'est pas une mesure.
+
+## W04-M01 — index SHA-256 du disque
+
+`estate/collectors/disk_index.py` (bibliothèque standard, Windows compris) parcourt une ou plusieurs racines, calcule le SHA-256 de chaque fichier et écrit trois sorties : l'index privé avec les chemins réels, qui reste sur la machine ; le SQL `asset` où chaque fichier n'est identifié que par l'empreinte de son chemin, avec taille, date, extension et SHA-256 du contenu ; le manifeste avec l'empreinte racine de l'index trié. Aucun nom de fichier ne quitte la machine. Répétition : `estate/tests/rehearse_disk_index.sh`.
