@@ -1,4 +1,4 @@
-name: W03 estate collectors, W04 generations, W02 graphs, W05 conversations, W06 passports
+name: W03 estate collectors, W04 generations, W02 graphs, W05 conversations, W06 passports and promotion
 on:
   pull_request:
     paths: ['estate/**', '.github/workflows/estate-collectors.yml', 'supabase/migrations/**']
@@ -32,6 +32,7 @@ jobs:
           set -euo pipefail
           estate/tests/rehearse.sh estate/tests/fixture_snapshot.json
           estate/tests/rehearse_passports.sh
+          estate/tests/rehearse_passport_promotion.sh
           estate/tests/rehearse_generations.sh
           estate/tests/rehearse_graphs.sh
           estate/tests/rehearse_gemini_takeout.sh
