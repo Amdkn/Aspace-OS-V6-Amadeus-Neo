@@ -15,6 +15,8 @@
 `estate/generations/link_generations.py` lit un relevé W03 et relie à V6 chaque dépôt dont le nom porte
 une génération explicite (V3, V4, V4.1, V5) par `previous_generation_of` (observé), et chaque autre dépôt
 de la famille aspace sans version par `generation_candidate_of` (hypothèse, à confirmer par Amadeus).
+Un actif d'un autre fournisseur (dossier d'export Drive) n'est relié que si le relevé lui donne une génération explicite
+(`"generation": "V4.2"`), en `previous_generation_of` observé.
 Répétition : `estate/tests/rehearse_generations.sh`.
 
 ## W02-M03 — graphes knowledge, capability, authority, evidence
@@ -64,3 +66,5 @@ le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
 ## W04-M01 — index SHA-256 du disque
 
 `estate/collectors/disk_index.py` (bibliothèque standard, Windows compris) parcourt une ou plusieurs racines, calcule le SHA-256 de chaque fichier et écrit trois sorties : l'index privé avec les chemins réels, qui reste sur la machine ; le SQL `asset` où chaque fichier n'est identifié que par l'empreinte de son chemin, avec taille, date, extension et SHA-256 du contenu ; le manifeste avec l'empreinte racine de l'index trié. Aucun nom de fichier ne quitte la machine. Répétition : `estate/tests/rehearse_disk_index.sh`.
+
+Générations précédentes (V3, V4, V4.1, V5, Archive sur GitHub ; exports « A'Space V4.x / V5 » sur Drive) : `--label github:V5` rend l'identité d'un fichier indépendante de l'endroit où le dépôt est cloné (empreinte de « étiquette/chemin relatif ») et le manifeste ajoute `content_root_sha256`, qu'un nouveau clone de la même révision redonne ; `--exclude-name .git` ignore un dossier à toute profondeur, et `--exclude` compare dossier par dossier (exclure `.git` n'exclut plus `.github`). `collectors/drive_listing.py` transforme les métadonnées Drive (jamais le contenu) en une liste que `disk_index.py --listing` indexe ; sans somme SHA-256 fournie par Drive, l'empreinte d'observation est dérivée des métadonnées et son genre est écrit (`digest_kind`). Fixture synthétique : `tests/fixture_drive/`. Les index réels restent dans le registre privé.
