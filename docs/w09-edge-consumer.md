@@ -15,7 +15,7 @@ reçu durable par événement, délai de visibilité 30 s, quarantaine), lancé 
 
 **Mise en production (lot de GO, irréversible côté prod)**
 1. Appliquer `edge_consumer.sql` sur le projet V6.
-2. Créer le secret `V6_CONSUMER_SECRET` dans les secrets Edge Functions et le même dans Vault.
+2. Appliquer `shared_secrets.sql`, puis générer le secret `v6_consumer_secret` dans Vault (`vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'v6_consumer_secret')`). Personne ne le tape : la fonction demande à la base s'il est bon.
 3. Déployer `v6-workgraph-consumer`.
 4. Remplacer la commande de la tâche pg_cron par un appel `net.http_post` vers la fonction,
    avec l'en-tête `x-v6-consumer-secret` lu depuis Vault (garder l'appel SQL direct en secours).

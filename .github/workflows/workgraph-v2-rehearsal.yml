@@ -83,3 +83,7 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/autoclose_test.sql 2>&1 | tee autoclose.log
           for i in $(seq 1 6); do grep -q "OK T${i} " autoclose.log; done
           grep -q "OK W09-M02" autoclose.log
+      - name: Shared secrets in Vault (W09-M01, W01-M03)
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/shared_secrets_test.sql 2>&1 | tee secrets.log
+          grep -q "OK secrets partagés Vault" secrets.log
