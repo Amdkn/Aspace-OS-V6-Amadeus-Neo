@@ -4,7 +4,7 @@ Date : 2026-12-13 · Version 2 · Statut : en vigueur · Mission : V6-W01 Méta-
 
 Amadeus porte l'intention et rend le jugement final. Le travail ne se répartit pas entre des IA : il se répartit entre des **outils**, chacun maîtrisé dans toute sa capacité, et n'importe quelle IA peut se servir de n'importe quel outil dans ses règles. GitHub est le siège de l'institution, organisé comme le dit le protocole MGP. Rien n'est fait sans reçu, et le producteur d'un travail n'en est jamais le juge.
 
-Sources, dans cet ordre : les mots d'Amadeus ; la discussion GitHub n° 1 « A'Space Meta-Governance Protocol — MGP » qu'il a publiée et épinglée ; la conversation « Arbitrage des visions V6 » du 11 décembre 2026 ; les ADR 0006 à 0017. Une ligne marquée **[comblé]** remplit un vide que ces sources laissaient, jusqu'à ce qu'Amadeus la confirme ou la corrige.
+Sources, dans cet ordre : les mots d'Amadeus ; la discussion GitHub n° 1 « A'Space Meta-Governance Protocol — MGP » qu'il a publiée et épinglée ; la conversation « Arbitrage des visions V6 » du 11 décembre 2026 ; les ADR 0006 à 0024 ; les sessions ChatGPT d'octobre à décembre 2026. Une ligne marquée **[comblé]** remplit un vide que ces sources laissaient, jusqu'à ce qu'Amadeus la confirme ou la corrige.
 
 ## 1. Ses décisions qui fondent cette charte
 
@@ -17,6 +17,11 @@ Sources, dans cet ordre : les mots d'Amadeus ; la discussion GitHub n° 1 « A'S
 | « Des mécanismes de merge avec GitHub Action, même en privé et gratuit » ; « Fusion sans jamais rien demander » | Arbitrage des visions V6 ; 13 décembre 2026 | Autopilote des PR et section 6. |
 | « Rien que les branches, tu veux qu'on parte jusqu'à 1000 branches ? » | Appel vocal, 13 décembre 2026 | Section 5 : politique des branches. |
 | « Les W1-W10 doivent devenir des Phases avec des Étapes dans des Sagas, mais démultipliées par 10 ou par 100 » | Arbitrage des visions V6 | Issue SAGA-001 (#16), jalon M05, section 7. |
+| « Tu ne m'aides pas avec ta destruction de l'ambition » ; « par tes réductions d'ambition je ne peux même pas te donner mes intentions » | ChatGPT, 11 novembre 2026 ; 13 décembre 2026 | ADR 0021 : l'ambition fixe le périmètre, la priorité n'est pas la séquentialité. |
+| « Je ne sais même pas pourquoi tu me fais répéter le go » ; « GO sur tout le lot » | ChatGPT, 3 décembre 2026 ; 13 décembre 2026 | ADR 0020 : états de mission, une seule question pour une décision substantielle. |
+| Le harnais est l'actif, le modèle est remplaçable, mémoire et données en formats ouverts dans Git | Sa page du 7 décembre 2026 | ADR 0018 : sept actifs souverains ; ADR 0023 : rôles par contrat. |
+| A0 porte la continuité de sa personne, de ses intentions et de ses décisions, sans reconstruire le contexte à chaque session | ChatGPT, « Établir le holon A0 Amadeus », 14 octobre 2026 | Sections 2 et 11. |
+| Aucune proposition ne devient décision ratifiée sans lui | ChatGPT, « Structurer Tech OS », 13 octobre 2026 | ADR 0019, 0022, 0024 restent proposées. |
 
 ## 2. Qui décide quoi
 
@@ -152,6 +157,16 @@ Passage au niveau supérieur **[comblé]** : les sources posent l'échelle mais 
 - La gouvernance fonctionne quand cette part baisse pendant que le nombre de missions faites monte. Une intelligence qui augmente sa production en augmentant d'autant la supervision n'a pas rempli sa mission.
 - Objectif chiffré : fixé après quatre semaines de mesure (ADR 0008, amendement).
 
+## 11. Actifs souverains, invariants et preuve de souveraineté
+
+Source : lecture complète des sessions ChatGPT d'Amadeus, d'octobre à décembre 2026, rassemblée dans le document « Intentions et décisions d'Amadeus, tirées des sessions ChatGPT ».
+
+- **Sept actifs** (ADR 0018) : Constitution, WorkGraph, Memory Fabric, Holon Registry, Capability Bridge, Execution Engine, Evidence Engine. Chaque modèle nouveau doit augmenter leur puissance, jamais les remplacer. Chaque PR dit l'actif qu'elle renforce.
+- **Neuf invariants** (ADR 0019, à ratifier par Amadeus) : identité de holon sans fournisseur ; décision validée durable ; mission reprenable ; action attribuable et vérifiable ; déterministe sans LLM inutile ; privé sous contrôle humain ; interfaces sans état métier propre ; infrastructure remplaçable sous contrat ; autonomie sans perte de responsabilité.
+- **États de mission** (ADR 0020) : `QUEUED`, `RUNNING`, `VERIFYING`, `REPAIRING`, `WAITING_EVENT`, `BLOCKED_AUTH`, `BLOCKED_HUMAN`, `BLOCKED_QUOTA`, `FAILED`, `COMMITTED`, `CANCELLED`. Un battement de vie n'est pas un progrès.
+- **Rôles** (ADR 0023) : définis par contrat ; l'affectation des modèles vit dans [capacites/affectations.md](capacites/affectations.md), révisable par PR.
+- **Benchmark de souveraineté** (ADR 0022) : huit tests, chacun mission puis test automatisé avec reçu.
+
 ## Vides restants
 
 - Règle de passage d'un niveau d'autonomie : comblée en section 7, à confirmer par Amadeus.
@@ -159,3 +174,6 @@ Passage au niveau supérieur **[comblé]** : les sources posent l'échelle mais 
 - Plafond de 15 branches : comblé en section 5, à confirmer par Amadeus.
 - Objectif chiffré de la taxe d'attention : en attente de quatre semaines de mesure.
 - Organes Security & Quality et Insights du MGP : à construire.
+- L0 de V6 et ses neuf invariants (ADR 0019) : rédigés, en attente de ratification par Amadeus.
+- Benchmark de souveraineté (ADR 0022) : défini, jamais exécuté.
+- Canal direct entre A0 et Muse, et consommation automatique des outils du Desktop Commander souverain : à construire.
