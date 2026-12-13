@@ -1,0 +1,312 @@
+{
+ "decision": "ADR 0011 : local d'abord ; distant sur débordement mesuré ou classe hors local ; privé jamais hors local",
+ "input_sha256": "792fcac98cf8f3c4d9f5e371c7e5b47efa507915df8b5f5fe30d8e6ad86ef46b",
+ "input_summary": {
+  "engines": [
+   {
+    "id": "gemma-4-31b",
+    "rpd": 14400,
+    "rpm": 30,
+    "tier": "distant",
+    "tpm": 16000,
+    "used_today": 0
+   },
+   {
+    "id": "gemma-4-26b",
+    "rpd": 14400,
+    "rpm": 30,
+    "tier": "distant",
+    "tpm": 16000,
+    "used_today": 0
+   },
+   {
+    "id": "gemini-3-flash",
+    "rpd": 20,
+    "rpm": 5,
+    "tier": "distant",
+    "tpm": 250000,
+    "used_today": 0
+   },
+   {
+    "id": "gemini-2.5-flash-lite",
+    "rpd": 20,
+    "rpm": 10,
+    "tier": "distant",
+    "tpm": 250000,
+    "used_today": 0
+   },
+   {
+    "id": "local",
+    "rpd": null,
+    "rpm": 2,
+    "tier": "local",
+    "tpm": 8000,
+    "used_today": 0
+   }
+  ],
+  "horizon_minutes": 30,
+  "jobs": 147,
+  "private": 15,
+  "refus": 1,
+  "requires_remote": 46,
+  "tokens_total": 3670400
+ },
+ "lot": "synthétique, aucune donnée privée",
+ "mission": "V6-W08-M02",
+ "per_engine": {
+  "gemini-2.5-flash-lite": {
+   "horizon_minutes": 30,
+   "jobs": [
+    "l00",
+    "l02",
+    "l04",
+    "l06",
+    "l08",
+    "l10",
+    "l12",
+    "l14",
+    "l16",
+    "l18",
+    "l20",
+    "l22",
+    "l24",
+    "l26",
+    "l28",
+    "l30",
+    "l32",
+    "l34",
+    "l36",
+    "l38"
+   ],
+   "peak_requests_per_minute": 4,
+   "peak_tokens_per_minute": 240000,
+   "requests_available_today": 20,
+   "requests_used": 20,
+   "rpm": 10,
+   "tier": "distant",
+   "tokens_used": 1200000,
+   "tpm": 250000
+  },
+  "gemini-3-flash": {
+   "horizon_minutes": 30,
+   "jobs": [
+    "l01",
+    "l03",
+    "l05",
+    "l07",
+    "l09",
+    "l11",
+    "l13",
+    "l15",
+    "l17",
+    "l19",
+    "l21",
+    "l23",
+    "l25",
+    "l27",
+    "l29",
+    "l31",
+    "l33",
+    "l35",
+    "l37",
+    "l39"
+   ],
+   "peak_requests_per_minute": 4,
+   "peak_tokens_per_minute": 240000,
+   "requests_available_today": 20,
+   "requests_used": 20,
+   "rpm": 5,
+   "tier": "distant",
+   "tokens_used": 1200000,
+   "tpm": 250000
+  },
+  "gemma-4-26b": {
+   "horizon_minutes": 30,
+   "jobs": [
+    "x48",
+    "x50",
+    "x52",
+    "x54",
+    "x56",
+    "x58",
+    "x60",
+    "x62",
+    "x64",
+    "x66",
+    "x68",
+    "x70",
+    "x72",
+    "x74",
+    "x76",
+    "x78",
+    "y0",
+    "y2",
+    "y4"
+   ],
+   "peak_requests_per_minute": 13,
+   "peak_tokens_per_minute": 15600,
+   "requests_available_today": 14400,
+   "requests_used": 19,
+   "rpm": 30,
+   "tier": "distant",
+   "tokens_used": 21900,
+   "tpm": 16000
+  },
+  "gemma-4-31b": {
+   "horizon_minutes": 30,
+   "jobs": [
+    "x49",
+    "x51",
+    "x53",
+    "x55",
+    "x57",
+    "x59",
+    "x61",
+    "x63",
+    "x65",
+    "x67",
+    "x69",
+    "x71",
+    "x73",
+    "x75",
+    "x77",
+    "x79",
+    "y1",
+    "y3",
+    "y5"
+   ],
+   "peak_requests_per_minute": 13,
+   "peak_tokens_per_minute": 15600,
+   "requests_available_today": 14400,
+   "requests_used": 19,
+   "rpm": 30,
+   "tier": "distant",
+   "tokens_used": 21900,
+   "tpm": 16000
+  },
+  "local": {
+   "horizon_minutes": 30,
+   "jobs": [
+    "p00",
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "x00",
+    "x01",
+    "x02",
+    "x03",
+    "x04",
+    "x05",
+    "x06",
+    "x07",
+    "x08",
+    "x09",
+    "x10",
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x15",
+    "x16",
+    "x17",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22",
+    "x23",
+    "x24",
+    "x25",
+    "x26",
+    "x27",
+    "x28",
+    "x29",
+    "x30",
+    "x31",
+    "x32",
+    "x33",
+    "x34",
+    "x35",
+    "x36",
+    "x37",
+    "x38",
+    "x39",
+    "x40",
+    "x41",
+    "x42",
+    "x43",
+    "x44",
+    "x45",
+    "x46",
+    "x47"
+   ],
+   "peak_requests_per_minute": 2,
+   "peak_tokens_per_minute": 3000,
+   "requests_available_today": null,
+   "requests_used": 60,
+   "rpm": 2,
+   "tier": "local",
+   "tokens_used": 75600,
+   "tpm": 8000
+  }
+ },
+ "result": {
+  "engines_used": [
+   "gemini-2.5-flash-lite",
+   "gemini-3-flash",
+   "gemma-4-26b",
+   "gemma-4-31b",
+   "local"
+  ],
+  "scheduled": 138,
+  "unassigned": 9,
+  "violations": []
+ },
+ "titre": "Ordonnanceur de lots qui répartit le travail selon les quotas",
+ "unassigned": [
+  {
+   "job": "l40",
+   "reason": "capacité totale insuffisante : aucun moteur autorisé n'a de quota dans l'horizon"
+  },
+  {
+   "job": "l41",
+   "reason": "capacité totale insuffisante : aucun moteur autorisé n'a de quota dans l'horizon"
+  },
+  {
+   "job": "l42",
+   "reason": "capacité totale insuffisante : aucun moteur autorisé n'a de quota dans l'horizon"
+  },
+  {
+   "job": "l43",
+   "reason": "capacité totale insuffisante : aucun moteur autorisé n'a de quota dans l'horizon"
+  },
+  {
+   "job": "l44",
+   "reason": "capacité totale insuffisante : aucun moteur autorisé n'a de quota dans l'horizon"
+  },
+  {
+   "job": "pb0",
+   "reason": "tâche privée : capacité locale insuffisante dans l'horizon, aucune escalade permise (ADR 0011)"
+  },
+  {
+   "job": "pb1",
+   "reason": "tâche privée : capacité locale insuffisante dans l'horizon, aucune escalade permise (ADR 0011)"
+  },
+  {
+   "job": "pr0",
+   "reason": "tâche privée d'une classe hors local : elle ne quitte pas le local, elle attend (ADR 0011)"
+  },
+  {
+   "job": "r0",
+   "reason": "refus : aucune escalade sur refus (ADR 0011), tâche à arbitrer (ADR 0008)"
+  }
+ ]
+}
