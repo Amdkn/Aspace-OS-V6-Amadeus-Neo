@@ -15,3 +15,5 @@ for g in knowledge capability authority evidence; do
   echo "$g nodes_with_relation_and_provenance=$N"; test "$N" -ge 1
 done
 echo "W02-M03 rehearsal OK"
+# Graphes tirés de fichiers versionnés à un commit figé (dépôt synthétique en CI), provenance par SHA-256.
+estate/tests/rehearse_graphs_sources.sh
