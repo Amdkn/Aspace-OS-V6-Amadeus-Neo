@@ -1,0 +1,58 @@
+name: W09-M02 autoclose
+
+# Une mission prête est vérifiée puis close sans clic humain.
+# Déclencheurs automatiques seulement : chaque fusion sur main et chaque jour.
+# Sans les secrets V6_SUPABASE_URL et V6_SUPABASE_SERVICE_ROLE_KEY, la preuve est produite mais rien n'est écrit.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  autoclose:
+    name: Verify and close the test mission
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MISSION: ${{ vars.V6_AUTOCLOSE_MISSION || 'V6-W09-M99' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Produce the evidence
+        run: |
+          set -euo pipefail
+          {
+            echo "mission=$MISSION"
+            echo "repository=$GITHUB_REPOSITORY"
+            echo "commit=$GITHUB_SHA"
+            echo "run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "checked_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "tree_sha256=$(git ls-files -s | sha256sum | cut -d' ' -f1)"
+          } > evidence.txt
+          echo "EVIDENCE_SHA256=$(sha256sum evidence.txt | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          cat evidence.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w09-m02-evidence
+          path: evidence.txt
+      - name: Close the mission with a ci receipt
+        env:
+          SUPABASE_URL: ${{ secrets.V6_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.V6_SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
+            echo "Secrets absents : preuve produite, aucune écriture."
+            exit 0
+          fi
+          body=$(jq -n --arg m "$MISSION" --arg u "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --arg s "$EVIDENCE_SHA256" \
+                 '{p_mission:$m, p_evidence_url:$u, p_evidence_sha256:$s}')
+          curl -fsS -X POST "$SUPABASE_URL/rest/v1/rpc/v6_autoclose" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Content-Type: application/json" --data "$body" | tee result.json
+          jq -e '.result == "done" or .result == "already_done"' result.json
