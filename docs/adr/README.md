@@ -1,5 +1,7 @@
 # Décisions d'architecture V6
 
+La charte de gouvernance V6 ([../GOUVERNANCE.md](../GOUVERNANCE.md)) rassemble ces décisions en règles de fonctionnement.
+
 Chaque décision suit la même forme : contexte, décision, conséquences. Une décision remplacée reste ici, marquée comme telle. Un amendement s'ajoute en fin de décision, daté, sans réécrire le texte d'origine.
 
 Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources de vérité (0016, amendements 0001 et 0002) ; 2. chaîne de verdict (0012) ; 3. contrat des boucles et fin de vie de V5 (0009, 0010, 0014).
