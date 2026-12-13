@@ -1,0 +1,9 @@
+# Registry Sync V1 — deployment and handoff
+
+Existing Supabase V6 migration `20261213135027_v6_drive_registry_sync_v1` applied. SQL source: [drive_sync_v1.sql](drive_sync_v1.sql). Do not reapply to a database with this migration already recorded. Root IDs and private manifests remain in Supabase, not in Git. The privileged invoker accepts a manifest supplied by an authorized Drive collector. Latest run manifest is the current observed tree; asset_relation retains historical links. Coverage is conservatively partial (metadata only). Run hashes are content fingerprints, not independently signed R10 receipts.
+
+Live validation on 2026-12-13: 68 objects, one corrected native ID, same-run replay recognized, identical subsequent manifest produced 0 new assets/observations/relations. Table RLS enabled and anonymous/authenticated/service_role read revoked; function execute revoked for those roles. Further negative tests: PASS replay, duplicate rejection, stale scan rejection, run-ID collision rejection, no additional run writes.
+
+An hourly ChatGPT scheduled collector has been enabled through existing authorized connectors. Its first scheduled execution is not yet verified. It does not expose Drive, close missions, remove files or execute arbitrary content. No provider-independent collector credentials provisioned. No WorkGraph automatic dispatch from registry events yet; native mission_event only permits created/state_changed/receipt_added and should not be repurposed. Connect future event consumer through an explicit contract rather than fabricated mission events.
+
+Acceptance still open: independent CI migration replay, recurring connector run verification, native deterministic Drive collector with scoped OAuth and bounded retries, governed WorkGraph consumer. The SQL component is deployed; do not claim full end-to-end provider independence.
