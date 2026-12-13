@@ -4,6 +4,8 @@ La charte de gouvernance V6 ([../GOUVERNANCE.md](../GOUVERNANCE.md)) rassemble c
 
 Chaque décision suit la même forme : contexte, décision, conséquences. Une décision remplacée reste ici, marquée comme telle. Un amendement s'ajoute en fin de décision, daté, sans réécrire le texte d'origine.
 
+Les ADR 0018 à 0024 viennent de la lecture complète des sessions ChatGPT d'Amadeus (octobre à décembre 2026).
+
 Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources de vérité (0016, amendements 0001 et 0002) ; 2. chaîne de verdict (0012) ; 3. contrat des boucles et fin de vie de V5 (0009, 0010, 0014).
 
 | N° | Décision | Statut |
@@ -25,3 +27,10 @@ Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources 
 | 0015 | [Une CI n'est verte que sur ce qu'elle a exécuté](0015-ci-verte-probante.md) | Proposée |
 | 0016 | [Hiérarchie des sources de vérité ; Supabase reconstructible depuis le dépôt](0016-sources-de-verite-supabase-reconstructible.md) | Proposée |
 | 0017 | [Un seul écrivain par ressource : une identité et un bail par agent](0017-une-identite-et-un-bail-par-ecrivain.md) | Proposée |
+| 0018 | [Les sept actifs souverains structurent V6](0018-sept-actifs-souverains.md) | Adoptée (principe) · découpage proposé |
+| 0019 | [Les neuf invariants du L0 de V6](0019-neuf-invariants-l0.md) | Proposée, à ratifier par Amadeus |
+| 0020 | [États de mission et économie de l'attention](0020-etats-de-mission-et-economie-d-attention.md) | Adoptée |
+| 0021 | [La priorité n'est pas la séquentialité ; l'ambition fixe le périmètre](0021-priorite-n-est-pas-sequentialite.md) | Adoptée |
+| 0022 | [Le benchmark de souveraineté devient une suite de tests](0022-benchmark-de-souverainete.md) | Proposée |
+| 0023 | [Des rôles par contrat ; l'affectation des modèles dans une table révisable](0023-roles-par-contrat-routeur-de-capacites.md) | Adoptée (principe) · table proposée |
+| 0024 | [Une première entreprise réelle comme terrain de l'Enterprise Factory](0024-liberty-ride-premier-organisme.md) | Proposée |
