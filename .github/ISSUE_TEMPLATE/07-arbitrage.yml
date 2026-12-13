@@ -1,0 +1,34 @@
+name: "ADR — Arbitrage"
+description: "Décision substantielle à trancher (MGP §7)"
+title: "[ADR] "
+labels: ["type:adr", "gtd:capture"]
+body:
+  - type: textarea
+    id: resultat
+    attributes:
+      label: Résultat attendu
+      description: Ce qui doit être vrai quand c'est fini.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Domaine
+      options: ["os:tech", "os:life", "os:business", "os:areas", "os:neo"]
+  - type: dropdown
+    id: autorite
+    attributes:
+      label: Autorité
+      options: ["authority:s0", "authority:a0", "authority:s1", "authority:s2", "authority:s3"]
+  - type: dropdown
+    id: risque
+    attributes:
+      label: Risque
+      options: ["risk:low", "risk:medium", "risk:high", "risk:critical"]
+  - type: textarea
+    id: preuve
+    attributes:
+      label: Preuve de réussite
+      description: Le reçu qui prouvera le résultat. Une issue se ferme sur un résultat vérifié, pas sur une PR fusionnée.
+    validations:
+      required: true
