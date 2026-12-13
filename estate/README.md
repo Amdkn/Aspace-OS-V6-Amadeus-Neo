@@ -43,6 +43,7 @@ le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
   justified status for every entry without a video (removed or private, ad redirect, community post,
   external link); an unclassified entry fails the run.
 - `conversations/refresh_youtube_api.py`: live check through the YouTube Data API v3, 50 ids per call.
+- `conversations/refresh_youtube_oembed.py` (ADR 0005): the keyless path, through public YouTube oEmbed, 4 requests per second at most, resumable through a state file, `--chunk N` for batch loading; `oembed_available` (title · channel) or `oembed_unavailable` (removed, private or not embeddable). Limit: oEmbed gives no duration and no statistics. Rehearsed in `tests/rehearse.sh` on `tests/fixture_youtube_oembed/`.
 - Only ids, dates, counts and digests reach the SQL. The real exports and the generated SQL stay in the
   owner's private registry; this repository holds synthetic fixtures only
   (`tests/fixture_gemini/`, `tests/fixture_chatgpt/`, `tests/fixture_youtube.csv`, `tests/fixture_youtube_api/`).
