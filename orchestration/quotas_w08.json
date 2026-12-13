@@ -1,0 +1,64 @@
+{
+ "mission": "V6-W08-M01",
+ "read_at": "2026-12-13T14:40:00Z",
+ "note": "Plans et plafonds par console, relevés dans les consoles du propriétaire. Les montants et usages détaillés restent dans le registre privé.",
+ "consoles": [
+  {
+   "console": "Google AI Studio",
+   "plan": "niveau sans frais",
+   "limits": "voir engines_w08.json",
+   "status": "relevé"
+  },
+  {
+   "console": "Supabase",
+   "plan": "Free",
+   "limits": {
+    "database_gb": 0.5,
+    "egress_gb": 5,
+    "edge_function_invocations": 500000,
+    "realtime_peak_connections": 200,
+    "realtime_messages": 2000000,
+    "log_ingestion_gb": 1
+   },
+   "status": "relevé, aucun quota dépassé"
+  },
+  {
+   "console": "GitHub Actions",
+   "plan": "GitHub Free",
+   "limits": "usage mesuré entièrement couvert par l'usage inclus ce mois-ci",
+   "status": "relevé"
+  },
+  {
+   "console": "Vercel",
+   "plan": "Hobby, fenêtre glissante de 30 jours",
+   "limits": "plafonds du plan Hobby",
+   "status": "relevé"
+  },
+  {
+   "console": "Google Colab",
+   "plan": "Google AI Pro, unités de calcul mensuelles",
+   "limits": {
+    "compute_units_available": 600,
+    "usage_rate_per_hour": 0,
+    "active_sessions": 0
+   },
+   "status": "relevé dans le panneau Ressources, sans connecter de runtime",
+   "read_at": "2026-12-13T14:38:00Z"
+  },
+  {
+   "console": "Kaggle",
+   "plan": "compte gratuit",
+   "limits": {
+    "gpu_hours_per_week": 30,
+    "tpu_hours_per_week": 20,
+    "private_datasets_gb": 214.75,
+    "private_models_gb": 214.75,
+    "ai_models_usd_per_day": 10,
+    "ai_models_usd_per_month": 100,
+    "used": "0 sur chaque quota"
+   },
+   "status": "relevé dans les réglages du compte ; téléphone et identité non vérifiés",
+   "read_at": "2026-12-13T14:37:00Z"
+  }
+ ]
+}

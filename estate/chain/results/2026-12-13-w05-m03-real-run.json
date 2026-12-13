@@ -1,0 +1,994 @@
+{
+ "mission": "V6-W05-M03",
+ "host": "poste du propriétaire (CPU, sans GPU)",
+ "python": "3.12.9",
+ "prefetch_seconds": 36.0,
+ "models": {
+  "asr": "whisperx small int8 cpu (faster-whisper)",
+  "entities": "fastino/gliner2-base-v1, licence apache-2.0 (fiche du modèle)"
+ },
+ "passes": [
+  {
+   "run_id": "20261213T034243Z-931800-e4d10822",
+   "label": "1-reel-A-cache-vide",
+   "record": "summary",
+   "batch": "w05-m03-lot-epreuve-reel",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "e4d108228bf5d0e3901d1b8b6020c25f65c79a1ee2cb0f5210824e1ff4a595cb",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "whisperx",
+     "version": "1",
+     "kind": "real",
+     "params": {
+      "whisper_arch": "small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "language": "fr",
+      "batch_size": 4
+     },
+     "available": true,
+     "availability": "paquet whisperx présent"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "gliner2",
+     "version": "1",
+     "kind": "real",
+     "params": {
+      "checkpoint": "fastino/gliner2-base-v1",
+      "labels": [
+       "personne",
+       "organisation",
+       "lieu",
+       "logiciel",
+       "date"
+      ],
+      "threshold": 0.5,
+      "trial_only": true
+     },
+     "available": true,
+     "availability": "paquet gliner2 présent",
+     "passport": {
+      "candidate": "gliner",
+      "level": "L0 (hypothèse)",
+      "weights_licence": "non confirmée",
+      "source": "estate/stap/candidates_w06.json"
+     }
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 21.979479,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 0.27,
+     "compute_chars_per_second": 98.2,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null,
+     "media_seconds_computed": 117.06
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.028434,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 211.02,
+     "compute_chars_per_second": 75860.4,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 19.914426,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 0.3,
+     "compute_chars_per_second": 108.3,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    }
+   },
+   "outputs_sha256": "588ce2b1edfa26cb6f50f86b40ef82c54a01966fff556a8091dc2f7543fa688b",
+   "per_item_output_sha256": {
+    "ep01": "5d46e17ac81b3685d49c9c0013fcf905dcf80707f25273a1b459475e289642f6",
+    "ep02": "5af3bf16283c5c61ba7b67607e10c3b4b4046e7aadb2ee646f7e2bf527301697",
+    "ep03": "0822b0ba2ecbf75a7921a2ccb2a153a169115c68489d17641ca77a23dd9cb2c9",
+    "ep04": "da5ce85b620997677065679fbc3d01ac99e5df172024a1ebfcb534bde061415a",
+    "tts01": "92baed24fc9f30e6bd9f4fd004a4e1c5b4db7e1c6afa9e2934bdc7ec99a5b065",
+    "tts02": "17de8d1088b7868856fa601dc7727d645fc35cdc1b21bc3e2eb1ec31776cbed6"
+   },
+   "python": "3.12.9",
+   "logged_at": "2026-12-13T03:43:25Z"
+  },
+  {
+   "run_id": "20261213T034325Z-585700-229a378d",
+   "label": "2-extracteur-B",
+   "record": "summary",
+   "batch": "w05-m03-lot-epreuve-reel",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "229a378ddf0e4b607680b1fe6f56213d52e7a366ed6f7c6c2612f11e73f824af",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "whisperx",
+     "version": "1",
+     "kind": "real",
+     "params": {
+      "whisper_arch": "small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "language": "fr",
+      "batch_size": 4
+     },
+     "available": true,
+     "availability": "paquet whisperx présent"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "standin-ner-gazetteer",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {
+      "gazetteer": {
+       "personne": [
+        "Ada Lovelace",
+        "Alan Turing",
+        "Marie Curie"
+       ],
+       "organisation": [
+        "Mozilla",
+        "Wikipédia",
+        "GitHub",
+        "Supabase"
+       ],
+       "lieu": [
+        "Lyon",
+        "Marseille",
+        "Bordeaux"
+       ],
+       "logiciel": [
+        "Python",
+        "PostgreSQL",
+        "Firefox",
+        "WhisperX",
+        "GLiNER",
+        "WebVTT"
+       ]
+      }
+     },
+     "available": true,
+     "availability": "bibliothèque standard"
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.037583,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 159.65,
+     "replay_chars_per_second": 57445.9
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.041548,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 144.41,
+     "replay_chars_per_second": 51916.0
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.035276,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 170.09,
+     "compute_chars_per_second": 61146.6,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    }
+   },
+   "outputs_sha256": "c25c2b67fb3d2839786e3fba28a437ab62aba676bbb153689f102631178366ef",
+   "per_item_output_sha256": {
+    "ep01": "70468250ae90620a77b243da5c3026aca3bf70c118c984af35c1293057e119b1",
+    "ep02": "fe25bcaf184744a34fad51abaefc1d9bf040322ca33ca29bc7e90b143bff8086",
+    "ep03": "721e18ce2048caadbd0da7503ed44c24373f06daf2a5a6ec2c3ababcfcceb2ae",
+    "ep04": "0afe4dd17b84b4eb425d6a65e5906e607df8e88220da4ccd1a6ed7de440348c5",
+    "tts01": "08edf15f493b92dd5fc47d7a6947b3fab9d5353dd6da32b66afeb92da65076ad",
+    "tts02": "b8c52d4bc566ce6734b136e123d5fa394838b6b60796e4c7727ba853499099b8"
+   },
+   "python": "3.12.9",
+   "logged_at": "2026-12-13T03:43:25Z"
+  },
+  {
+   "run_id": "20261213T034325Z-774200-e4d10822",
+   "label": "3-retour-A",
+   "record": "summary",
+   "batch": "w05-m03-lot-epreuve-reel",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "e4d108228bf5d0e3901d1b8b6020c25f65c79a1ee2cb0f5210824e1ff4a595cb",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "whisperx",
+     "version": "1",
+     "kind": "real",
+     "params": {
+      "whisper_arch": "small",
+      "device": "cpu",
+      "compute_type": "int8",
+      "language": "fr",
+      "batch_size": 4
+     },
+     "available": true,
+     "availability": "paquet whisperx présent"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "gliner2",
+     "version": "1",
+     "kind": "real",
+     "params": {
+      "checkpoint": "fastino/gliner2-base-v1",
+      "labels": [
+       "personne",
+       "organisation",
+       "lieu",
+       "logiciel",
+       "date"
+      ],
+      "threshold": 0.5,
+      "trial_only": true
+     },
+     "available": true,
+     "availability": "paquet gliner2 présent",
+     "passport": {
+      "candidate": "gliner",
+      "level": "L0 (hypothèse)",
+      "weights_licence": "non confirmée",
+      "source": "estate/stap/candidates_w06.json"
+     }
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.004203,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 1427.42,
+     "replay_chars_per_second": 513631.8
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.003812,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 1573.81,
+     "replay_chars_per_second": 565785.3
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.037369,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 160.56,
+     "replay_chars_per_second": 57721.3
+    }
+   },
+   "outputs_sha256": "588ce2b1edfa26cb6f50f86b40ef82c54a01966fff556a8091dc2f7543fa688b",
+   "per_item_output_sha256": {
+    "ep01": "5d46e17ac81b3685d49c9c0013fcf905dcf80707f25273a1b459475e289642f6",
+    "ep02": "5af3bf16283c5c61ba7b67607e10c3b4b4046e7aadb2ee646f7e2bf527301697",
+    "ep03": "0822b0ba2ecbf75a7921a2ccb2a153a169115c68489d17641ca77a23dd9cb2c9",
+    "ep04": "da5ce85b620997677065679fbc3d01ac99e5df172024a1ebfcb534bde061415a",
+    "tts01": "92baed24fc9f30e6bd9f4fd004a4e1c5b4db7e1c6afa9e2934bdc7ec99a5b065",
+    "tts02": "17de8d1088b7868856fa601dc7727d645fc35cdc1b21bc3e2eb1ec31776cbed6"
+   },
+   "python": "3.12.9",
+   "logged_at": "2026-12-13T03:43:25Z"
+  }
+ ],
+ "entities_pass1": {
+  "ep01": {
+   "entities": [
+    {
+     "text": "série synthétique",
+     "label": "logiciel",
+     "start": 32,
+     "end": 49,
+     "sentence": 0,
+     "confidence": 0.6799
+    },
+    {
+     "text": "série synthétique",
+     "label": "organisation",
+     "start": 32,
+     "end": 49,
+     "sentence": 0,
+     "confidence": 0.7828
+    },
+    {
+     "text": "chaîne de transcription",
+     "label": "organisation",
+     "start": 70,
+     "end": 93,
+     "sentence": 1,
+     "confidence": 1.0
+    },
+    {
+     "text": "Lyon",
+     "label": "lieu",
+     "start": 107,
+     "end": 111,
+     "sentence": 1,
+     "confidence": 1.0
+    },
+    {
+     "text": "13 décembre 2026",
+     "label": "date",
+     "start": 115,
+     "end": 131,
+     "sentence": 1,
+     "confidence": 1.0
+    },
+    {
+     "text": "WebVTT",
+     "label": "organisation",
+     "start": 171,
+     "end": 177,
+     "sentence": 2,
+     "confidence": 0.9775
+    },
+    {
+     "text": "Ada Lovelace",
+     "label": "personne",
+     "start": 207,
+     "end": 219,
+     "sentence": 3,
+     "confidence": 1.0
+    },
+    {
+     "text": "Alan Turing",
+     "label": "personne",
+     "start": 257,
+     "end": 268,
+     "sentence": 3,
+     "confidence": 1.0
+    },
+    {
+     "text": "Python",
+     "label": "logiciel",
+     "start": 335,
+     "end": 341,
+     "sentence": 4,
+     "confidence": 1.0
+    },
+    {
+     "text": "PostgreSQL",
+     "label": "logiciel",
+     "start": 370,
+     "end": 380,
+     "sentence": 4,
+     "confidence": 1.0
+    },
+    {
+     "text": "SHA-256",
+     "label": "logiciel",
+     "start": 416,
+     "end": 423,
+     "sentence": 5,
+     "confidence": 0.8412
+    },
+    {
+     "text": "cache",
+     "label": "lieu",
+     "start": 437,
+     "end": 442,
+     "sentence": 5,
+     "confidence": 0.5425
+    },
+    {
+     "text": "Marseille",
+     "label": "lieu",
+     "start": 480,
+     "end": 489,
+     "sentence": 6,
+     "confidence": 1.0
+    },
+    {
+     "text": "suite",
+     "label": "date",
+     "start": 498,
+     "end": 503,
+     "sentence": 6,
+     "confidence": 0.7224
+    }
+   ],
+   "count": 14,
+   "labels": {
+    "date": 2,
+    "lieu": 3,
+    "logiciel": 4,
+    "organisation": 3,
+    "personne": 2
+   }
+  },
+  "ep02": {
+   "entities": [
+    {
+     "text": "distant",
+     "label": "lieu",
+     "start": 85,
+     "end": 92,
+     "sentence": 1,
+     "confidence": 0.5432
+    },
+    {
+     "text": "Wikipédia",
+     "label": "organisation",
+     "start": 102,
+     "end": 111,
+     "sentence": 2,
+     "confidence": 1.0
+    },
+    {
+     "text": "2001-01-15",
+     "label": "date",
+     "start": 158,
+     "end": 168,
+     "sentence": 2,
+     "confidence": 1.0
+    },
+    {
+     "text": "fondation Mozilla",
+     "label": "organisation",
+     "start": 173,
+     "end": 190,
+     "sentence": 3,
+     "confidence": 0.806
+    },
+    {
+     "text": "Marie Curie",
+     "label": "personne",
+     "start": 231,
+     "end": 242,
+     "sentence": 4,
+     "confidence": 0.9999
+    },
+    {
+     "text": "physique",
+     "label": "lieu",
+     "start": 270,
+     "end": 278,
+     "sentence": 4,
+     "confidence": 0.6339
+    },
+    {
+     "text": "chimie",
+     "label": "lieu",
+     "start": 287,
+     "end": 293,
+     "sentence": 4,
+     "confidence": 0.7507
+    },
+    {
+     "text": "Supabase",
+     "label": "organisation",
+     "start": 307,
+     "end": 315,
+     "sentence": 5,
+     "confidence": 0.9886
+    },
+    {
+     "text": "Bordeaux",
+     "label": "lieu",
+     "start": 366,
+     "end": 374,
+     "sentence": 6,
+     "confidence": 1.0
+    },
+    {
+     "text": "équipe",
+     "label": "organisation",
+     "start": 378,
+     "end": 384,
+     "sentence": 6,
+     "confidence": 0.9999
+    }
+   ],
+   "count": 10,
+   "labels": {
+    "date": 1,
+    "lieu": 4,
+    "organisation": 4,
+    "personne": 1
+   }
+  },
+  "ep03": {
+   "entities": [
+    {
+     "text": "Troisième épisode",
+     "label": "personne",
+     "start": 0,
+     "end": 17,
+     "sentence": 0,
+     "confidence": 0.5935
+    },
+    {
+     "text": "WhisperX",
+     "label": "organisation",
+     "start": 101,
+     "end": 109,
+     "sentence": 1,
+     "confidence": 1.0
+    },
+    {
+     "text": "GLiNER",
+     "label": "organisation",
+     "start": 162,
+     "end": 168,
+     "sentence": 2,
+     "confidence": 0.5452
+    },
+    {
+     "text": "entités",
+     "label": "organisation",
+     "start": 180,
+     "end": 187,
+     "sentence": 2,
+     "confidence": 0.7832
+    },
+    {
+     "text": "licence des poids",
+     "label": "organisation",
+     "start": 227,
+     "end": 244,
+     "sentence": 3,
+     "confidence": 0.9998
+    },
+    {
+     "text": "1er janvier 2027",
+     "label": "date",
+     "start": 362,
+     "end": 378,
+     "sentence": 5,
+     "confidence": 0.9751
+    },
+    {
+     "text": "chaîne",
+     "label": "organisation",
+     "start": 383,
+     "end": 389,
+     "sentence": 5,
+     "confidence": 0.9999
+    },
+    {
+     "text": "lot autorisé",
+     "label": "lieu",
+     "start": 410,
+     "end": 422,
+     "sentence": 5,
+     "confidence": 0.9985
+    },
+    {
+     "text": "GitHub",
+     "label": "organisation",
+     "start": 424,
+     "end": 430,
+     "sentence": 6,
+     "confidence": 0.9968
+    },
+    {
+     "text": "Lyon",
+     "label": "lieu",
+     "start": 456,
+     "end": 460,
+     "sentence": 6,
+     "confidence": 0.9999
+    },
+    {
+     "text": "Marseille",
+     "label": "lieu",
+     "start": 464,
+     "end": 473,
+     "sentence": 6,
+     "confidence": 0.9999
+    }
+   ],
+   "count": 11,
+   "labels": {
+    "date": 1,
+    "lieu": 3,
+    "organisation": 6,
+    "personne": 1
+   }
+  },
+  "ep04": {
+   "entities": [
+    {
+     "text": "cache",
+     "label": "lieu",
+     "start": 23,
+     "end": 28,
+     "sentence": 0,
+     "confidence": 0.9599
+    },
+    {
+     "text": "La clé",
+     "label": "organisation",
+     "start": 50,
+     "end": 56,
+     "sentence": 1,
+     "confidence": 0.9585
+    },
+    {
+     "text": "entrée",
+     "label": "lieu",
+     "start": 82,
+     "end": 88,
+     "sentence": 1,
+     "confidence": 0.9212
+    },
+    {
+     "text": "étape",
+     "label": "lieu",
+     "start": 92,
+     "end": 97,
+     "sentence": 1,
+     "confidence": 0.8872
+    },
+    {
+     "text": "version",
+     "label": "logiciel",
+     "start": 102,
+     "end": 109,
+     "sentence": 1,
+     "confidence": 0.6768
+    },
+    {
+     "text": "modèle",
+     "label": "logiciel",
+     "start": 114,
+     "end": 120,
+     "sentence": 1,
+     "confidence": 0.9068
+    },
+    {
+     "text": "paramètres",
+     "label": "logiciel",
+     "start": 128,
+     "end": 138,
+     "sentence": 1,
+     "confidence": 0.859
+    },
+    {
+     "text": "entrée",
+     "label": "lieu",
+     "start": 145,
+     "end": 151,
+     "sentence": 2,
+     "confidence": 0.9711
+    },
+    {
+     "text": "clé",
+     "label": "lieu",
+     "start": 170,
+     "end": 173,
+     "sentence": 2,
+     "confidence": 0.9755
+    },
+    {
+     "text": "Alan Turing",
+     "label": "personne",
+     "start": 189,
+     "end": 200,
+     "sentence": 3,
+     "confidence": 1.0
+    },
+    {
+     "text": "PostgreSQL",
+     "label": "logiciel",
+     "start": 236,
+     "end": 246,
+     "sentence": 4,
+     "confidence": 0.9999
+    },
+    {
+     "text": "Python",
+     "label": "logiciel",
+     "start": 250,
+     "end": 256,
+     "sentence": 4,
+     "confidence": 0.9999
+    },
+    {
+     "text": "JSONL",
+     "label": "organisation",
+     "start": 304,
+     "end": 309,
+     "sentence": 5,
+     "confidence": 0.8783
+    },
+    {
+     "text": "Bordeaux",
+     "label": "lieu",
+     "start": 379,
+     "end": 387,
+     "sentence": 6,
+     "confidence": 1.0
+    },
+    {
+     "text": "20 janvier 2027",
+     "label": "date",
+     "start": 391,
+     "end": 406,
+     "sentence": 6,
+     "confidence": 1.0
+    }
+   ],
+   "count": 15,
+   "labels": {
+    "date": 1,
+    "lieu": 6,
+    "logiciel": 5,
+    "organisation": 2,
+    "personne": 1
+   }
+  },
+  "tts01": {
+   "entities": [
+    {
+     "text": "Adalavlaissa",
+     "label": "personne",
+     "start": 0,
+     "end": 12,
+     "sentence": 0,
+     "confidence": 0.9993
+    },
+    {
+     "text": "Piton",
+     "label": "personne",
+     "start": 24,
+     "end": 29,
+     "sentence": 0,
+     "confidence": 0.9951
+    },
+    {
+     "text": "Lyon",
+     "label": "lieu",
+     "start": 32,
+     "end": 36,
+     "sentence": 0,
+     "confidence": 0.999
+    },
+    {
+     "text": "Mozilla",
+     "label": "organisation",
+     "start": 56,
+     "end": 63,
+     "sentence": 0,
+     "confidence": 0.9678
+    },
+    {
+     "text": "12 mars",
+     "label": "date",
+     "start": 89,
+     "end": 96,
+     "sentence": 0,
+     "confidence": 0.9997
+    },
+    {
+     "text": "Alan Thorin",
+     "label": "personne",
+     "start": 107,
+     "end": 118,
+     "sentence": 0,
+     "confidence": 0.9999
+    },
+    {
+     "text": "Marseille",
+     "label": "lieu",
+     "start": 146,
+     "end": 155,
+     "sentence": 0,
+     "confidence": 0.9994
+    }
+   ],
+   "count": 7,
+   "labels": {
+    "date": 1,
+    "lieu": 2,
+    "organisation": 1,
+    "personne": 3
+   }
+  },
+  "tts02": {
+   "entities": [
+    {
+     "text": "Marie Curie",
+     "label": "personne",
+     "start": 0,
+     "end": 11,
+     "sentence": 0,
+     "confidence": 1.0
+    },
+    {
+     "text": "Bordeaux",
+     "label": "lieu",
+     "start": 24,
+     "end": 32,
+     "sentence": 0,
+     "confidence": 1.0
+    },
+    {
+     "text": "JTUP",
+     "label": "logiciel",
+     "start": 38,
+     "end": 42,
+     "sentence": 0,
+     "confidence": 1.0
+    },
+    {
+     "text": "Supabase",
+     "label": "logiciel",
+     "start": 46,
+     "end": 54,
+     "sentence": 0,
+     "confidence": 1.0
+    },
+    {
+     "text": "Firefox",
+     "label": "logiciel",
+     "start": 90,
+     "end": 97,
+     "sentence": 0,
+     "confidence": 1.0
+    },
+    {
+     "text": "20 juin",
+     "label": "date",
+     "start": 106,
+     "end": 113,
+     "sentence": 0,
+     "confidence": 1.0
+    },
+    {
+     "text": "Wikipédia",
+     "label": "organisation",
+     "start": 115,
+     "end": 124,
+     "sentence": 0,
+     "confidence": 1.0
+    }
+   ],
+   "count": 7,
+   "labels": {
+    "date": 1,
+    "lieu": 1,
+    "logiciel": 3,
+    "organisation": 1,
+    "personne": 1
+   }
+  }
+ },
+ "asr_quality": {
+  "tts01": {
+   "reference_chars": 157,
+   "wer": 0.3448,
+   "hypothesis": "Adalavlaissa présentait Piton à Lyon devant l'équipe de Mozilla. La réunion a eu lieu le 12 mars. Ensuite, Alan Thorin a parlé de post-Jérès QL à Marseille."
+  },
+  "tts02": {
+   "reference_chars": 155,
+   "wer": 0.0833,
+   "hypothesis": "Marie Curie travaille à Bordeaux avec JTUP et Supabase. Elle prépare une démonstration de Firefox pour le 20 juin. Wikipédia publiera le compte rendu."
+  }
+ },
+ "same_output_pass1_pass3": true
+}

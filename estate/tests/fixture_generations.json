@@ -1,0 +1,14 @@
+{"observed_at": "2026-12-13T00:00:00+00:00",
+ "assets": [
+  {"provider": "github", "scope": "fixture", "native_id": "1", "kind": "repository", "name": "fixture/Aspace_OS_V3", "state": "public"},
+  {"provider": "github", "scope": "fixture", "native_id": "2", "kind": "repository", "name": "fixture/Aspace_OS-V4", "state": "public/archived"},
+  {"provider": "github", "scope": "fixture", "native_id": "3", "kind": "repository", "name": "fixture/Aspace-OS-V4.1-Jumeau", "state": "public"},
+  {"provider": "github", "scope": "fixture", "native_id": "4", "kind": "repository", "name": "fixture/Aspace_OS_V5", "state": "public"},
+  {"provider": "github", "scope": "fixture", "native_id": "5", "kind": "repository", "name": "fixture/aspace-ui-core", "state": "public"},
+  {"provider": "github", "scope": "fixture", "native_id": "6", "kind": "repository", "name": "fixture/unrelated-tool", "state": "public"},
+  {"provider": "github", "scope": "fixture", "native_id": "7", "kind": "repository", "name": "fixture/Aspace-OS-V6-Neo", "state": "public"},
+  {"provider": "gdrive", "scope": "fixture-drive", "native_id": "FOLDER42", "kind": "folder", "name": "synthetic export", "generation": "V4.2", "source_ref": "gdrive:fixture-drive folder metadata, observed 2026-12-13"},
+  {"provider": "gdrive", "scope": "fixture-drive", "native_id": "FOLDER43", "kind": "folder", "name": "synthetic export", "generation": "V4.3", "source_ref": "gdrive:fixture-drive folder metadata, observed 2026-12-13"},
+  {"provider": "gdrive", "scope": "fixture-drive", "native_id": "FOLDER00", "kind": "folder", "name": "unrelated folder"}
+ ],
+ "coverage": []}
