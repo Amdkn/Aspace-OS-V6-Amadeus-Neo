@@ -1,4 +1,4 @@
-name: W03 estate collectors, W04 generations, W02 graphs, W05 conversations, W06 passports and promotion, W05-M03 chain
+name: W03 estate collectors, W04 generations, W02 graphs, W05 conversations, W06 passports and promotion, W05-M03 chain, W07-M02 substitution
 on:
   pull_request:
     paths: ['estate/**', '.github/workflows/estate-collectors.yml', 'supabase/migrations/**']
@@ -34,6 +34,7 @@ jobs:
           estate/tests/rehearse_passports.sh
           estate/tests/rehearse_passport_promotion.sh
           estate/tests/rehearse_chain.sh
+          estate/tests/rehearse_substitution.sh
           estate/tests/rehearse_generations.sh
           estate/tests/rehearse_graphs.sh
           estate/tests/rehearse_gemini_takeout.sh

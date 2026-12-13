@@ -56,3 +56,7 @@ le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
 ## W05-M03 — chaîne de traitement sans retraitement
 
 `estate/chain/chain.py` passe un lot par des étapes (segment, mots-clés, étiquettes) dont chaque sortie est rangée sous sha256(étape, modèle, version, entrée). Changer le modèle d'une étape ne refait que cette étape et les suivantes ; le débit de chaque étape est ajouté à un journal JSONL. Les modèles fournis sont locaux et déterministes ; un vrai modèle se branche sous un autre nom. Répétition : `estate/tests/rehearse_chain.sh` (lot synthétique `estate/tests/fixture_chain`).
+
+## W07-M02 — test 16, substitution d'intelligence
+
+`estate/benchmark/substitution.py` compare deux bras sur les questions du Sovereignty Benchmark, jugés par comparaison exacte : le traitement (Neo avec l'ontologie V6, réponses SQL de `run.py`) et le contrôle (un modèle frontière qui reçoit la question seule). Le rapport donne les deux scores, l'écart en points, le tableau des concordances et la part des gains qui portent sur des faits du patrimoine. Le contrôle se lance en direct avec `V6_CONTROL_ENDPOINT`, `V6_CONTROL_MODEL` et `V6_CONTROL_KEY`, ou depuis des réponses enregistrées. La répétition `estate/tests/rehearse_substitution.sh` utilise un contrôle synthétique étiqueté comme tel ; ce n'est pas une mesure.
