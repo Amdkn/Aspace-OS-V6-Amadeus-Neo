@@ -1,0 +1,112 @@
+name: WorkGraph issues mirror
+
+# ADR 0004 : une issue par mission, tenue à partir de la projection publique du WorkGraph.
+# Aucun secret : la projection se lit sans jeton, et l'écriture des issues passe par le GITHUB_TOKEN natif.
+# Chaque issue porte le titre « <ID> — <titre> » et les étiquettes mission:<ID> et state:<état>.
+# Ouverture et fermeture :
+#   - état done : l'issue est fermée ;
+#   - états capture, ready, blocked : l'issue est rouverte si elle est fermée ;
+#   - états running et review : l'issue garde l'état qu'un humain lui a donné. Fermer l'issue d'une mission
+#     running est le signal que Supabase tire (running -> review, ADR 0003) ; la rouvrir ici l'effacerait.
+# Le projet n° 14 ajoute ces issues et passe une carte à Done quand l'issue est fermée (règles intégrées).
+# Idempotent : une mission n'a jamais deux issues ; un second passage sans changement n'écrit rien.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: workgraph-issues-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Mirror missions to issues
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PUBLIC_URL: ${{ vars.V6_PUBLIC_WORKGRAPH_URL || 'https://lzduhdqzgcuxzvdjlqqt.supabase.co/functions/v1/v6-workgraph-public' }}
+    steps:
+      - name: Five passes, one minute apart
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          # Un passage : lire la projection, puis créer ou corriger les issues. Renvoie 1 si une écriture a échoué.
+          pass() {
+            local proj missions labels issues m id state title match n cur num patch body fail=0
+            proj=$(curl -fsS --max-time 20 -H 'Accept: application/json' "$PUBLIC_URL") \
+              || { echo "::warning::projection publique indisponible"; return 1; }
+            # Seules les missions bien formées passent ; le titre est nettoyé et borné.
+            missions=$(jq -c '[.missions[]?
+                | select((.mission_id | type) == "string" and (.mission_id | test("^V6-W(0[1-9]|10)-M[0-9]{2}$"))
+                     and (.state | type) == "string"
+                     and (.state | IN("capture", "ready", "running", "review", "done", "blocked"))
+                     and (.title | type) == "string")
+                | {id: .mission_id, state, title: (.title | gsub("[[:cntrl:]]"; " ") | .[0:200])}]' <<<"$proj") \
+              || { echo "::warning::projection illisible"; return 1; }
+
+            # Étiquettes manquantes : créées une fois.
+            labels=$(gh api --paginate -X GET "repos/$REPO/labels" -f per_page=100 --jq '.[].name') || return 1
+            while IFS= read -r l; do
+              [ -z "$l" ] && continue
+              grep -Fxq -- "$l" <<<"$labels" && continue
+              gh api -X POST "repos/$REPO/labels" -f name="$l" -f color=ededed >/dev/null || fail=1
+            done < <(jq -r '(.[] | "mission:" + .id), ("capture", "ready", "running", "review", "done", "blocked" | "state:" + .)' <<<"$missions")
+
+            # Toutes les issues qui portent une étiquette mission:, demandes de fusion exclues.
+            issues=$(gh api --paginate -X GET "repos/$REPO/issues" -f state=all -f per_page=100 \
+                       --jq '.[] | select(.pull_request == null)
+                             | {number, state, title, labels: [.labels[].name]}
+                             | select(any(.labels[]; startswith("mission:")))' | jq -s -c '.') || return 1
+
+            while IFS= read -r m; do
+              id=$(jq -r .id <<<"$m"); state=$(jq -r .state <<<"$m")
+              title="$id — $(jq -r .title <<<"$m")"
+              match=$(jq -c --arg l "mission:$id" '[.[] | select(.labels | index($l))] | sort_by(.number)' <<<"$issues")
+              n=$(jq length <<<"$match")
+              if [ "$n" -eq 0 ]; then
+                body=$(jq -n --arg t "$title" --arg id "$id" --arg s "$state" \
+                  '{title: $t, labels: ["mission:" + $id, "state:" + $s],
+                    body: ("Miroir de la mission " + $id + ", tenu par le workflow workgraph-issues-mirror à partir de la projection publique du WorkGraph.\n\nFermer cette issue quand la mission est en running la fait passer en review ; la rouvrir la ramène en running. Seul un reçu fait passer une mission à done.")}')
+                num=$(gh api -X POST "repos/$REPO/issues" --input - --jq .number <<<"$body") || { fail=1; continue; }
+                echo "$id : issue n° $num créée"
+                if [ "$state" = done ]; then
+                  gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed -f state_reason=completed >/dev/null || fail=1
+                fi
+                continue
+              fi
+              [ "$n" -gt 1 ] && echo "::warning::$id a $n issues ; seule la plus ancienne est tenue"
+              cur=$(jq -c '.[0]' <<<"$match")
+              num=$(jq -r .number <<<"$cur")
+              # Seules les différences sont envoyées : sans changement, rien n'est écrit.
+              patch=$(jq -c --arg t "$title" --arg s "$state" '
+                  . as $i
+                  | ([$i.labels[] | select(startswith("state:") | not)] + ["state:" + $s] | unique) as $want
+                  | {}
+                  | if $i.title != $t then .title = $t else . end
+                  | if ($i.labels | sort) != $want then .labels = $want else . end
+                  | if $s == "done" and $i.state == "open" then .state = "closed" | .state_reason = "completed"
+                    elif ($s | IN("capture", "ready", "blocked")) and $i.state == "closed" then .state = "open"
+                    else . end' <<<"$cur")
+              if [ "$patch" != "{}" ]; then
+                gh api -X PATCH "repos/$REPO/issues/$num" --input - >/dev/null <<<"$patch" || { fail=1; continue; }
+                echo "$id : issue n° $num mise à jour $patch"
+              fi
+            done < <(jq -c '.[]' <<<"$missions")
+            return "$fail"
+          }
+
+          ok=0
+          for i in 1 2 3 4 5; do
+            if pass; then ok=$((ok + 1)); else echo "::warning::passage $i incomplet, repris au passage suivant"; fi
+            if [ "$i" -lt 5 ]; then sleep 60; fi
+          done
+          # Le job échoue seulement si aucun des cinq passages n'a abouti.
+          [ "$ok" -gt 0 ]

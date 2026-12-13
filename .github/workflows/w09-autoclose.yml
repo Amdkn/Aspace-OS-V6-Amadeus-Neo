@@ -1,8 +1,10 @@
 name: W09-M02 autoclose
 
-# Une mission prête est vérifiée puis close sans clic humain.
+# Une mission prête est vérifiée puis close sans clic humain (ADR 0003).
 # Déclencheurs automatiques seulement : chaque fusion sur main et chaque jour.
-# Sans les secrets V6_SUPABASE_URL et V6_SUPABASE_SERVICE_ROLE_KEY, la preuve est produite mais rien n'est écrit.
+# Ce workflow ne lit aucun secret : il produit la preuve et s'arrête.
+# Supabase tire ensuite l'API publique de GitHub (supabase/workgraph/github_pull.sql) : une exécution
+# réussie sur main clôt la mission, avec l'URL publique de l'exécution et une empreinte SHA-256 calculée en base.
 on:
   push:
     branches: [main]
@@ -34,25 +36,9 @@ jobs:
             echo "checked_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "tree_sha256=$(git ls-files -s | sha256sum | cut -d' ' -f1)"
           } > evidence.txt
-          echo "EVIDENCE_SHA256=$(sha256sum evidence.txt | cut -d' ' -f1)" >> "$GITHUB_ENV"
           cat evidence.txt
+          echo "evidence_sha256=$(sha256sum evidence.txt | cut -d' ' -f1)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w09-m02-evidence
           path: evidence.txt
-      - name: Close the mission with a ci receipt
-        env:
-          SUPABASE_URL: ${{ secrets.V6_SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.V6_SUPABASE_SERVICE_ROLE_KEY }}
-        run: |
-          set -euo pipefail
-          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_KEY:-}" ]; then
-            echo "Secrets absents : preuve produite, aucune écriture."
-            exit 0
-          fi
-          body=$(jq -n --arg m "$MISSION" --arg u "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --arg s "$EVIDENCE_SHA256" \
-                 '{p_mission:$m, p_evidence_url:$u, p_evidence_sha256:$s}')
-          curl -fsS -X POST "$SUPABASE_URL/rest/v1/rpc/v6_autoclose" \
-            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
-            -H "Content-Type: application/json" --data "$body" | tee result.json
-          jq -e '.result == "done" or .result == "already_done"' result.json
