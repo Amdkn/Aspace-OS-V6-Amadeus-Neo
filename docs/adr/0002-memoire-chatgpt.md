@@ -16,3 +16,11 @@ L'export ChatGPT converti en Markdown contient 902 conversations et s'arrête au
 - La mémoire est complète jusqu'au jour de lecture, sans attendre un nouvel export.
 - Un nouvel export se fusionne par identifiant ; une session déjà lue dans l'interface n'est pas dupliquée.
 - La lecture par l'interface dépend du rendu de la page ; elle est faite à la demande, pas en boucle.
+
+## Amendement 2026-12-13
+Statut : proposé, issu de la revue d'architecture du 13 décembre 2026.
+- Une lecture dans l'interface ne vaut pas l'export. Le rendu de la page peut tronquer ou paginer une longue conversation, et rien ne mesure sa complétude.
+- Chaque entrée porte sa provenance, `source = export` ou `source = interface`, avec le nombre de messages vus et la date de lecture.
+- Au prochain export, l'entrée d'export remplace la lecture d'interface de même identifiant. L'écart entre les deux nombres de messages est relevé.
+- Le volume de « À classer » est publié chaque semaine, en nombre seulement. Ces entrées forment le jeu d'entraînement et d'évaluation du juge (ADR 0012). Les règles versionnées tranchent ensuite.
+- Le registre privé reste la source de cette mémoire (ADR 0016).

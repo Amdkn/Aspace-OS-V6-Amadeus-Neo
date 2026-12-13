@@ -15,3 +15,9 @@ V5 vit dans le Drive sous « A'Space V5 » et « A'Space OS ». V6 doit être à
 - On retrouve V6 sans fouiller V5, et V5 reste intact en lecture.
 - Chaque index renvoie vers la source (conversation, dépôt, mission) au lieu de la recopier, donc il ne se périme pas en silence.
 - Les documents sensibles ne quittent pas leur place d'origine.
+
+## Amendement 2026-12-13
+Statut : proposé, issu de la revue d'architecture du 13 décembre 2026.
+- Le Drive n'est pas une source de vérité (ADR 0016). La source est Git : le dépôt public pour la technique, le registre privé local pour le patrimoine.
+- Le Drive reçoit un miroir généré, en lecture seule. Chaque page porte le commit source et la date de génération.
+- On n'édite rien dans le Drive. Une correction se fait dans Git, et le miroir est régénéré. Le générateur est le seul écrivain du miroir (ADR 0017).
