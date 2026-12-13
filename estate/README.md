@@ -52,3 +52,7 @@ le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
 ## W06-M02 — passeport L0 → L2 par épreuve reproductible
 
 `supabase/migrations/20261213020000_stap_s0_level_transition.sql` est la transition S0 prévue par stap001 : table `stap_level_transition` (révision figée, lot autorisé, deux empreintes, preuve https), garde qui interdit tout changement de niveau hors `public.v6_promote_passport`, et promotion seulement si les deux passages ont la même empreinte et sans dépasser la cible. `estate/stap/trial.py` rejoue une épreuve deux fois dans des dossiers vides et n'émet la transition que si les sorties sont identiques. Répétition : `estate/tests/rehearse_passport_promotion.sh` (lot synthétique). L'épreuve réelle d'un candidat se fait sur un lot que le propriétaire autorise.
+
+## W05-M03 — chaîne de traitement sans retraitement
+
+`estate/chain/chain.py` passe un lot par des étapes (segment, mots-clés, étiquettes) dont chaque sortie est rangée sous sha256(étape, modèle, version, entrée). Changer le modèle d'une étape ne refait que cette étape et les suivantes ; le débit de chaque étape est ajouté à un journal JSONL. Les modèles fournis sont locaux et déterministes ; un vrai modèle se branche sous un autre nom. Répétition : `estate/tests/rehearse_chain.sh` (lot synthétique `estate/tests/fixture_chain`).
