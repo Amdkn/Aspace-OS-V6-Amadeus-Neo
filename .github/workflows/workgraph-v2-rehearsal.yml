@@ -78,3 +78,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/project_sync_test.sql 2>&1 | tee sync.log
           for i in $(seq 1 8); do grep -q "OK T${i} " sync.log; done
           grep -q "OK W01-M03" sync.log
+      - name: W09-M02 clôture automatique avec reçu ci
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/autoclose_test.sql 2>&1 | tee autoclose.log
+          for i in $(seq 1 6); do grep -q "OK T${i} " autoclose.log; done
+          grep -q "OK W09-M02" autoclose.log
