@@ -1,0 +1,62 @@
+# Rejeu CI indépendant du registre Drive (W03) sur PostgreSQL 17, même version majeure que Supabase V6.
+# Ordre : stap001 -> 10 fronts -> WorkGraph V2 -> missions synthétiques -> registry drive_sync_v1 -> drive_workgraph_v2
+# -> collecte synthétique par lots -> recette de ChatGPT (rollback) -> collecte identique sans événement.
+# Aucune donnée réelle : l'arbre Drive est synthétique. La production n'est jamais touchée.
+name: registry-replay
+on:
+  pull_request:
+    paths: ['registry/**', 'supabase/migrations/**', 'supabase/tests/registry/**', '.github/workflows/registry-replay.yml']
+  push:
+    branches: [main]
+    paths: ['registry/**', 'supabase/migrations/**', 'supabase/tests/registry/**', '.github/workflows/registry-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: Registre Drive PostgreSQL 17
+    timeout-minutes: 6
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rôles Supabase minimaux
+        run: psql -v ON_ERROR_STOP=1 -c "do \$\$ begin if not exists (select 1 from pg_roles where rolname='service_role') then create role service_role; end if; if not exists (select 1 from pg_roles where rolname='authenticated') then create role authenticated; end if; if not exists (select 1 from pg_roles where rolname='anon') then create role anon; end if; end \$\$;"
+      - name: Socle stap001, fronts, WorkGraph V2, missions synthétiques
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/*stap001*.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_fronts.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/*_workgraph_v2.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_missions.sql
+      - name: Registre Drive V1 puis V2 (migrations de ChatGPT)
+        run: |
+          psql -v ON_ERROR_STOP=1 -f registry/drive_sync_v1.sql
+          psql -v ON_ERROR_STOP=1 -f registry/drive_workgraph_v2.sql
+          test "$(psql -tAc "select count(*) from aspace_v6.mission where id='V6-W03-M04' and state='running' and needs_go=false")" = 1
+      - name: Collecte synthétique par lots bornés
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/registry/fixture_scan.sql
+          test "$(psql -tAc "select count(*) from aspace_v6.registry_sync_run")" = 1
+          test "$(psql -tAc "select count(*) from aspace_v6.mission_event where mission_id='V6-W03-M04' and event_type='registry_reconciled'")" = 1
+      - name: Recette ChatGPT (clôture incomplète refusée, un changement un événement, rejeu idempotent, sans fuite)
+        run: psql -X -v ON_ERROR_STOP=1 -f registry/drive_workgraph_v2_acceptance.sql
+      - name: Collecte identique sans changement ni événement
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/registry/rescan_test.sql 2>&1 | tee rescan.log
+          for i in 1 2 3; do grep -q "OK R${i} " rescan.log; done
