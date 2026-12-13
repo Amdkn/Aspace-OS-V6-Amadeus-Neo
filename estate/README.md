@@ -9,3 +9,23 @@
 ## W06-M01 — Passeports STAP
 
 `estate/stap/candidates_w06.json` nomme les 5 candidats (claude-video, GLiNER, GigaToken, Engram, DSpark) avec leur dépôt d'origine, leur licence, leur mode et leur niveau. `estate/stap/passports.py` en tire un SQL idempotent : actif, observation, passeport (niveau actuel L0, cible L2) et la prochaine épreuve sous forme de nœud `capability` proposé. `estate/tests/rehearse_passports.sh` vérifie que chaque candidat a un passeport avec niveau, source et prochaine épreuve.
+
+## W04-M02 — générations précédentes rattachées à V6
+
+`estate/generations/link_generations.py` lit un relevé W03 et relie à V6 chaque dépôt dont le nom porte
+une génération explicite (V3, V4, V4.1, V5) par `previous_generation_of` (observé), et chaque autre dépôt
+de la famille aspace sans version par `generation_candidate_of` (hypothèse, à confirmer par Amadeus).
+Répétition : `estate/tests/rehearse_generations.sh`.
+
+## W02-M03 — graphes knowledge, capability, authority, evidence
+
+`estate/ontology/graphs.py` crée pour chaque entrée un nœud de graphe rattaché à un actif et une relation
+avec provenance. Les faits techniques publics de V6 sont dans `estate/ontology/graphs_w02_public.json`
+(ruleset de main, preuve CI STAP-001, file durable). Les entrées knowledge issues de Notion restent dans
+le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
+
+## W07-M01 — Sovereignty Benchmark
+
+`estate/benchmark/questions.json` : 24 questions vérifiables par exécution SQL sur une réplique locale
+(`estate/benchmark/replay.sh`), aucun modèle de langage. `estate/benchmark/run.py` publie un score daté
+(JSON), repris dans le résumé du workflow `Sovereignty Benchmark`, qui tourne aussi chaque lundi.
