@@ -1,0 +1,14 @@
+{
+  "batch": "w05-m03-lot-synthetique",
+  "note": "Lot d'épreuve rédigé pour ce dépôt : textes synthétiques, aucune donnée privée, aucun téléchargement. Les WAV sont des sinusoïdes de 0,5 s qui portent leur transcription de référence dans un bloc LIST/INFO (ICMT), lue par le remplaçant d'ASR.",
+  "licence": "Rédigé pour Aspace-OS-V6, même licence que le dépôt",
+  "items": [
+    {"id": "ep01", "language": "fr", "subtitles": {"path": "ep01.fr.vtt", "authorization": {"basis": "rédigé pour ce dépôt", "ref": "estate/tests/fixture_transcription/batch.json"}}},
+    {"id": "ep02", "language": "fr", "subtitles": {"path": "ep02.fr.vtt", "authorization": {"basis": "rédigé pour ce dépôt", "ref": "estate/tests/fixture_transcription/batch.json"}}},
+    {"id": "ep03", "language": "fr", "subtitles": {"path": "ep03.fr.vtt", "authorization": {"basis": "rédigé pour ce dépôt", "ref": "estate/tests/fixture_transcription/batch.json"}}},
+    {"id": "ep04", "language": "fr", "subtitles": {"path": "ep04.fr.vtt", "authorization": {"basis": "rédigé pour ce dépôt", "ref": "estate/tests/fixture_transcription/batch.json"}}},
+    {"id": "ep05", "language": "fr", "audio": {"path": "ep05.wav"}},
+    {"id": "ep06", "language": "fr", "subtitles": {"path": "ep06.fr.vtt", "authorization": null}},
+    {"id": "ep07", "language": "fr", "subtitles": {"path": "ep07.fr.vtt", "authorization": null}, "audio": {"path": "ep07.wav"}}
+  ]
+}
