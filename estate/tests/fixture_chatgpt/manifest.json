@@ -1,0 +1,5 @@
+{"extraction": "2030-04-01", "storage": "fixture", "observed_at": "2030-04-02T00:00:00+00:00", "declared_files": 3,
+ "detected_not_extracted": 2, "native_export": "not requested (fixture)",
+ "files": [{"path": "estate/tests/fixture_chatgpt/01.md", "id": "file-1"},
+           {"path": "estate/tests/fixture_chatgpt/02.md", "id": "file-2"},
+           {"path": "estate/tests/fixture_chatgpt/03.md", "id": "file-3"}]}

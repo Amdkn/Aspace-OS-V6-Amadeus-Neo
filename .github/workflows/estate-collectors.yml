@@ -1,0 +1,43 @@
+name: W03 estate collectors, W04 generations, W02 graphs, W05 conversations, W06 passports and promotion, W05-M03 chain, W07-M02 substitution, W04-M01 disk index
+on:
+  pull_request:
+    paths: ['estate/**', '.github/workflows/estate-collectors.yml', 'supabase/migrations/**']
+  push:
+    branches: [main]
+    paths: ['estate/**']
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    name: W03 estate collectors PostgreSQL 17
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay every snapshot on disposable Postgres as the writer role
+        shell: bash
+        env:
+          PGPASSWORD: fixture-only
+          PSQL: psql -h 127.0.0.1 -U postgres
+        run: |
+          set -euo pipefail
+          estate/tests/rehearse.sh estate/tests/fixture_snapshot.json
+          estate/tests/rehearse_passports.sh
+          estate/tests/rehearse_passport_promotion.sh
+          estate/tests/rehearse_chain.sh
+          estate/tests/rehearse_substitution.sh
+          estate/tests/rehearse_disk_index.sh
+          estate/tests/rehearse_generations.sh
+          estate/tests/rehearse_graphs.sh
+          estate/tests/rehearse_gemini_takeout.sh
+          estate/tests/rehearse_chatgpt_extraction.sh
+          estate/tests/rehearse_youtube_history.sh

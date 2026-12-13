@@ -1,0 +1,3 @@
+{"export": "2030-04-01", "storage": "fixture", "observed_at": "2030-04-01T00:00:00+00:00",
+ "files": [{"path": "estate/tests/fixture_gemini/2030-03.md", "id": "file-a", "month": "2030-03"},
+           {"path": "estate/tests/fixture_gemini/2030-02.md", "id": "file-b", "month": "2030-02"}]}

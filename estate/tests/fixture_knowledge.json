@@ -1,0 +1,7 @@
+{"observed_at": "2026-12-13T00:00:00+00:00",
+ "entries": [
+  {"node": {"graph": "knowledge", "kind": "specification", "label": "Fixture specification page", "status": "observed", "source_ref": "fixture:notion/page-1"},
+   "asset": {"provider": "notion", "scope": "fixture", "native_id": "page-1", "kind": "page", "name": "Fixture specification page", "state": null, "source_ref": "fixture:notion/page-1"},
+   "relation": {"predicate": "specifies", "status": "hypothesis", "source_ref": "fixture name match",
+                "to": {"provider": "github", "scope": "fixture", "native_id": "99", "kind": "repository", "name": "fixture/site", "state": "public", "source_ref": "fixture:github/99"}}}
+ ]}

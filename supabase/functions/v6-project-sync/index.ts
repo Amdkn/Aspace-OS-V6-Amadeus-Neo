@@ -1,5 +1,5 @@
 // W01-M03 : synchro dans les deux sens entre le Projet GitHub "V6 — Sovereign WorkGraph" et aspace_v6.mission.
-// POST seulement, protégé par un secret partagé (V6_PROJECT_SYNC_SECRET) envoyé par pg_cron via pg_net chaque minute.
+// POST seulement, protégé par un secret partagé gardé dans Vault (v6_project_sync_secret) envoyé par pg_cron via pg_net chaque minute.
 // 1. lit toutes les cartes du projet (champ texte "Mission ID", champ "Status") ;
 // 2. appelle public.v6_project_sync_plan, qui tire en base ce qui a changé côté projet (règles de mission_state comprises) ;
 // 3. applique dans le projet les poussées et créations du plan ;
@@ -50,16 +50,27 @@ const SET_TEXT = `mutation($project:ID!,$item:ID!,$field:ID!,$text:String!){
 const ADD_DRAFT = `mutation($project:ID!,$title:String!){
   addProjectV2DraftIssue(input:{projectId:$project,title:$title}){ projectItem{ id } } }`;
 
+// Le secret attendu vit dans Vault (v6_project_sync_secret) ; s'il est aussi posé en variable V6_PROJECT_SYNC_SECRET, on compare localement.
+async function authorized(given: string, url: string, key: string): Promise<boolean> {
+  const local = Deno.env.get("V6_PROJECT_SYNC_SECRET");
+  if (local) return sameSecret(given, local);
+  if (given.length < 32) return false;
+  const client = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
+  const { data, error } = await client.rpc("v6_shared_secret_ok", { p_name: "v6_project_sync_secret", p_given: given });
+  return !error && data === true;
+}
+
 Deno.serve(async (request: Request) => {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
-  if (!sameSecret(request.headers.get("x-v6-project-sync-secret") ?? "", Deno.env.get("V6_PROJECT_SYNC_SECRET") ?? "")) {
+  const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return new Response(null, { status: 503 });
+  if (!(await authorized(request.headers.get("x-v6-project-sync-secret") ?? "", url, key))) {
     return new Response(null, { status: 401 });
   }
   const token = Deno.env.get("V6_GITHUB_PROJECT_TOKEN");
   const owner = Deno.env.get("V6_PROJECT_OWNER") ?? "Amdkn";
   const number = Number(Deno.env.get("V6_PROJECT_NUMBER") ?? "14");
-  const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!token || !url || !key) return new Response(null, { status: 503 });
+  if (!token) return new Response(null, { status: 503 });
   const dryRun = (await request.json().catch(() => ({})))?.dry_run === true;
 
   // 1. Lecture complète du projet.

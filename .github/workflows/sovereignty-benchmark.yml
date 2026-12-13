@@ -1,0 +1,56 @@
+# W07-M01 : Sovereignty Benchmark. Réponses produites par exécution SQL sur une réplique locale,
+# comparées exactement à la réponse attendue. Aucun modèle de langage, ni pour répondre ni pour juger.
+name: Sovereignty Benchmark
+on:
+  pull_request:
+    paths: ['estate/**', 'supabase/**', '.github/workflows/sovereignty-benchmark.yml']
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bench:
+    name: Sovereignty Benchmark (no LLM judge)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PGPASSWORD: fixture-only
+      PSQL: psql -h 127.0.0.1 -U postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay and score
+        shell: bash
+        run: |
+          set -euo pipefail
+          $PSQL -qc "CREATE DATABASE bench"
+          estate/benchmark/replay.sh bench
+          set +e
+          python3 estate/benchmark/run.py estate/benchmark/questions.json "$PSQL -d bench" > score.json
+          rc=$?
+          set -e
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("score.json"))
+          print(f"## {d['benchmark']}\n\nScore **{d['passed']}/{d['total']}** ({d['score']:.0%}) le {d['run_at']}, sans juge LLM.\n")
+          print("| # | Question | Attendu | Obtenu | |\n|---|---|---|---|---|")
+          for r in d["results"]:
+              print(f"| {r['id']} | {r['question']} | {r['expected']} | {r['got']} | {'✅' if r['pass'] else '❌'} |")
+          PY
+          exit $rc
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sovereignty-score
+          path: score.json
