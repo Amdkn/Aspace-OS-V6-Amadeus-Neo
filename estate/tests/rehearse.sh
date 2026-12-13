@@ -7,9 +7,10 @@ PSQL=${PSQL:-psql}
 $PSQL -X -v ON_ERROR_STOP=1 -d postgres -qc "CREATE DATABASE $db"
 trap '$PSQL -X -d postgres -qc "DROP DATABASE IF EXISTS $db" >/dev/null' EXIT
 run() { $PSQL -X -v ON_ERROR_STOP=1 -At -d $db "$@"; }
+
 run -q -f supabase/migrations/20261211222705_stap001_estate_foundation.sql
-# Two assets with the production identity rule with the same identity rule; they must not duplicate.
-run -qc "INSERT INTO aspace_v6.asset VALUES
+# SEED_EXISTING=1 pre-loads the two assets already in production; they must not duplicate.
+[ "${SEED_EXISTING:-0}" = 1 ] && run -qc "INSERT INTO aspace_v6.asset VALUES
  ('asset:36e515d172bbfa70357cf39d0074a61ec3fb74f022afd8590a650a8596c85003','github','Amdkn','1448227903','native_id','repository'),
  ('asset:dced4be2a2c4f159e274771bf2078ea9a6fca866a2b24a3966923a9d843771ea','supabase','observed_organizations','lzduhdqzgcuxzvdjlqqt','native_id','project')"
 sql=$(mktemp); python3 -I estate/collectors/collect.py sql "$snap" > "$sql"
