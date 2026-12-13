@@ -65,3 +65,7 @@ jobs:
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_missions.sql
           psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/outbox_test.sql
+      - name: W09-M01 consommateur Edge Function (échec, reprise, consommation unique, journal)
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/edge_consumer_test.sql 2>&1 | tee consumer.log
+          grep -q "OK W09-M01" consumer.log
