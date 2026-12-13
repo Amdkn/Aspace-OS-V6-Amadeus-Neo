@@ -1,3 +1,5 @@
+// REMPLACÉE PAR L'ADR 0004 : la synchro passe par le workflow workgraph-issues-mirror (issues et règles du projet n° 14)
+// et par le tirage GitHub sans jeton (supabase/workgraph/github_pull.sql, ADR 0003). Gardée pour l'historique ; ne pas déployer.
 // W01-M03 : synchro dans les deux sens entre le Projet GitHub "V6 — Sovereign WorkGraph" et aspace_v6.mission.
 // POST seulement, protégé par un secret partagé gardé dans Vault (v6_project_sync_secret) envoyé par pg_cron via pg_net chaque minute.
 // 1. lit toutes les cartes du projet (champ texte "Mission ID", champ "Status") ;

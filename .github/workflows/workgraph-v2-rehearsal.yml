@@ -87,3 +87,11 @@ jobs:
         run: |
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/shared_secrets_test.sql 2>&1 | tee secrets.log
           grep -q "OK secrets partagés Vault" secrets.log
+      - name: W10-M02 projection publique sans jeton
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/public_projection_test.sql 2>&1 | tee public.log
+          grep -q "OK W10-M02-PUBLIC" public.log
+      - name: W09-M02 tirage GitHub sans jeton
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/github_pull_test.sql 2>&1 | tee pull.log
+          grep -q "OK W09-M02-PULL" pull.log
