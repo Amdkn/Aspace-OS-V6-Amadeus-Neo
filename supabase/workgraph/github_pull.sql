@@ -337,6 +337,6 @@ REVOKE ALL ON FUNCTION aspace_v6.github_header(jsonb, text), aspace_v6.v6_github
 -- Tâches pg_cron, une par minute, prêtes à appliquer (lot de GO, après ce fichier et autoclose.sql) :
 -- CREATE EXTENSION IF NOT EXISTS pg_net;
 -- CREATE EXTENSION IF NOT EXISTS pg_cron;
--- Toutes les deux minutes (ADR 0003 amendé) : deux GET par passage restent sous les 60 requêtes par heure sans jeton.
--- SELECT cron.schedule('v6-github-pull-request', '*/2 * * * *', $$SELECT aspace_v6.v6_github_pull_request()$$);
--- SELECT cron.schedule('v6-github-pull-apply',   '1-59/2 * * * *', $$SELECT aspace_v6.v6_github_pull_apply()$$);
+-- Toutes les trois minutes (ADR 0003 amendé) : deux GET par passage, 40 requêtes par heure sans jeton, sous la limite de 60.
+-- SELECT cron.schedule('v6-github-pull-request', '*/3 * * * *', $$SELECT aspace_v6.v6_github_pull_request()$$);
+-- SELECT cron.schedule('v6-github-pull-apply',   '1-59/3 * * * *', $$SELECT aspace_v6.v6_github_pull_apply()$$);
