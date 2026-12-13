@@ -1,0 +1,130 @@
+name: PR autopilot
+
+# Règle d'Amadeus (13 déc. 2026) : « Fusion sans jamais rien demander ».
+# 1. Chaque PR du dépôt vers main (brouillon compris) passe en prête et reçoit l'auto-merge :
+#    GitHub la fusionne seul dès que les 4 contrôles requis sont verts et qu'il n'y a pas de conflit.
+# 2. Une PR fusionnée voit sa branche supprimée (restaurable depuis la PR).
+# 3. Toutes les heures : une PR en retard sur main est mise à jour ; une PR rouge ou en conflit
+#    depuis plus de 48 h reçoit un seul signalement. Rien n'est jamais fermé.
+# Les PR venues d'une fourche sont ignorées : aucun code de la PR n'est exécuté ici.
+# Jeton : secret AUTOPILOT_TOKEN s'il existe (jeton à grain fin, Contents + Pull requests en écriture sur
+# ce seul dépôt), sinon le GITHUB_TOKEN natif. Avec le jeton natif, GitHub ne relance pas la CI sur une
+# mise à jour de branche ni les workflows push de main après une fusion : la mise à jour est alors sautée
+# et signalée.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, closed]
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: pr-autopilot-${{ github.event.pull_request.number || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  arm:
+    name: Arm auto-merge
+    if: >-
+      github.event_name == 'pull_request' && github.event.action != 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN || github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Ready and auto-merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(gh pr view "$PR" -R "$REPO" --json isDraft --jq .isDraft)" = "true" ]; then
+            gh pr ready "$PR" -R "$REPO"
+          fi
+          gh pr merge "$PR" -R "$REPO" --auto --squash
+
+  prune:
+    name: Delete merged branch
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed'
+      && github.event.pull_request.merged == true
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      REF: ${{ github.event.pull_request.head.ref }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Delete the head branch if it gained no commit after the merge
+        shell: bash
+        run: |
+          set -uo pipefail
+          case "$REF" in main|release-canary) exit 0;; esac
+          enc=$(jq -rn --arg r "$REF" '$r|@uri')
+          cur=$(gh api "repos/$REPO/git/ref/heads/$enc" --jq .object.sha 2>/dev/null) || exit 0
+          [ "$cur" = "$SHA" ] || { echo "::notice::$REF a avancé après la fusion, gardée"; exit 0; }
+          open=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="${REPO%%/*}:$REF" --jq length)
+          [ "$open" = "0" ] || { echo "::notice::$REF porte encore une PR ouverte, gardée"; exit 0; }
+          gh api -X DELETE "repos/$REPO/git/refs/heads/$enc" && echo "supprimée : $REF"
+
+  sweep:
+    name: Hourly sweep
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN || github.token }}
+      NATIVE_TOKEN: ${{ github.token }}
+      HAS_PAT: ${{ secrets.AUTOPILOT_TOKEN != '' }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Arm, update and flag open PRs
+        shell: bash
+        run: |
+          set -uo pipefail
+          MARK='<!-- pr-autopilot:stale -->'
+          now=$(date -u +%s)
+          prs=$(gh api --paginate -X GET "repos/$REPO/pulls" -f state=open -f base=main -f per_page=100 \
+                --jq '.[] | select(.head.repo.full_name == env.REPO) | .number')
+          for n in $prs; do
+            pr=$(gh api "repos/$REPO/pulls/$n")
+            [ "$(jq -r .draft <<<"$pr")" = "true" ] && gh pr ready "$n" -R "$REPO"
+            [ "$(jq -r '.auto_merge != null' <<<"$pr")" = "true" ] || gh pr merge "$n" -R "$REPO" --auto --squash || true
+            state=$(jq -r .mergeable_state <<<"$pr")
+            head=$(jq -r .head.sha <<<"$pr")
+            if [ "$state" = "behind" ]; then
+              if [ "$HAS_PAT" = "true" ]; then
+                gh api -X PUT "repos/$REPO/pulls/$n/update-branch" -f expected_head_sha="$head" >/dev/null || true
+              else
+                echo "::warning::PR $n en retard sur main ; sans AUTOPILOT_TOKEN la mise à jour ne relancerait pas la CI"
+              fi
+            fi
+            red=$(gh api "repos/$REPO/commits/$head/check-runs" --jq '[.check_runs[] | select(.conclusion == "failure" or .conclusion == "timed_out")] | length')
+            if [ "$state" = "dirty" ] || [ "$red" != "0" ]; then
+              since=$(gh api "repos/$REPO/commits/$head" --jq .commit.committer.date)
+              age=$(( now - $(date -u -d "$since" +%s) ))
+              [ "$age" -ge 172800 ] || continue
+              already=$(GH_TOKEN="$NATIVE_TOKEN" gh api --paginate "repos/$REPO/issues/$n/comments" \
+                        --jq "[.[] | select(.body | contains(\"$MARK\"))] | length" | awk '{s+=$1} END {print s+0}')
+              [ "$already" = "0" ] || continue
+              why=$([ "$state" = "dirty" ] && echo "en conflit avec main" || echo "a un contrôle rouge")
+              GH_TOKEN="$NATIVE_TOKEN" gh api -X POST "repos/$REPO/issues/$n/comments" \
+                -f body="$MARK
+          Cette PR $why depuis plus de 48 h sur le commit ${head:0:7}. Elle reste ouverte ; la fusion automatique reprendra dès qu'elle sera verte et sans conflit." >/dev/null
+            fi
+          done
+      - name: Nudge the issues mirror
+        run: gh workflow run workgraph-issues-mirror.yml -R "$REPO" --ref main || true
+        env:
+          GH_TOKEN: ${{ github.token }}
