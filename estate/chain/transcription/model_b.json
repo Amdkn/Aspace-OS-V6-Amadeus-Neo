@@ -1,0 +1,13 @@
+{
+  "obtain": {
+    "subtitles": {"model": "webvtt-parser", "version": "1"},
+    "asr": {"model": "standin-asr-embedded-reference", "version": "1"}
+  },
+  "normalize": {"model": "nfc-sentence-merge", "version": "1"},
+  "entities": {"model": "standin-ner-gazetteer", "version": "1", "params": {"gazetteer": {
+    "personne": ["Ada Lovelace", "Alan Turing", "Marie Curie"],
+    "organisation": ["Mozilla", "Wikipédia", "GitHub", "Supabase"],
+    "lieu": ["Lyon", "Marseille", "Bordeaux"],
+    "logiciel": ["Python", "PostgreSQL", "Firefox", "WhisperX", "GLiNER", "WebVTT"]
+  }}}
+}

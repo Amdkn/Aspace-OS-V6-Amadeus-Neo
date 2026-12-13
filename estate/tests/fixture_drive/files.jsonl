@@ -1,0 +1,7 @@
+{"id": "F1", "parentId": "ROOT9", "title": "Synthetic-folder", "mimeType": "application/vnd.google-apps.folder", "modifiedTime": "2026-01-01T00:00:00Z"}
+{"id": "D1", "parentId": "F1", "title": "plan-alpha.md", "mimeType": "text/markdown", "fileSize": "120", "modifiedTime": "2026-01-02T00:00:00Z"}
+{"id": "D2", "parentId": "F1", "title": "plan-alpha.md", "mimeType": "text/markdown", "fileSize": "120", "modifiedTime": "2026-01-03T00:00:00Z", "md5Checksum": "0123456789ABCDEF0123456789ABCDEF"}
+{"id": "D3", "parentId": "ROOT9", "title": "spec-beta", "mimeType": "application/vnd.google-apps.document", "fileSize": "4000", "modifiedTime": "2026-01-04T00:00:00Z"}
+{"id": "D4", "parentId": "ROOT9", "title": "link-gamma", "mimeType": "application/vnd.google-apps.shortcut", "modifiedTime": "2026-01-05T00:00:00Z"}
+{"id": "D5", "parents": ["ROOT8"], "name": "blob-delta.bin", "mimeType": "application/octet-stream", "size": "7", "modifiedTime": "2026-01-06T00:00:00Z", "sha256Checksum": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"}
+{"id": "D1", "parentId": "F1", "title": "plan-alpha.md", "mimeType": "text/markdown", "fileSize": "120", "modifiedTime": "2026-01-02T00:00:00Z"}

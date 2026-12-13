@@ -1,0 +1,11 @@
+{"mission": "V6-W08-M01",
+ "read_at": "2026-12-13T03:10:00Z",
+ "note": "Plans et plafonds par console, relevés dans les consoles du propriétaire. Les montants et usages détaillés restent dans le registre privé.",
+ "consoles": [
+  {"console": "Google AI Studio", "plan": "niveau sans frais", "limits": "voir engines_w08.json", "status": "relevé"},
+  {"console": "Supabase", "plan": "Free", "limits": {"database_gb": 0.5, "egress_gb": 5, "edge_function_invocations": 500000, "realtime_peak_connections": 200, "realtime_messages": 2000000, "log_ingestion_gb": 1}, "status": "relevé, aucun quota dépassé"},
+  {"console": "GitHub Actions", "plan": "GitHub Free", "limits": "usage mesuré entièrement couvert par l'usage inclus ce mois-ci", "status": "relevé"},
+  {"console": "Vercel", "plan": "Hobby, fenêtre glissante de 30 jours", "limits": "plafonds du plan Hobby", "status": "relevé"},
+  {"console": "Google Colab", "plan": "Google AI Plans, unités de calcul mensuelles", "limits": "solde non relevé (nécessite un environnement d'exécution connecté)", "status": "partiel"},
+  {"console": "Kaggle", "plan": null, "limits": null, "status": "à relever : connexion du propriétaire requise"}
+ ]}

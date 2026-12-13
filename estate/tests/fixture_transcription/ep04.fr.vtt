@@ -1,0 +1,35 @@
+WEBVTT
+
+NOTE lot synthétique W05-M03, rédigé pour ce dépôt
+
+c1
+00:00:00.000 --> 00:00:02.500 align:start
+Quatrième épisode : le cache adressé par contenu.
+
+c2
+00:00:02.500 --> 00:00:05.000 align:start
+La clé combine l'empreinte de l'entrée, l'étape, sa
+
+c3
+00:00:05.000 --> 00:00:07.500 align:start
+version, le modèle et ses paramètres.
+
+c4
+00:00:07.500 --> 00:00:10.000 align:start
+Si l'entrée ne change pas, la clé ne change pas.
+
+c5
+00:00:10.000 --> 00:00:12.500 align:start
+Alan Turing aurait apprécié cette idée simple.
+
+c6
+00:00:12.500 --> 00:00:15.000 align:start
+PostgreSQL et Python suffisent pour la journalisation.
+
+c7
+00:00:15.000 --> 00:00:17.500 align:start
+Le manifeste JSONL garde chaque succès et chaque échec de cache.
+
+c8
+00:00:17.500 --> 00:00:20.000 align:start
+Prochain rendez-vous à Bordeaux le 20 janvier 2027.

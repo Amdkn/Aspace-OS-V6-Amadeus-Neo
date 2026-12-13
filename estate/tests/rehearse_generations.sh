@@ -3,7 +3,7 @@
 set -euo pipefail
 PSQL="${PSQL:-psql -h /tmp -p 55432 -U postgres}"
 SNAP="${1:-estate/tests/fixture_generations.json}"
-EXPECT_OBS="${2:-4}"; EXPECT_HYP="${3:-1}"
+EXPECT_OBS="${2:-6}"; EXPECT_HYP="${3:-1}"
 DB="w04_$$"
 $PSQL -v ON_ERROR_STOP=1 -qc "CREATE DATABASE $DB"
 trap '$PSQL -qc "DROP DATABASE IF EXISTS $DB" >/dev/null' EXIT
@@ -16,4 +16,7 @@ ORPHAN=$($PSQL -At -d "$DB" -c "SELECT count(*) FROM aspace_v6.asset_relation r 
 TARGETS=$($PSQL -At -d "$DB" -c "SELECT count(DISTINCT to_id) FROM aspace_v6.asset_relation")
 echo "previous_generation_of=$OBS generation_candidate_of=$HYP orphans=$ORPHAN v6_targets=$TARGETS"
 test "$OBS" = "$EXPECT_OBS"; test "$HYP" = "$EXPECT_HYP"; test "$ORPHAN" = 0; test "$TARGETS" = 1
+KINDS=$($PSQL -At -d "$DB" -c "SELECT string_agg(DISTINCT a.provider||'/'||a.kind, ',' ORDER BY a.provider||'/'||a.kind) FROM aspace_v6.asset_relation r JOIN aspace_v6.asset a ON a.id=r.from_id")
+echo "linked kinds=$KINDS"
+if [ "$SNAP" = estate/tests/fixture_generations.json ]; then test "$KINDS" = "gdrive/folder,github/repository"; fi
 echo "W04-M02 rehearsal OK"

@@ -1,9 +1,9 @@
 {"read_at": "2026-12-13T01:00:00+00:00",
  "source": "Google AI Studio, page Limite de débit, projet de niveau sans frais, 28 derniers jours (W08-M01)",
  "engines": [
-  {"id": "gemma-4-31b", "rpm": 30, "tpm": 16000, "rpd": 14400, "used_today": 0},
-  {"id": "gemma-4-26b", "rpm": 30, "tpm": 16000, "rpd": 14400, "used_today": 0},
-  {"id": "gemini-3-flash", "rpm": 5, "tpm": 250000, "rpd": 20, "used_today": 0},
-  {"id": "gemini-2.5-flash-lite", "rpm": 10, "tpm": 250000, "rpd": 20, "used_today": 0},
-  {"id": "local", "rpm": null, "tpm": null, "rpd": null, "used_today": 0, "note": "machine locale, débit limité par le temps seulement"}
+  {"id": "gemma-4-31b", "tier": "distant", "rpm": 30, "tpm": 16000, "rpd": 14400, "used_today": 0},
+  {"id": "gemma-4-26b", "tier": "distant", "rpm": 30, "tpm": 16000, "rpd": 14400, "used_today": 0},
+  {"id": "gemini-3-flash", "tier": "distant", "rpm": 5, "tpm": 250000, "rpd": 20, "used_today": 0},
+  {"id": "gemini-2.5-flash-lite", "tier": "distant", "rpm": 10, "tpm": 250000, "rpd": 20, "used_today": 0},
+  {"id": "local", "tier": "local", "rpm": null, "tpm": null, "rpd": null, "used_today": 0, "note": "machine locale, débit limité par le temps seulement"}
  ]}

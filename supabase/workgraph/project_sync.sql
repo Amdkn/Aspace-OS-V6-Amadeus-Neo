@@ -1,3 +1,5 @@
+-- REMPLACÉ PAR L'ADR 0004 : la synchro passe par le workflow workgraph-issues-mirror (issues et règles du projet n° 14)
+-- et par le tirage GitHub sans jeton (github_pull.sql, ADR 0003). Fichier gardé pour l'historique ; ne pas appliquer.
 -- W01-M03 : synchro dans les deux sens entre le Projet GitHub "V6 — Sovereign WorkGraph" et aspace_v6.mission.
 -- Fusion à trois voies : la base commune est le dernier état que les deux côtés partageaient (synced_state).
 --   projet changé, base inchangée   -> on tire l'état dans Supabase (les règles de mission_state s'appliquent ;

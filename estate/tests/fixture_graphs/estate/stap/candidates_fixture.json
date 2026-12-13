@@ -1,0 +1,6 @@
+{"observed_at": "2026-01-01T00:00:00+00:00", "source_ref": "fixture:stap", "programme_ref": "fixture",
+ "candidates": [
+  {"key": "fixture-tool", "asset": ["github", "fixture", "100", "fixture/tool"],
+   "upstream_url": "https://example.invalid/fixture/tool", "code_license": "MIT", "mode": "ENCAPSULATE",
+   "current_level": 0, "target_level": 2, "next_trial": "fixture"}
+ ]}

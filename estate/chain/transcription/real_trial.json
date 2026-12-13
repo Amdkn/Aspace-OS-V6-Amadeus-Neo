@@ -1,0 +1,9 @@
+{
+  "note": "Configuration d'épreuve avec les vrais modèles. Non exécutable dans le bac à sable du 2026-12-13 (paquets absents, huggingface.co refusé par le proxy). GLiNER2 reste au niveau hypothèse tant que la licence de ses poids n'est pas confirmée : trial_only le cantonne au lot synthétique.",
+  "obtain": {
+    "subtitles": {"model": "webvtt-parser", "version": "1"},
+    "asr": {"model": "whisperx", "version": "1", "params": {"whisper_arch": "small", "device": "cpu", "compute_type": "int8", "language": "fr", "batch_size": 4}}
+  },
+  "normalize": {"model": "nfc-sentence-merge", "version": "1"},
+  "entities": {"model": "gliner2", "version": "1", "params": {"checkpoint": "fastino/gliner2-base-v1", "labels": ["personne", "organisation", "lieu", "logiciel", "date"], "threshold": 0.5, "trial_only": true}}
+}
