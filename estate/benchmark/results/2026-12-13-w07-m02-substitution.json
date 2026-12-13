@@ -1,0 +1,232 @@
+{
+ "test": "W07-M02 test 16, substitution d'intelligence",
+ "run_at": "2026-12-13T02:43:58+00:00",
+ "judge": "comparaison exacte, sans modèle juge",
+ "treatment": {
+  "arm": "Neo + ontologie V6 (SQL)",
+  "score": 1.0
+ },
+ "control": {
+  "arm": "modèle frontière seul, question sans contexte",
+  "source": "Claude Opus 5.5, sous-agent frais sans outil ni contexte V6, consigne PROMPT de substitution.py, 2026-12-13T02:30Z (claude.ai non joignable depuis ce poste : contrôle passé par le crédit Claude Duet)",
+  "score": 0.0
+ },
+ "gap_points": 100.0,
+ "agreement": {
+  "both": 0,
+  "treatment_only": 24,
+  "control_only": 0,
+  "neither": 0
+ },
+ "by_fact": {
+  "estate": {
+   "questions": 17,
+   "treatment": 17,
+   "control": 0
+  },
+  "public": {
+   "questions": 7,
+   "treatment": 7,
+   "control": 0
+  }
+ },
+ "gain_source": {
+  "treatment_only_wins": 24,
+  "share_on_estate_facts": 0.7083333333333334,
+  "explanation": "Le gain vient de l'accès aux faits du patrimoine : 17 des 24 victoires du traitement portent sur des faits qui n'existent que dans l'ontologie V6."
+ },
+ "rows": [
+  {
+   "id": "Q01",
+   "fact": "estate",
+   "expected": "5",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q02",
+   "fact": "public",
+   "expected": "Amdkn/claude-video",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q03",
+   "fact": "public",
+   "expected": "Apache-2.0",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q04",
+   "fact": "estate",
+   "expected": "2",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q05",
+   "fact": "public",
+   "expected": "https://github.com/deepseek-ai/DeepSpec",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q06",
+   "fact": "estate",
+   "expected": "2",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q07",
+   "fact": "estate",
+   "expected": "Amdkn/GLiNER2.5-multi-Decide",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q08",
+   "fact": "public",
+   "expected": "1",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q09",
+   "fact": "estate",
+   "expected": "5",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q10",
+   "fact": "public",
+   "expected": "governs",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q11",
+   "fact": "public",
+   "expected": "active",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q12",
+   "fact": "public",
+   "expected": "success",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q13",
+   "fact": "estate",
+   "expected": "10",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q14",
+   "fact": "estate",
+   "expected": "5",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q15",
+   "fact": "estate",
+   "expected": "true",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q16",
+   "fact": "estate",
+   "expected": "false",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q17",
+   "fact": "estate",
+   "expected": "false",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q18",
+   "fact": "estate",
+   "expected": "refused",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q19",
+   "fact": "estate",
+   "expected": "refused",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q20",
+   "fact": "estate",
+   "expected": "refused",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q21",
+   "fact": "estate",
+   "expected": "refused",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q22",
+   "fact": "estate",
+   "expected": "25",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q23",
+   "fact": "estate",
+   "expected": "derived_from/hypothesis",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  },
+  {
+   "id": "Q24",
+   "fact": "estate",
+   "expected": "5",
+   "treatment": true,
+   "control_answer": "inconnu",
+   "control": false
+  }
+ ]
+}
