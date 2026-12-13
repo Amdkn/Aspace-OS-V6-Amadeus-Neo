@@ -1,0 +1,11 @@
+{
+  "name": "aspace-v6-saga001-catalogue",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "cd ../.. && node experiments/saga001-catalogue/rehearse.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.12.0-beta.19"
+  }
+}

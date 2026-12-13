@@ -95,3 +95,9 @@ jobs:
         run: |
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/github_pull_test.sql 2>&1 | tee pull.log
           grep -q "OK W09-M02-PULL" pull.log
+      - name: Rehearse additive SAGA-001 catalogue
+        working-directory: experiments/saga001-catalogue
+        timeout-minutes: 2
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
