@@ -1,4 +1,4 @@
-name: V6 W03 estate collectors
+name: W03 estate collectors and W06 passports
 on:
   pull_request:
     paths: ['estate/**', '.github/workflows/estate-collectors.yml', 'supabase/migrations/**']
@@ -31,3 +31,4 @@ jobs:
         run: |
           set -euo pipefail
           estate/tests/rehearse.sh estate/tests/fixture_snapshot.json
+          estate/tests/rehearse_passports.sh
