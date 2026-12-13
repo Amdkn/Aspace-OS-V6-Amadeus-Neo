@@ -65,3 +65,21 @@ jobs:
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_missions.sql
           psql -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/outbox_test.sql
+      - name: W09-M01 consommateur Edge Function (échec, reprise, consommation unique, journal)
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/edge_consumer_test.sql 2>&1 | tee consumer.log
+          grep -q "OK W09-M01" consumer.log
+      - name: W09-M03 Human Attention Tax hebdomadaire depuis mission_event
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/human_attention_tax_test.sql 2>&1 | tee hat.log
+          grep -q "OK W09-M03" hat.log
+      - name: W01-M03 synchro Projet GitHub et Supabase (création, tirage, poussée, reprise, refus, conflit)
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/project_sync_test.sql 2>&1 | tee sync.log
+          for i in $(seq 1 8); do grep -q "OK T${i} " sync.log; done
+          grep -q "OK W01-M03" sync.log
+      - name: W09-M02 clôture automatique avec reçu ci
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/autoclose_test.sql 2>&1 | tee autoclose.log
+          for i in $(seq 1 6); do grep -q "OK T${i} " autoclose.log; done
+          grep -q "OK W09-M02" autoclose.log
