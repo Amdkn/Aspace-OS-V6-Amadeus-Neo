@@ -29,3 +29,22 @@ le registre privé. Répétition : `estate/tests/rehearse_graphs.sh`.
 `estate/benchmark/questions.json` : 24 questions vérifiables par exécution SQL sur une réplique locale
 (`estate/benchmark/replay.sh`), aucun modèle de langage. `estate/benchmark/run.py` publie un score daté
 (JSON), repris dans le résumé du workflow `Sovereignty Benchmark`, qui tourne aussi chaque lundi.
+
+## W05-M01 conversations and W05-M02 YouTube history
+
+- `conversations/ingest_gemini_takeout.py`: one row per exported Gemini exchange (time, source, SHA-256 of the
+  exchange block), grouped by Gemini session; fails on a duplicate exchange number or a monthly total that
+  differs from the file's own declared total.
+- `conversations/ingest_chatgpt_extraction.py`: one row per extracted ChatGPT conversation (native id from its URL,
+  extraction date, SHA-256 of the transcript); fails on a missing URL, a repeated id or a count that differs
+  from the manifest. Conversations seen only by title, and a native export that has not arrived, go into the
+  coverage limitation.
+- `conversations/ingest_youtube_history.py`: one metadata row per unique video of the watch history, and a
+  justified status for every entry without a video (removed or private, ad redirect, community post,
+  external link); an unclassified entry fails the run.
+- `conversations/refresh_youtube_api.py`: live check through the YouTube Data API v3, 50 ids per call.
+- Only ids, dates, counts and digests reach the SQL. The real exports and the generated SQL stay in the
+  owner's private registry; this repository holds synthetic fixtures only
+  (`tests/fixture_gemini/`, `tests/fixture_chatgpt/`, `tests/fixture_youtube.csv`, `tests/fixture_youtube_api/`).
+- Rehearsals: `tests/rehearse_gemini_takeout.sh`, `tests/rehearse_chatgpt_extraction.sh`,
+  `tests/rehearse_youtube_history.sh` (applied twice as `aspace_v6_writer`).

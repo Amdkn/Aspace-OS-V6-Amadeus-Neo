@@ -1,0 +1,9 @@
+Index,Date_ISO,Date_Brute,Titre_Video,URL_Video,ID_Video,Nom_Chaine,URL_Chaine,ID_Chaine,Statut
+1,2030-03-30 23:10:00,synthetic,Synthetic A,https://www.youtube.com/watch?v=AAAAAAAAAAA,AAAAAAAAAAA,Chan 1,https://www.youtube.com/channel/UC0000000000000000000001,UC0000000000000000000001,Actif
+2,2030-03-01 08:00:00,synthetic,Synthetic A,https://www.youtube.com/watch?v=AAAAAAAAAAA,AAAAAAAAAAA,Chan 1,https://www.youtube.com/channel/UC0000000000000000000001,UC0000000000000000000001,Actif
+3,2030-03-02 08:00:00,synthetic,Synthetic B,https://www.youtube.com/watch?v=BBBBBBBBBBB,BBBBBBBBBBB,Chan 1,https://www.youtube.com/channel/UC0000000000000000000001,UC0000000000000000000001,Actif
+4,2030-03-03 08:00:00,synthetic,Synthetic ad,https://www.youtube.com/watch?v=CCCCCCCCCCC,CCCCCCCCCCC,,,,Actif
+5,2030-03-04 08:00:00,synthetic,,,,,,,Supprimee_ou_Indisponible
+6,2030-03-05 08:00:00,synthetic,Ad,https://www.google.com/url?adurl=x,,,,,Actif
+7,2030-03-06 08:00:00,synthetic,Post,https://www.youtube.com/post/UgkxSYNTHETIC,,,,,Actif
+8,2030-03-07 08:00:00,synthetic,Ad link,https://example.com/landing?utm_source=x,,,,,Actif
