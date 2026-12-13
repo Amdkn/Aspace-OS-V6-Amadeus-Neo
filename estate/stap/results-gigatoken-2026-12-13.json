@@ -1,0 +1,221 @@
+{
+ "mission": "W06-M02",
+ "date": "2026-12-13",
+ "candidate": "gigatoken",
+ "asset_id": "asset:a92fc988a04d7eee7829506e13dcc09d54b2f980d40aa90b92361ae626494db4",
+ "from_level": 0,
+ "to_level": 2,
+ "upstream": {
+  "url": "https://github.com/marcelroed/gigatoken",
+  "revision": "cd5ee648c6202f9e51ac75a2bf9d86cb68d9ba67",
+  "commit_subject": "Bump minor version to 0.11.0",
+  "commit_date": "2026-11-02T09:32:53-08:00",
+  "code_license": "MIT",
+  "mode": "ENCAPSULATE",
+  "clone": "GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/marcelroed/gigatoken.git"
+ },
+ "evidence_url": "https://github.com/marcelroed/gigatoken/commit/cd5ee648c6202f9e51ac75a2bf9d86cb68d9ba67",
+ "build": {
+  "how": "maturin build --release --locked from the pinned clone",
+  "rust": "rustc 1.97.0 stable with RUSTC_BOOTSTRAP=1 (upstream rust-toolchain.toml asks for nightly; crate uses #![feature(portable_simd)])",
+  "maturin": "1.16.0",
+  "wheel": "gigatoken-0.11.0-cp310-abi3-manylinux_2_34_x86_64.whl",
+  "wheel_sha256": "5d4b452234f938780d395992e7b75be86ca866a5a92cf7edcf8ebb3f9a7fcff9",
+  "python": "3.13",
+  "pypi_installed": [
+   "maturin==1.16.0",
+   "numpy==2.5.5",
+   "awkward==2.15.1",
+   "typer==0.29.3",
+   "tokenizers==0.23.3"
+  ]
+ },
+ "reference": {
+  "library": "tokenizers 0.23.3",
+  "tokenizer_json": "tests/fixtures/gpt2_tokenizer.json at the pinned upstream revision",
+  "tokenizer_json_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+ },
+ "batch": {
+  "ref": "github:Amdkn/Aspace-OS-V6-Amadeus-Neo@1c045cf6a2c5c541abd05e9ae37e1238f165d632:docs/**/*.md+estate/README.md#sha256=5dea78b85bb37375047f3964e9218a109d3cbf67a1321944c877a66d3dfa3faa",
+  "repo": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo",
+  "revision": "1c045cf6a2c5c541abd05e9ae37e1238f165d632",
+  "branch_seen_on": "origin/docs/adr-v6-decisions",
+  "selection": "git ls-files docs/**/*.md + estate/README.md",
+  "sha256": "5dea78b85bb37375047f3964e9218a109d3cbf67a1321944c877a66d3dfa3faa",
+  "digest_rule": "sha256 over sorted 'path\\0sha256(blob)\\n'",
+  "files": [
+   {
+    "path": "docs/adr/0001-arborescence-drive-v6.md",
+    "blob_sha256": "da38a4f075ceb58d4cecdfefebd91bbfd48ecec6d928c1b0354048ec3eede717",
+    "bytes": 1223,
+    "tokens": 425,
+    "ids_sha256": "2db96c9cce1c54243510a6bc99bd8bb822cb47ccaa83ad6540517056ee5da14f"
+   },
+   {
+    "path": "docs/adr/0002-memoire-chatgpt.md",
+    "blob_sha256": "9a4167b1bb15bac568d68e2e4c3e5c4f72390c703ff43998a111be2f853951cf",
+    "bytes": 1411,
+    "tokens": 454,
+    "ids_sha256": "c465bae36b49ceb3ce111c7ac2ddf617a3f190721a973077925dd0bae8e1262d"
+   },
+   {
+    "path": "docs/adr/0003-zero-secret-tirage-github.md",
+    "blob_sha256": "4273f26c90a259d818d75951c57b6efbd99672249036f55da3ab41b10e7c1c23",
+    "bytes": 1555,
+    "tokens": 521,
+    "ids_sha256": "d1f44e0946ebcdd4862756a7fca8e84132ce27d47047fe7ff56f60a9fa6e9ffd"
+   },
+   {
+    "path": "docs/adr/0004-projection-publique-workgraph.md",
+    "blob_sha256": "1beb703b4bd5b5cd2310bb6f47f0e4a54077dcbb7106c23a5e7d8428af60bec0",
+    "bytes": 1758,
+    "tokens": 585,
+    "ids_sha256": "e9b7c34fc585670ff9dbe08c02015b7fa033d5855fc95d0c9a405f69300e93e0"
+   },
+   {
+    "path": "docs/adr/0005-youtube-oembed.md",
+    "blob_sha256": "2946026e2fdd5ff34f12e6ef133aae234140a183c8d036cde526e745be616af3",
+    "bytes": 1000,
+    "tokens": 368,
+    "ids_sha256": "c8d8b5bb805becc10f41b078f8c55985b836ddb0b34b9ac9e4a15ae50ddea18d"
+   },
+   {
+    "path": "docs/adr/0006-antigravity-techniciens.md",
+    "blob_sha256": "b863cfb298af35041c2d01b746c62dac6d5a9bc815ccf4acb190275703143824",
+    "bytes": 1278,
+    "tokens": 425,
+    "ids_sha256": "d902c7414a5d38112276d5032376ddba0c1f92fdd36ee82a6ef0814ab22e3131"
+   },
+   {
+    "path": "docs/adr/0007-travers-v5-evites.md",
+    "blob_sha256": "26e018d92f440e5b45b3630520ff988edef1d03cb134f205bf57dade34ba1de9",
+    "bytes": 1657,
+    "tokens": 616,
+    "ids_sha256": "3a1b355fdccde3224e2c58b2f98eeea54e05bd12804c0cc8efab4b829b600a08"
+   },
+   {
+    "path": "docs/adr/0008-un-go-par-processus.md",
+    "blob_sha256": "9dc9d4b7f162a851f8ee19f2f1d4d405c77fb7e73d45d121ba571148b10a8251",
+    "bytes": 924,
+    "tokens": 336,
+    "ids_sha256": "bba73bf58b325ca9331be9a0bbc4b9c852f10f290cf62e8ed9b9b8e99536e1dc"
+   },
+   {
+    "path": "docs/adr/README.md",
+    "blob_sha256": "4d305a909c805e462d0f01c0657b16a5fb4d5001092852b3e8b89d80659cc963",
+    "bytes": 1078,
+    "tokens": 406,
+    "ids_sha256": "51b0c5f5afba6363bfa4a4a6293529ef5de14de2949797e35754ee20ee6ca0c5"
+   },
+   {
+    "path": "docs/operations/realtime-preview.md",
+    "blob_sha256": "776726fbec51aa765b347a00cde78446869af675d2e34069df962f3678e19fdc",
+    "bytes": 1070,
+    "tokens": 205,
+    "ids_sha256": "8029f1d656abf05d418a23b4cf3a156bfe0a7658133f43b11b552185067fad38"
+   },
+   {
+    "path": "docs/w01-m03-project-sync.md",
+    "blob_sha256": "47d121100511032e3a0a8e4946305ceabc80af226584ce52da587fd0f2f64db8",
+    "bytes": 1683,
+    "tokens": 594,
+    "ids_sha256": "35bfa9ff0a445025dc4bf58e3ad8eab79d11a587450ddcbfdb5fd425f36459fa"
+   },
+   {
+    "path": "docs/w09-edge-consumer.md",
+    "blob_sha256": "dec2b97584131a680895a5e104f53f421c8ef144cd6117449db6d96626b55796",
+    "bytes": 1792,
+    "tokens": 650,
+    "ids_sha256": "64e6c57682f4306ab7208571a0caa02c3c57c6190f5ed73c0e5c9bd8b51bafb6"
+   },
+   {
+    "path": "docs/w09-m02-autoclose.md",
+    "blob_sha256": "88cfc225499d53a0819a0357009b90fa1a46e53e8a4284c92ec0bb888d786864",
+    "bytes": 1133,
+    "tokens": 422,
+    "ids_sha256": "1f311df099b4748c74f799aa16f43bdaeb332173cc882ad597d9c262c04bfd5b"
+   },
+   {
+    "path": "estate/README.md",
+    "blob_sha256": "bc0065f76c9b44b645ac198de35aa5cd24702f18b29751653efca2e8cfb65136",
+    "bytes": 6842,
+    "tokens": 2296,
+    "ids_sha256": "fa913e296f6b32c96c140b7157b9b64eaab498c89f9e13ebd74d2228b86529bf"
+   }
+  ],
+  "bytes": 24404
+ },
+ "trial": {
+  "runner": "estate/stap/trial.py (two passes in empty temporary directories)",
+  "command_script": "estate/stap/trial_gigatoken.py",
+  "command_script_sha256": "60aea861541e98d567a8209491b03610cc02fa7475dfc43ece42b9f8a2da272e",
+  "runner_sha256": "3d34bbce269bd513dbb80d1db1464d60fa9533d3ba2880be53134e18281b029a",
+  "runs": [
+   {
+    "sha256": "370f3326c8c5b6c5eb5c60f82e28e8fbc39b6c9b13e7db30ac5efb3cc5281ebc",
+    "seconds": 0.916,
+    "exit": 0
+   },
+   {
+    "sha256": "370f3326c8c5b6c5eb5c60f82e28e8fbc39b6c9b13e7db30ac5efb3cc5281ebc",
+    "seconds": 0.89,
+    "exit": 0
+   }
+  ],
+  "reproducible": true,
+  "run_a_sha256": "370f3326c8c5b6c5eb5c60f82e28e8fbc39b6c9b13e7db30ac5efb3cc5281ebc",
+  "run_b_sha256": "370f3326c8c5b6c5eb5c60f82e28e8fbc39b6c9b13e7db30ac5efb3cc5281ebc",
+  "fingerprinted_outputs": [
+   "batch.json",
+   "tokens.jsonl",
+   "parity.json"
+  ]
+ },
+ "parity": {
+  "documents": 14,
+  "tokens": 8303,
+  "identical": true,
+  "mismatches": [],
+  "decode_roundtrip": "checked per document, all equal"
+ },
+ "throughput": {
+  "note": "measured outside the fingerprint; batch repeated 200 times (4.88 MB), one timed encode_batch each after warm-up, 4 CPUs, gigatoken native API vs tokenizers encode_batch",
+  "runs": [
+   {
+    "batch_sha256": "5dea78b85bb37375047f3964e9218a109d3cbf67a1321944c877a66d3dfa3faa",
+    "bytes_timed": 4880800,
+    "repeat": 200,
+    "cpus": 4,
+    "gigatoken_seconds": 0.0185,
+    "reference_seconds": 0.3761,
+    "gigatoken_MBps": 264.37,
+    "reference_MBps": 12.98,
+    "speedup": 20.37,
+    "identical": true
+   },
+   {
+    "batch_sha256": "5dea78b85bb37375047f3964e9218a109d3cbf67a1321944c877a66d3dfa3faa",
+    "bytes_timed": 4880800,
+    "repeat": 200,
+    "cpus": 4,
+    "gigatoken_seconds": 0.0198,
+    "reference_seconds": 0.3589,
+    "gigatoken_MBps": 246.95,
+    "reference_MBps": 13.6,
+    "speedup": 18.16,
+    "identical": true
+   }
+  ]
+ },
+ "verification": {
+  "postgres": "16.15, throwaway cluster on port 5443, deleted after use",
+  "migrations": [
+   "20261211222705_stap001_estate_foundation.sql",
+   "20261213020000_stap_s0_level_transition.sql",
+   "(also with 20261212040000_workgraph_v2.sql)"
+  ],
+  "passports": "estate/stap/passports.py estate/stap/candidates_w06.json applied as aspace_v6_writer",
+  "result": "gigatoken passport 0 -> 2, revision pinned to cd5ee648c6202f9e51ac75a2bf9d86cb68d9ba67; other 4 passports stay at L0; second apply refused; INSERT also accepted as aspace_v6_writer then promoted as owner"
+ },
+ "sql_file": "transition-gigatoken-2026-12-13.sql"
+}

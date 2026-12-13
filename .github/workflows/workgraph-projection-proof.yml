@@ -1,0 +1,39 @@
+name: V6 private projection contract
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  private-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture-only
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay synthetic fixtures and verify state and access
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql -X -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role;'
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261211222705_stap001_estate_foundation.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_fronts.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261212040000_workgraph_v2.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/fixture_missions.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/workgraph/projection_v1.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/projection_test.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/workgraph/projection_authority.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/projection_authority_test.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workgraph_v2/projection_realtime_test.sql

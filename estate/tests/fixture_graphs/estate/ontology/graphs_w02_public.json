@@ -1,0 +1,7 @@
+{"observed_at": "2026-01-01T00:00:00+00:00", "note": "Synthetic fixture only.",
+ "entries": [
+  {"node": {"graph": "authority", "kind": "branch_ruleset", "label": "Fixture ruleset", "status": "observed", "source_ref": "fixture:ruleset/1"},
+   "asset": {"provider": "github", "scope": "fixture/graphs", "native_id": "ruleset:1", "kind": "branch_ruleset", "name": "fixture ruleset", "state": "active", "source_ref": "fixture:ruleset/1"},
+   "relation": {"predicate": "governs", "status": "observed", "source_ref": "fixture:ruleset/1",
+                "to": {"provider": "github", "scope": "fixture", "native_id": "99", "kind": "repository", "name": "fixture/graphs", "state": "public", "source_ref": "fixture:github/99"}}}
+ ]}

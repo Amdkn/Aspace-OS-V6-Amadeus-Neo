@@ -1,0 +1,732 @@
+{
+ "mission": "V6-W05-M03",
+ "title": "Chaîne transcription et extraction (sous-titres autorisés, WhisperX, GLiNER) rejouable",
+ "acceptance": "Un lot de test traverse la chaîne sans retraitement au changement de modèle ; débit mesuré et consigné.",
+ "date": "2026-12-13",
+ "verdict": "OK W05-M03-CHAIN",
+ "batch": {
+  "file": "estate/tests/fixture_transcription/batch.json",
+  "sha256": "a22cddcc43d5a7e34b20b3da3c67a26b2ffa0a520165bdd4c75816444ed8e759",
+  "items_total": 7,
+  "items_processed": 6,
+  "excluded": [
+   {
+    "item": "ep06",
+    "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+   }
+  ],
+  "nature": "synthétique, rédigé pour ce dépôt ; aucune donnée privée"
+ },
+ "cache_key": "sha256(input_sha256, étape, version d'étape, modèle, version du modèle, paramètres)",
+ "models": {
+  "ran": {
+   "obtain.subtitles": "webvtt-parser (lecteur, pas un modèle)",
+   "obtain.asr": "standin-asr-embedded-reference (REMPLAÇANT de WhisperX : lit la transcription embarquée dans le WAV, n'écoute pas le son)",
+   "normalize": "nfc-sentence-merge (code déterministe)",
+   "entities.model_A": "standin-ner-capitalized (REMPLAÇANT de GLiNER)",
+   "entities.model_B": "standin-ner-gazetteer (REMPLAÇANT de GLiNER)"
+  },
+  "real_models_ran": [],
+  "real_adapters": {
+   "whisperx": {
+    "stage": "obtain",
+    "model_id": "whisperx",
+    "version": "1",
+    "kind": "real",
+    "params": {
+     "whisper_arch": "small",
+     "device": "cpu",
+     "compute_type": "int8",
+     "language": "fr",
+     "batch_size": 4
+    },
+    "available": false,
+    "availability": "paquet whisperx absent de l'environnement"
+   },
+   "gliner2": {
+    "stage": "entities",
+    "model_id": "gliner2",
+    "version": "1",
+    "kind": "real",
+    "params": {
+     "checkpoint": "fastino/gliner2-base-v1",
+     "labels": [
+      "personne",
+      "organisation",
+      "lieu",
+      "logiciel",
+      "date"
+     ],
+     "threshold": 0.5,
+     "trial_only": true
+    },
+    "available": false,
+    "availability": "paquet gliner2 absent de l'environnement",
+    "passport": {
+     "candidate": "gliner",
+     "level": "L0 (hypothèse)",
+     "weights_licence": "non confirmée",
+     "source": "estate/stap/candidates_w06.json"
+    }
+   }
+  },
+  "why_no_real_model": "huggingface.co refusé par le proxy du bac à sable (HTTP 403) : aucun poids WhisperX ni GLiNER2 téléchargeable ; paquets non installés, faute de poids.",
+  "gliner_passport": "niveau hypothèse (L0), licence des poids non confirmée — estate/stap/candidates_w06.json"
+ },
+ "replay_property": {
+  "model_A_to_B": {
+   "obtain": {
+    "hit_ratio": 1.0,
+    "recomputed": 0
+   },
+   "normalize": {
+    "hit_ratio": 1.0,
+    "recomputed": 0
+   },
+   "entities": {
+    "hit_ratio": 0.0,
+    "recomputed": 6
+   }
+  },
+  "upstream_recomputed_on_model_change": 0,
+  "back_to_A_identical": true,
+  "cold_replay_identical": true,
+  "corrupted_entry_recomputed": true
+ },
+ "hit_ratios_per_run": {
+  "1-modele-A-a-froid": {
+   "obtain": 0.0,
+   "normalize": 0.0,
+   "entities": 0.0
+  },
+  "2-modele-B-changement-etape-c": {
+   "obtain": 1.0,
+   "normalize": 1.0,
+   "entities": 0.0
+  },
+  "3-retour-modele-A": {
+   "obtain": 1.0,
+   "normalize": 1.0,
+   "entities": 1.0
+  },
+  "4-modele-A-cache-vide": {
+   "obtain": 0.0,
+   "normalize": 0.0,
+   "entities": 0.0
+  },
+  "5-cache-altere": {
+   "obtain": 1.0,
+   "normalize": 0.8333,
+   "entities": 1.0
+  }
+ },
+ "runs": [
+  {
+   "run_id": "20261213T030200Z-950139-88534b03",
+   "label": "1-modele-A-a-froid",
+   "record": "summary",
+   "batch": "w05-m03-lot-synthetique",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "88534b037b08720548bf6674020d25ea5d9f17bb9a77d0515420a3678e07666b",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "standin-asr-embedded-reference",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "standin-ner-capitalized",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.001072,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 5596.01,
+     "compute_chars_per_second": 2050936.7,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null,
+     "media_seconds_computed": 93.5
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.000916,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 6549.75,
+     "compute_chars_per_second": 2403759.6,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.000807,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 7439.28,
+     "compute_chars_per_second": 2730214.6,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    }
+   },
+   "outputs_sha256": "5272b20d0111a10b4c0863005a24a9036f1a56c5091d22d77ed43b8216861fd4",
+   "per_item_output_sha256": {
+    "ep01": "5e3cf45f354b6d17b041ae7c5f0b9502041488d9ee6c91106032bd788a858a28",
+    "ep02": "dc226bf0622370bcae0f1a36f48068ffdf9c4331dfc06a6abfd6088210135004",
+    "ep03": "eb7ad73d3729e01ee8bb6948c8aa0091ab0f350acf31a02df79c515ad40951d8",
+    "ep04": "1aa9c5e8f7576e41c8875cbfda380c9b94225a730b5ce219f826c6dbdb2e4f0e",
+    "ep05": "8edae196d096efdffbb59a5011d63925f7e94063280d4920278accb630001e67",
+    "ep07": "509e4b01102fafc77354536446a7bf2b86daa03dbd07833b2cb2797143ada959"
+   },
+   "python": "3.13.18",
+   "logged_at": "2026-12-13T03:02:00Z",
+   "manifest": "manifests/20261213T030200Z-950139-88534b03.jsonl",
+   "manifest_lines": 20
+  },
+  {
+   "run_id": "20261213T030200Z-182876-886c82dc",
+   "label": "2-modele-B-changement-etape-c",
+   "record": "summary",
+   "batch": "w05-m03-lot-synthetique",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "886c82dc167d7d1ff4a6a66f6c26579378b88dc723f932ffc3d4c6746f7ce3dc",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "standin-asr-embedded-reference",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "standin-ner-gazetteer",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {
+      "gazetteer": {
+       "personne": [
+        "Ada Lovelace",
+        "Alan Turing",
+        "Marie Curie"
+       ],
+       "organisation": [
+        "Mozilla",
+        "Wikipédia",
+        "GitHub",
+        "Supabase"
+       ],
+       "lieu": [
+        "Lyon",
+        "Marseille",
+        "Bordeaux"
+       ],
+       "logiciel": [
+        "Python",
+        "PostgreSQL",
+        "Firefox",
+        "WhisperX",
+        "GLiNER",
+        "WebVTT"
+       ]
+      }
+     },
+     "available": true,
+     "availability": "bibliothèque standard"
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.000325,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 18443.66,
+     "replay_chars_per_second": 6759602.3
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.000333,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 17992.84,
+     "replay_chars_per_second": 6603371.9
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.002598,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 2309.56,
+     "compute_chars_per_second": 847609.3,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    }
+   },
+   "outputs_sha256": "e68e051748975f4de6dc583dc8333bc6e5f2f8bc0cb42b35cf02db36d509710e",
+   "per_item_output_sha256": {
+    "ep01": "70468250ae90620a77b243da5c3026aca3bf70c118c984af35c1293057e119b1",
+    "ep02": "fe25bcaf184744a34fad51abaefc1d9bf040322ca33ca29bc7e90b143bff8086",
+    "ep03": "721e18ce2048caadbd0da7503ed44c24373f06daf2a5a6ec2c3ababcfcceb2ae",
+    "ep04": "0afe4dd17b84b4eb425d6a65e5906e607df8e88220da4ccd1a6ed7de440348c5",
+    "ep05": "03f70d12a98c6a094b08870bbaeea5c71c71730a5ac2f3921f04514b45a9a4e8",
+    "ep07": "2853789e19c47b44e4f66c8bb42ee297c21d37a7bfa0b3bfad3e5868190dfd5b"
+   },
+   "python": "3.13.18",
+   "logged_at": "2026-12-13T03:02:00Z",
+   "manifest": "manifests/20261213T030200Z-182876-886c82dc.jsonl",
+   "manifest_lines": 20
+  },
+  {
+   "run_id": "20261213T030200Z-148708-88534b03",
+   "label": "3-retour-modele-A",
+   "record": "summary",
+   "batch": "w05-m03-lot-synthetique",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "88534b037b08720548bf6674020d25ea5d9f17bb9a77d0515420a3678e07666b",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "standin-asr-embedded-reference",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "standin-ner-capitalized",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.000338,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 17752.32,
+     "replay_chars_per_second": 6506225.1
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.000326,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 18433.12,
+     "replay_chars_per_second": 6764956.1
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.000284,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 21120.59,
+     "replay_chars_per_second": 7751255.8
+    }
+   },
+   "outputs_sha256": "5272b20d0111a10b4c0863005a24a9036f1a56c5091d22d77ed43b8216861fd4",
+   "per_item_output_sha256": {
+    "ep01": "5e3cf45f354b6d17b041ae7c5f0b9502041488d9ee6c91106032bd788a858a28",
+    "ep02": "dc226bf0622370bcae0f1a36f48068ffdf9c4331dfc06a6abfd6088210135004",
+    "ep03": "eb7ad73d3729e01ee8bb6948c8aa0091ab0f350acf31a02df79c515ad40951d8",
+    "ep04": "1aa9c5e8f7576e41c8875cbfda380c9b94225a730b5ce219f826c6dbdb2e4f0e",
+    "ep05": "8edae196d096efdffbb59a5011d63925f7e94063280d4920278accb630001e67",
+    "ep07": "509e4b01102fafc77354536446a7bf2b86daa03dbd07833b2cb2797143ada959"
+   },
+   "python": "3.13.18",
+   "logged_at": "2026-12-13T03:02:00Z",
+   "manifest": "manifests/20261213T030200Z-148708-88534b03.jsonl",
+   "manifest_lines": 20
+  },
+  {
+   "run_id": "20261213T030200Z-635809-88534b03",
+   "label": "4-modele-A-cache-vide",
+   "record": "summary",
+   "batch": "w05-m03-lot-synthetique",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "88534b037b08720548bf6674020d25ea5d9f17bb9a77d0515420a3678e07666b",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "standin-asr-embedded-reference",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "standin-ner-capitalized",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.000895,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 6707.0,
+     "compute_chars_per_second": 2458114.8,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null,
+     "media_seconds_computed": 93.5
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.000853,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 7031.83,
+     "compute_chars_per_second": 2580681.4,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 0,
+     "cache_misses": 6,
+     "hit_ratio": 0.0,
+     "compute_seconds": 0.00075,
+     "replay_seconds": 0.0,
+     "compute_items_per_second": 7997.06,
+     "compute_chars_per_second": 2934919.9,
+     "replay_items_per_second": null,
+     "replay_chars_per_second": null
+    }
+   },
+   "outputs_sha256": "5272b20d0111a10b4c0863005a24a9036f1a56c5091d22d77ed43b8216861fd4",
+   "per_item_output_sha256": {
+    "ep01": "5e3cf45f354b6d17b041ae7c5f0b9502041488d9ee6c91106032bd788a858a28",
+    "ep02": "dc226bf0622370bcae0f1a36f48068ffdf9c4331dfc06a6abfd6088210135004",
+    "ep03": "eb7ad73d3729e01ee8bb6948c8aa0091ab0f350acf31a02df79c515ad40951d8",
+    "ep04": "1aa9c5e8f7576e41c8875cbfda380c9b94225a730b5ce219f826c6dbdb2e4f0e",
+    "ep05": "8edae196d096efdffbb59a5011d63925f7e94063280d4920278accb630001e67",
+    "ep07": "509e4b01102fafc77354536446a7bf2b86daa03dbd07833b2cb2797143ada959"
+   },
+   "python": "3.13.18",
+   "logged_at": "2026-12-13T03:02:00Z",
+   "manifest": "manifests/20261213T030200Z-635809-88534b03.jsonl",
+   "manifest_lines": 20
+  },
+  {
+   "run_id": "20261213T030200Z-887145-88534b03",
+   "label": "5-cache-altere",
+   "record": "summary",
+   "batch": "w05-m03-lot-synthetique",
+   "items_total": 7,
+   "items_processed": 6,
+   "excluded": [
+    {
+     "item": "ep06",
+     "reason": "sous-titres sans autorisation consignée et pas d'audio : rien n'est traité"
+    }
+   ],
+   "config_sha256": "88534b037b08720548bf6674020d25ea5d9f17bb9a77d0515420a3678e07666b",
+   "models": {
+    "obtain.subtitles": {
+     "stage": "obtain",
+     "model_id": "webvtt-parser",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "obtain.asr": {
+     "stage": "obtain",
+     "model_id": "standin-asr-embedded-reference",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "normalize": {
+     "stage": "normalize",
+     "model_id": "nfc-sentence-merge",
+     "version": "1",
+     "kind": "parser",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    },
+    "entities": {
+     "stage": "entities",
+     "model_id": "standin-ner-capitalized",
+     "version": "1",
+     "kind": "stand-in",
+     "params": {},
+     "available": true,
+     "availability": "bibliothèque standard"
+    }
+   },
+   "stages": {
+    "obtain": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.000318,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 18848.78,
+     "replay_chars_per_second": 6908077.6
+    },
+    "normalize": {
+     "items": 6,
+     "cache_hits": 5,
+     "cache_misses": 1,
+     "hit_ratio": 0.8333,
+     "compute_seconds": 0.000468,
+     "replay_seconds": 0.000296,
+     "compute_items_per_second": 2135.42,
+     "compute_chars_per_second": 1063441.3,
+     "replay_items_per_second": 16873.14,
+     "replay_chars_per_second": 5750365.3
+    },
+    "entities": {
+     "items": 6,
+     "cache_hits": 6,
+     "cache_misses": 0,
+     "hit_ratio": 1.0,
+     "compute_seconds": 0.0,
+     "replay_seconds": 0.000315,
+     "compute_items_per_second": null,
+     "compute_chars_per_second": null,
+     "replay_items_per_second": 19024.01,
+     "replay_chars_per_second": 6981810.0
+    }
+   },
+   "outputs_sha256": "5272b20d0111a10b4c0863005a24a9036f1a56c5091d22d77ed43b8216861fd4",
+   "per_item_output_sha256": {
+    "ep01": "5e3cf45f354b6d17b041ae7c5f0b9502041488d9ee6c91106032bd788a858a28",
+    "ep02": "dc226bf0622370bcae0f1a36f48068ffdf9c4331dfc06a6abfd6088210135004",
+    "ep03": "eb7ad73d3729e01ee8bb6948c8aa0091ab0f350acf31a02df79c515ad40951d8",
+    "ep04": "1aa9c5e8f7576e41c8875cbfda380c9b94225a730b5ce219f826c6dbdb2e4f0e",
+    "ep05": "8edae196d096efdffbb59a5011d63925f7e94063280d4920278accb630001e67",
+    "ep07": "509e4b01102fafc77354536446a7bf2b86daa03dbd07833b2cb2797143ada959"
+   },
+   "python": "3.13.18",
+   "logged_at": "2026-12-13T03:02:00Z",
+   "manifest": "manifests/20261213T030200Z-887145-88534b03.jsonl",
+   "manifest_lines": 20
+  }
+ ],
+ "throughput": {
+  "cold_model_A": {
+   "obtain": {
+    "compute_items_per_second_median": 7091.3,
+    "compute_chars_per_second_median": 2598977.4,
+    "compute_seconds_median": 0.000846
+   },
+   "normalize": {
+    "compute_items_per_second_median": 7935.6,
+    "compute_chars_per_second_median": 2912378.7,
+    "compute_seconds_median": 0.000756
+   },
+   "entities": {
+    "compute_items_per_second_median": 7619.7,
+    "compute_chars_per_second_median": 2796431.9,
+    "compute_seconds_median": 0.000787
+   }
+  },
+  "cold_model_B": {
+   "obtain": {
+    "compute_items_per_second_median": 6986.9,
+    "compute_chars_per_second_median": 2560701.7,
+    "compute_seconds_median": 0.000859
+   },
+   "normalize": {
+    "compute_items_per_second_median": 7616.1,
+    "compute_chars_per_second_median": 2795107.9,
+    "compute_seconds_median": 0.000788
+   },
+   "entities": {
+    "compute_items_per_second_median": 3101.9,
+    "compute_chars_per_second_median": 1138396.9,
+    "compute_seconds_median": 0.001934
+   }
+  },
+  "replay_model_A": {
+   "obtain": {
+    "replay_items_per_second_median": 21246.8,
+    "replay_chars_per_second_median": 7786965.1
+   },
+   "normalize": {
+    "replay_items_per_second_median": 19411.9,
+    "replay_chars_per_second_median": 7124161.7
+   },
+   "entities": {
+    "replay_items_per_second_median": 21288.2,
+    "replay_chars_per_second_median": 7812777.1
+   }
+  },
+  "repeats": 25
+ },
+ "throughput_caveat": "Débits des remplaçants sur 6 éléments (2202 caractères normalisés, 93.5 s de média) : ils mesurent la mécanique de la chaîne et du cache, pas WhisperX ni GLiNER.",
+ "environment": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpus": 4,
+  "runner": "python3 -I, bibliothèque standard"
+ }
+}

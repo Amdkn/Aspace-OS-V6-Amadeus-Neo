@@ -1,0 +1,3 @@
+{"stages": [{"name": "segment", "model": "local-segment", "version": "1"},
+            {"name": "keywords", "model": "local-keywords", "version": "2"},
+            {"name": "tags", "model": "local-tags", "version": "1"}]}

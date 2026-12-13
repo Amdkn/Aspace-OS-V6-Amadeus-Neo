@@ -1,0 +1,29 @@
+{
+ "observed_at": "2026-12-13T00:55:00+00:00",
+ "source_ref": "https://api.github.com/search/repositories",
+ "programme_ref": "V6 programme 2026-12-12, W06-M01",
+ "candidates": [
+  {"key": "claude-video", "asset": ["github", "Amdkn", "1453111241", "Amdkn/claude-video"],
+   "upstream": ["github", "bradautomates", "1219644159", "bradautomates/claude-video"], "relation": ["fork_of", "observed"],
+   "upstream_url": "https://github.com/bradautomates/claude-video", "code_license": "MIT", "mode": "FORK_OWNED",
+   "current_level": 0, "target_level": 2,
+   "next_trial": "W06-M02 : rejouer /watch sur un lot video autorise et obtenir images et transcription identiques a chaque passage"},
+  {"key": "gliner", "asset": ["github", "Amdkn", "1448027662", "Amdkn/GLiNER2.5-multi-Decide"],
+   "upstream": ["github", "fastino-ai", "1015508367", "fastino-ai/GLiNER2"], "relation": ["derived_from", "hypothesis"],
+   "upstream_url": "https://github.com/fastino-ai/GLiNER2", "code_license": null, "mode": "FORK_OWNED",
+   "current_level": 0, "target_level": 2,
+   "next_trial": "W05-M03 : extraire les entites d'un lot de test du patrimoine, mesurer le debit et confirmer la licence des poids"},
+  {"key": "gigatoken", "asset": ["github", "marcelroed", "1093183288", "marcelroed/gigatoken"],
+   "upstream_url": "https://github.com/marcelroed/gigatoken", "code_license": "MIT", "mode": "ENCAPSULATE",
+   "current_level": 0, "target_level": 2,
+   "next_trial": "Comparer debit et identite des jetons avec le tokenizer Hugging Face sur un corpus du patrimoine"},
+  {"key": "engram", "asset": ["github", "deepseek-ai", "1132541200", "deepseek-ai/Engram"],
+   "upstream_url": "https://github.com/deepseek-ai/Engram", "code_license": "Apache-2.0", "mode": "EXTRACT",
+   "current_level": 0, "target_level": 2,
+   "next_trial": "Reproduire la demo du depot dans les quotas W08 et isoler le module de memoire conditionnelle"},
+  {"key": "dspark", "asset": ["github", "deepseek-ai", "1281315781", "deepseek-ai/DeepSpec"],
+   "upstream_url": "https://github.com/deepseek-ai/DeepSpec", "code_license": "MIT", "mode": "ENCAPSULATE",
+   "current_level": 0, "target_level": 2,
+   "next_trial": "Mesurer l'acceleration DSpark sur un modele servi par vLLM dans les quotas W08"}
+ ]
+}

@@ -1,8 +1,8 @@
-name: V6 release-engine isolated canary
+name: V6 release engine (canary and approved docs)
 on:
   workflow_run:
     workflows: ["V6 mission receipt proof", "V6 STAP-001 migration", "workgraph-v2-rehearsal", "V6 release canary policy"]
-    branches: ["canary/v6-release-*"]
+    branches: ["canary/v6-release-*", "release/v6-docs-*"]
     types: [completed]
 permissions:
   actions: read

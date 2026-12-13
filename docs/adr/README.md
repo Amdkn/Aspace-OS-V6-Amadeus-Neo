@@ -1,0 +1,25 @@
+# Décisions d'architecture V6
+
+Chaque décision suit la même forme : contexte, décision, conséquences. Une décision remplacée reste ici, marquée comme telle. Un amendement s'ajoute en fin de décision, daté, sans réécrire le texte d'origine.
+
+Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources de vérité (0016, amendements 0001 et 0002) ; 2. chaîne de verdict (0012) ; 3. contrat des boucles et fin de vie de V5 (0009, 0010, 0014).
+
+| N° | Décision | Statut |
+| --- | --- | --- |
+| 0001 | [Arborescence V6 à la racine du Drive : Tech OS, Life OS, Areas OS](0001-arborescence-drive-v6.md) | Adoptée · amendement proposé |
+| 0002 | [Mémoire ChatGPT : export plus sessions lues dans l'interface, brut privé](0002-memoire-chatgpt.md) | Adoptée · amendement proposé |
+| 0003 | [Zéro secret par défaut : Supabase tire l'API publique de GitHub](0003-zero-secret-tirage-github.md) | Adoptée, non appliquée · amendement proposé |
+| 0004 | [Projection publique agrégée du WorkGraph, sans jeton](0004-projection-publique-workgraph.md) | Adoptée, non appliquée · amendement proposé |
+| 0005 | [Métadonnées YouTube par oEmbed, sans clé](0005-youtube-oembed.md) | Adoptée |
+| 0006 | [Antigravity comme équipe de techniciens, Claude comme vérificateur](0006-antigravity-techniciens.md) | Remplacée par [0012](0012-chaine-de-verdict.md) |
+| 0007 | [Les travers de V5 que V6 évite](0007-travers-v5-evites.md) | Adoptée · amendement proposé |
+| 0008 | [Un GO par processus](0008-un-go-par-processus.md) | Adoptée · amendement proposé |
+| 0009 | [Contrat des boucles : cadence, budget, arrêt, propriétaire](0009-contrat-des-boucles.md) | Proposée |
+| 0010 | [Cycle de vie des branches : une branche, une mission, une PR](0010-cycle-de-vie-des-branches.md) | Proposée |
+| 0011 | [Routage des modèles : le local d'abord, la frontière sur incident mesuré](0011-routage-local-d-abord.md) | Proposée |
+| 0012 | [Chaîne de verdict : le producteur n'est jamais le juge](0012-chaine-de-verdict.md) | Proposée |
+| 0013 | [AMADEUS : Neo seule intelligence, le propriétaire seul arbitre](0013-amadeus-neo-seule-intelligence.md) | Proposée |
+| 0014 | [Fin de vie de V5 : gel, inventaire, passeports, archivage](0014-fin-de-vie-v5.md) | Proposée |
+| 0015 | [Une CI n'est verte que sur ce qu'elle a exécuté](0015-ci-verte-probante.md) | Proposée |
+| 0016 | [Hiérarchie des sources de vérité ; Supabase reconstructible depuis le dépôt](0016-sources-de-verite-supabase-reconstructible.md) | Proposée |
+| 0017 | [Un seul écrivain par ressource : une identité et un bail par agent](0017-une-identite-et-un-bail-par-ecrivain.md) | Proposée |

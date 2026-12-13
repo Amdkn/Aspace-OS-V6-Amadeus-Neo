@@ -1,0 +1,44 @@
+name: W09-M02 autoclose
+
+# Une mission prête est vérifiée puis close sans clic humain (ADR 0003).
+# Déclencheurs automatiques seulement : chaque fusion sur main et chaque jour.
+# Ce workflow ne lit aucun secret : il produit la preuve et s'arrête.
+# Supabase tire ensuite l'API publique de GitHub (supabase/workgraph/github_pull.sql) : une exécution
+# réussie sur main clôt la mission, avec l'URL publique de l'exécution et une empreinte SHA-256 calculée en base.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  autoclose:
+    name: Verify and close the test mission
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MISSION: ${{ vars.V6_AUTOCLOSE_MISSION || 'V6-W09-M99' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Produce the evidence
+        run: |
+          set -euo pipefail
+          {
+            echo "mission=$MISSION"
+            echo "repository=$GITHUB_REPOSITORY"
+            echo "commit=$GITHUB_SHA"
+            echo "run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "checked_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "tree_sha256=$(git ls-files -s | sha256sum | cut -d' ' -f1)"
+          } > evidence.txt
+          cat evidence.txt
+          echo "evidence_sha256=$(sha256sum evidence.txt | cut -d' ' -f1)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w09-m02-evidence
+          path: evidence.txt
