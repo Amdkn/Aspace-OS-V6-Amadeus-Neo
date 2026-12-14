@@ -1,0 +1,29 @@
+name: Ontology projection
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ontology:
+    name: Ontology projection
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: The repository projects into the ontology without a broken link
+        run: python3 -I ontology/build.py
+      - name: Ontology tests
+        run: python3 -I ontology/tests/test_ontology.py -v
+      - name: Keep the projection
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ontology-instances
+          path: ontology/instances.json
+          retention-days: 30
