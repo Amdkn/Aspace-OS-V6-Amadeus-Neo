@@ -6,6 +6,10 @@ name: PR autopilot
 # 2. Une PR fusionnée voit sa branche supprimée (restaurable depuis la PR).
 # 3. Toutes les heures : une PR en retard sur main est mise à jour ; une PR rouge ou en conflit
 #    depuis plus de 48 h reçoit un seul signalement. Rien n'est jamais fermé.
+# 4. Porte GO (ADR 0030) : une PR qui touche ce que governance/go_rules.json réserve au GO d'Amadeus
+#    (donnée durable retirée, migration destructive, automatisme qui ferme ou supprime, secret, règle
+#    bloquante affaiblie, ADR ratifiée) n'est pas fusionnée seule tant qu'il n'a pas posé authority:s0.
+#    La porte est lue sur main, jamais dans la PR, et ne lit que la liste des fichiers modifiés.
 # Les PR venues d'une fourche sont ignorées : aucun code de la PR n'est exécuté ici.
 # Jeton : secret AUTOPILOT_TOKEN s'il existe (jeton à grain fin, Contents + Pull requests en écriture sur
 # ce seul dépôt), sinon le GITHUB_TOKEN natif. Avec le jeton natif, GitHub ne relance pas la CI sur une
@@ -14,7 +18,7 @@ name: PR autopilot
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review, closed]
+    types: [opened, reopened, synchronize, ready_for_review, closed, labeled, unlabeled]
     branches: [main]
   schedule:
     - cron: "17 * * * *"
@@ -42,13 +46,42 @@ jobs:
       GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN || github.token }}
       PR: ${{ github.event.pull_request.number }}
       REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - name: Ready and auto-merge
+      - name: Read the GO gate from main, never from the PR
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Ready and auto-merge, unless a GO from Amadeus is missing
         shell: bash
         run: |
           set -euo pipefail
           if [ "$(gh pr view "$PR" -R "$REPO" --json isDraft --jq .isDraft)" = "true" ]; then
             gh pr ready "$PR" -R "$REPO"
+          fi
+          if [ -f governance/go_gate.py ]; then
+            gh api --paginate --slurp "repos/$REPO/pulls/$PR/files?per_page=100" > "$RUNNER_TEMP/files.json"
+            gh api --paginate --slurp "repos/$REPO/issues/$PR/events?per_page=100" > "$RUNNER_TEMP/events.json"
+            v=$(python3 -I governance/go_gate.py "$RUNNER_TEMP/files.json" --events "$RUNNER_TEMP/events.json" --owner "$OWNER")
+            echo "$v"
+            if [ "$(jq -r .may_auto_merge <<<"$v")" != "true" ]; then
+              gh pr merge "$PR" -R "$REPO" --disable-auto 2>/dev/null || true
+              MARK="<!-- go-gate:$HEAD_SHA -->"
+              already=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+                        --jq "[.[] | select(.body | contains(\"$MARK\"))] | length" | awk '{s+=$1} END {print s+0}')
+              if [ "$already" = "0" ]; then
+                why=$(jq -r '[.hits[] | "- " + .label + " : `" + .file + "`"] | unique | join("\n")' <<<"$v")
+                gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="$MARK
+          Cette PR touche à ce qui demande le GO d'Amadeus (ADR 0030) :
+          $why
+
+          Elle reste ouverte et ne sera pas fusionnée seule. Le GO est le libellé \`authority:s0\` posé par Amadeus ; la fusion automatique reprend dès qu'il est posé et que les contrôles sont verts." >/dev/null
+              fi
+              echo "::notice::GO d'Amadeus requis, fusion automatique non armée"
+              exit 0
+            fi
           fi
           gh pr merge "$PR" -R "$REPO" --auto --squash
 
@@ -88,7 +121,12 @@ jobs:
       NATIVE_TOKEN: ${{ github.token }}
       HAS_PAT: ${{ secrets.AUTOPILOT_TOKEN != '' }}
       REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
     steps:
+      - name: Read the GO gate from main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Arm, update and flag open PRs
         shell: bash
         run: |
@@ -100,6 +138,16 @@ jobs:
           for n in $prs; do
             pr=$(gh api "repos/$REPO/pulls/$n")
             [ "$(jq -r .draft <<<"$pr")" = "true" ] && gh pr ready "$n" -R "$REPO"
+            if [ -f governance/go_gate.py ]; then
+              gh api --paginate --slurp "repos/$REPO/pulls/$n/files?per_page=100" > "$RUNNER_TEMP/files.json"
+              gh api --paginate --slurp "repos/$REPO/issues/$n/events?per_page=100" > "$RUNNER_TEMP/events.json"
+              ok=$(python3 -I governance/go_gate.py "$RUNNER_TEMP/files.json" --events "$RUNNER_TEMP/events.json" --owner "$OWNER" | jq -r .may_auto_merge)
+              if [ "$ok" != "true" ]; then
+                [ "$(jq -r '.auto_merge != null' <<<"$pr")" = "true" ] && gh pr merge "$n" -R "$REPO" --disable-auto || true
+                echo "::notice::PR $n attend le GO d'Amadeus"
+                continue
+              fi
+            fi
             [ "$(jq -r '.auto_merge != null' <<<"$pr")" = "true" ] || gh pr merge "$n" -R "$REPO" --auto --squash || true
             state=$(jq -r .mergeable_state <<<"$pr")
             head=$(jq -r .head.sha <<<"$pr")

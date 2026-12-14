@@ -1,0 +1,20 @@
+{
+ "schema": "aspace.v6.go-rules.v1",
+ "rule": "Ce qui demande un GO d'Amadeus avant fusion sur V6 (ADR 0030). Fusionner une PR verte sans conflit n'en demande pas : « Fusion sans jamais rien demander » (13 décembre 2026).",
+ "go_label": "authority:s0",
+ "rules": [
+  {"id": "G1", "label": "retirer une donnée durable", "statuses": ["removed", "renamed"],
+   "paths": ["journal/", "registry/", "estate/", "docs/adr/", "supabase/migrations/", "ontology/schema.json"]},
+  {"id": "G2", "label": "migration destructive", "paths": ["supabase/migrations/"],
+   "added_line": "(?i)\\b(drop\\s+(table|schema|database|column)|truncate\\b|delete\\s+from)\\b"},
+  {"id": "G3", "label": "automatisme qui ferme des PR ou supprime des branches", "paths": [".github/workflows/"],
+   "added_line": "(?i)(gh\\s+pr\\s+close|state[=:]\\s*\"?closed|git\\s+push\\b.*--delete|-X\\s+DELETE)"},
+  {"id": "G4", "label": "secret dans un dépôt public", "paths": [""],
+   "added_line": "(gh[pousr]_[A-Za-z0-9]{20,}|\\bsk-[A-Za-z0-9_-]{20,}|\\bAKIA[0-9A-Z]{16}\\b|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,})"},
+  {"id": "G5", "label": "affaiblir une règle bloquante", "statuses": ["modified", "removed", "renamed"],
+   "paths": ["governance/", ".github/workflows/pr-autopilot.yml", ".github/workflows/journal-integrity.yml", ".github/workflows/ontology.yml"]},
+  {"id": "G6", "label": "ratifier une ADR", "statuses": ["modified"], "paths": ["docs/adr/0"],
+   "added_line": "(?i)^Date : .*Statut : adopt", "removed_line": "(?i)^Date : .*Statut : (propos|en attente)"}
+ ],
+ "outside_the_repository": "Dépenser de l'argent, changer les réglages ou les règles de protection du dépôt, et toute action hors Git restent des GO donnés à la main : aucune PR ne peut les déclencher."
+}
