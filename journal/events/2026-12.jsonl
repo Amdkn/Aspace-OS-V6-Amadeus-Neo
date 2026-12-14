@@ -1,0 +1,1 @@
+{"actor":"claude","hash":"b44b4498bd2bf9c7378212113454bf202306fa1c3001f85cda9c254811a9dff7","kind":"adr","payload":{"note":"premier événement, ancre de la chaîne","source":"docs/adr/0028-journal-en-ajout-seul.md"},"prev":"0000000000000000000000000000000000000000000000000000000000000000","seq":1,"subject":"ADR 0028 : ouverture du journal en ajout seul","ts":"2026-12-14T05:13:39Z"}
