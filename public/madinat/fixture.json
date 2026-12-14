@@ -1,0 +1,155 @@
+{
+ "source": "fixture synthétique, aucune donnée réelle",
+ "missions": [
+  {
+   "mission_id": "V6-W01",
+   "title": "Vague W01 (synthétique)",
+   "state": "running"
+  },
+  {
+   "mission_id": "SAGA-001",
+   "title": "Saga synthétique",
+   "state": "ready"
+  },
+  {
+   "mission_id": "V6-W01-M01",
+   "title": "Mission synthétique 1.1",
+   "state": "blocked"
+  },
+  {
+   "mission_id": "V6-W02-M01",
+   "title": "Mission synthétique 2.1",
+   "state": "blocked"
+  },
+  {
+   "mission_id": "V6-W03-M01",
+   "title": "Mission synthétique 3.1",
+   "state": "ready"
+  },
+  {
+   "mission_id": "V6-W04-M01",
+   "title": "Mission synthétique 4.1",
+   "state": "running"
+  },
+  {
+   "mission_id": "V6-W05-M01",
+   "title": "Mission synthétique 5.1",
+   "state": "blocked"
+  },
+  {
+   "mission_id": "V6-W06-M01",
+   "title": "Mission synthétique 6.1",
+   "state": "blocked"
+  },
+  {
+   "mission_id": "V6-W07-M01",
+   "title": "Mission synthétique 7.1",
+   "state": "capture"
+  },
+  {
+   "mission_id": "V6-W08-M01",
+   "title": "Mission synthétique 8.1",
+   "state": "running"
+  },
+  {
+   "mission_id": "V6-W09-M01",
+   "title": "Mission synthétique 9.1",
+   "state": "done"
+  },
+  {
+   "mission_id": "V6-W10-M01",
+   "title": "Mission synthétique 10.1",
+   "state": "ready"
+  },
+  {
+   "mission_id": "V6-W01-M02",
+   "title": "Mission synthétique 1.2",
+   "state": "capture"
+  },
+  {
+   "mission_id": "V6-W02-M02",
+   "title": "Mission synthétique 2.2",
+   "state": "review"
+  },
+  {
+   "mission_id": "V6-W03-M02",
+   "title": "Mission synthétique 3.2",
+   "state": "review"
+  },
+  {
+   "mission_id": "V6-W04-M02",
+   "title": "Mission synthétique 4.2",
+   "state": "capture"
+  },
+  {
+   "mission_id": "V6-W05-M02",
+   "title": "Mission synthétique 5.2",
+   "state": "capture"
+  },
+  {
+   "mission_id": "V6-W06-M02",
+   "title": "Mission synthétique 6.2",
+   "state": "ready"
+  },
+  {
+   "mission_id": "V6-W07-M02",
+   "title": "Mission synthétique 7.2",
+   "state": "running"
+  },
+  {
+   "mission_id": "V6-W08-M02",
+   "title": "Mission synthétique 8.2",
+   "state": "review"
+  },
+  {
+   "mission_id": "V6-W09-M02",
+   "title": "Mission synthétique 9.2",
+   "state": "done"
+  },
+  {
+   "mission_id": "V6-W10-M02",
+   "title": "Mission synthétique 10.2",
+   "state": "review"
+  },
+  {
+   "mission_id": "V6-W01-M03",
+   "title": "Mission synthétique 1.3",
+   "state": "review"
+  },
+  {
+   "mission_id": "V6-W02-M03",
+   "title": "Mission synthétique 2.3",
+   "state": "ready"
+  },
+  {
+   "mission_id": "V6-W03-M03",
+   "title": "Mission synthétique 3.3",
+   "state": "ready"
+  },
+  {
+   "mission_id": "V6-W04-M03",
+   "title": "Mission synthétique 4.3",
+   "state": "running"
+  },
+  {
+   "mission_id": "V6-W05-M03",
+   "title": "Mission synthétique 5.3",
+   "state": "blocked"
+  },
+  {
+   "mission_id": "V6-W06-M03",
+   "title": "Mission synthétique 6.3",
+   "state": "blocked"
+  },
+  {
+   "mission_id": "V6-W07-M03",
+   "title": "Mission synthétique 7.3",
+   "state": "running"
+  },
+  {
+   "mission_id": "V6-W08-M03",
+   "title": "Mission synthétique 8.3",
+   "state": "running"
+  }
+ ]
+}

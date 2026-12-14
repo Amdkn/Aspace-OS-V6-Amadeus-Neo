@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madinat : le travail des agents</title>
+<style>
+  html,body{margin:0;height:100%;background:#0f1512;color:#e8efe9;font:14px system-ui,sans-serif}
+  #info{position:fixed;left:12px;top:12px;max-width:340px;background:#0f1512cc;padding:10px 12px;border-radius:8px}
+  #legend span{display:inline-block;margin-right:8px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="info"><strong>Madinat</strong> : chaque bâtiment est une mission. Citadelle au centre, un quartier par vague W01 à W10. Données de démonstration synthétiques.<div id="legend"></div><div id="hover"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { layout, RING_RADIUS, DISTRICTS } from './layout.js';
+
+const COLORS = { capture: 0x8a948d, ready: 0x4aa3df, running: 0xe0b040, review: 0xb07ad8, done: 0x4cc38a, blocked: 0xe05a4f };
+const legend = document.getElementById('legend');
+for (const [s, c] of Object.entries(COLORS)) {
+  const span = document.createElement('span');
+  span.textContent = '■ ' + s; span.style.color = '#' + c.toString(16).padStart(6, '0');
+  legend.appendChild(span);
+}
+
+const data = await (await fetch('./fixture.json')).json();
+const places = layout(data.missions);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(devicePixelRatio);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 22, 26);
+const controls = new OrbitControls(camera, renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x223322, 1.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(10, 20, 5); scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(20, 64), new THREE.MeshStandardMaterial({ color: 0x1d2a22 }));
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const ring = new THREE.Mesh(new THREE.RingGeometry(RING_RADIUS - 0.3, RING_RADIUS + 0.3, 96), new THREE.MeshStandardMaterial({ color: 0x3c4a40 }));
+ring.rotation.x = -Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
+const citadel = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.4, 0.3, 32), new THREE.MeshStandardMaterial({ color: 0x2f3d34 }));
+scene.add(citadel);
+
+const meshes = [];
+for (const p of places) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(1, p.height, 1), new THREE.MeshStandardMaterial({ color: COLORS[p.state] }));
+  m.position.set(p.x, p.height / 2, p.z); m.userData = p; scene.add(m); meshes.push(m);
+}
+
+const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2(); const hover = document.getElementById('hover');
+addEventListener('pointermove', (e) => {
+  mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(meshes)[0];
+  hover.textContent = hit ? `${hit.object.userData.mission_id} · ${hit.object.userData.state} · ${hit.object.userData.title}` : '';
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

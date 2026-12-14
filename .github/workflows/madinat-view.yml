@@ -1,0 +1,23 @@
+name: Madinat view
+
+on:
+  pull_request:
+    paths: ['public/madinat/**', '.github/workflows/madinat-view.yml']
+  push:
+    branches: [main]
+    paths: ['public/madinat/**']
+
+permissions:
+  contents: read
+
+jobs:
+  layout:
+    name: Madinat layout
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Deterministic layout of synthetic missions
+        run: node --test public/madinat/layout.test.mjs
