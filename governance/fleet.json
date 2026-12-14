@@ -1,0 +1,20 @@
+{
+ "schema": "aspace.v6.fleet.v1",
+ "rule": "V6 est le dépôt maître (ADR 0031) : ses règles de fusion et de nettoyage valent pour tous les dépôts du compte, actuels et futurs.",
+ "owner": "Amdkn",
+ "home": "Aspace-OS-V6-Amadeus-Neo",
+ "quiet_minutes": 30,
+ "merge_methods": ["squash", "merge", "rebase"],
+ "frozen": {
+  "why": "Générations remplacées (ADR 0014) : leurs PR ne sont pas fusionnées seules. Retirer un nom de cette liste suffit pour qu'elles le soient.",
+  "repos": ["Aspace_OS_V3", "Aspace_OS_V5", "Aspace_OS_Archive"]
+ },
+ "excluded": {
+  "why": "Dépôts que l'autopilote de flotte ne touche pas du tout.",
+  "repos": []
+ },
+ "settings": {"delete_branch_on_merge": true, "allow_auto_merge": true, "allow_update_branch": true},
+ "caller_path": ".github/workflows/v6-autopilot.yml",
+ "caller_cron": {"public": "23 * * * *", "private": "41 6 * * *"},
+ "ruleset_name": "Règles V6 — branche principale"
+}

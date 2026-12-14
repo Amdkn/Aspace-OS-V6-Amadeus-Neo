@@ -1,0 +1,35 @@
+name: Autopilote de flotte V6
+
+# Workflow réutilisable (ADR 0031). Chaque dépôt d'Amdkn l'appelle depuis .github/workflows/v6-autopilot.yml.
+# La logique vit dans V6 (fleet/autopilot.py, porte GO governance/go_gate.py) : changer V6 change toute la flotte.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: v6-fleet-autopilot-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  merge-green:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Lire les règles depuis V6
+        uses: actions/checkout@v4
+        with:
+          repository: Amdkn/Aspace-OS-V6-Amadeus-Neo
+          ref: main
+          path: v6
+          persist-credentials: false
+      - name: Fusionner les PR vertes et sans conflit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I v6/fleet/autopilot.py
