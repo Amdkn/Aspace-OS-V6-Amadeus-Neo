@@ -34,3 +34,4 @@ Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources 
 | 0022 | [Le benchmark de souveraineté devient une suite de tests](0022-benchmark-de-souverainete.md) | Proposée |
 | 0023 | [Des rôles par contrat ; l'affectation des modèles dans une table révisable](0023-roles-par-contrat-routeur-de-capacites.md) | Adoptée (principe) · table proposée |
 | 0024 | [Une première entreprise réelle comme terrain de l'Enterprise Factory](0024-liberty-ride-premier-organisme.md) | Proposée |
+| 0025 | [Carte des thèmes YouTube : taxonomie publique, titres privés, liens en hypothèse](0025-carte-des-themes-youtube.md) | Adoptée |
