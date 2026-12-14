@@ -20,4 +20,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Every V5 primitive is a V6 contract with its proof
-        run: python3 -I registry/tests/test_primitives_v5.py -v
+        run: |
+          python3 -I registry/tests/test_primitives_v5.py -v
+          python3 -I registry/tests/test_modules_v5.py -v
