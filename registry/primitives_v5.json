@@ -265,12 +265,13 @@
    "value": "Citadelle au centre (A0 et les huit domaines de vie), anneau routier des flux, districts par famille de capacités ; un agent visible déclenche une action réelle.",
    "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB03_3DWorlds/index.md",
    "asset": "workgraph",
-   "v6_status": "à porter",
+   "v6_status": "contrat",
    "v6_refs": [
-    "supabase/workgraph/public_projection.sql"
+    "supabase/workgraph/public_projection.sql",
+    "public/madinat/layout.js"
    ],
-   "integration": "À porter : une vue spatiale de la projection publique du WorkGraph, sans aucune bibliothèque 3D vendorisée.",
-   "holder": "antigravity"
+   "integration": "Contrat : la vue Madinat place chaque mission (citadelle, anneau, districts W01 à W10) sur données synthétiques ; reste à la brancher sur la projection publique.",
+   "holder": "claude"
   },
   {
    "id": "P21",
