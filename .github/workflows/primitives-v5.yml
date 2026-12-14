@@ -1,0 +1,23 @@
+name: V5 primitives contract
+
+on:
+  pull_request:
+    paths: ['registry/**', 'docs/capacites/**', 'docs/adr/**', '.github/workflows/primitives-v5.yml']
+  push:
+    branches: [main]
+    paths: ['registry/**', 'docs/capacites/**']
+
+permissions:
+  contents: read
+
+jobs:
+  primitives:
+    name: V5 primitives contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Every V5 primitive is a V6 contract with its proof
+        run: python3 -I registry/tests/test_primitives_v5.py -v

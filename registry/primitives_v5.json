@@ -1,0 +1,302 @@
+{
+ "schema": "aspace.v6.primitives-v5.v1",
+ "source_repo": "Amdkn/Aspace_OS_V5",
+ "source_revision": "bfc82ce",
+ "rule": "Primitives et valeurs de V5 intégrées comme contrats V6 ; aucun module V5 n'est vendorisé (ADR 0026).",
+ "primitives": [
+  {
+   "id": "P01",
+   "name": "Reçu d'exécution commun",
+   "value": "Rien n'est vrai sans reçu : agent, harnais, modèle, empreinte des entrées et du diff, contrôles rejoués, coût.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:02_Factory/schemas/receipt.schema.json",
+   "asset": "evidence_engine",
+   "v6_status": "à porter",
+   "v6_refs": [
+    ".github/workflows/mission-receipt-proof.yml"
+   ],
+   "integration": "Le reçu V6 aspace.v6.mission-receipt.v1 ne porte que mission, statut et empreinte ; il gagne les champs agent, harnais, modèle, contrôles et coût.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P02",
+   "name": "Verdict « vérifié » seulement sur contrôles rejoués",
+   "value": "« verified » exige au moins un contrôle et tous les codes de sortie à zéro ; un diff vide n'est jamais un succès.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:02_Factory/dispatch.py",
+   "asset": "evidence_engine",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0012-chaine-de-verdict.md",
+    "docs/adr/0015-ci-verte-probante.md"
+   ],
+   "integration": "Déjà la règle V6 : le producteur n'est jamais le juge, une CI n'est verte que sur ce qu'elle a exécuté.",
+   "holder": "dot"
+  },
+  {
+   "id": "P03",
+   "name": "Un mandat, un espace de travail isolé",
+   "value": "Chaque agent travaille dans son propre worktree ; rien n'entre sans vérification indépendante.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:02_Factory/dispatch.py",
+   "asset": "execution_engine",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0010-cycle-de-vie-des-branches.md",
+    "docs/adr/0017-une-identite-et-un-bail-par-ecrivain.md"
+   ],
+   "integration": "Une branche, une mission, une PR ; un écrivain et un bail par ressource.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P04",
+   "name": "Exactement une fois par requestId",
+   "value": "Points de reprise durables ; une requête rejouée ne produit jamais deux effets ; seuls les outils sûrs sont rejoués.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "execution_engine",
+   "v6_status": "présent",
+   "v6_refs": [
+    "supabase/workgraph/durable_outbox.sql"
+   ],
+   "integration": "La boîte d'envoi durable du WorkGraph porte déjà l'idempotence.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P05",
+   "name": "Présence par battement de cœur, pas par cron",
+   "value": "Un démon se réveille sur événement et hiberne à coût nul ; sa présence se prouve par heartbeat.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "execution_engine",
+   "v6_status": "contrat",
+   "v6_refs": [
+    "docs/adr/0009-contrat-des-boucles.md"
+   ],
+   "integration": "Contrat posé par l'ADR 0009 ; reste à mesurer un heartbeat réel des agents dans le WorkGraph.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P06",
+   "name": "Parler seulement quand quelqu'un doit agir",
+   "value": "Discipline d'attention : un message n'existe que s'il change ce que fait un humain.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "constitution",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0020-etats-de-mission-et-economie-d-attention.md",
+    "supabase/workgraph/human_attention_tax.sql"
+   ],
+   "integration": "La taxe d'attention humaine est mesurée en SQL.",
+   "holder": "muse"
+  },
+  {
+   "id": "P07",
+   "name": "Tout est plugin, composable dans l'espace et le temps",
+   "value": "Une capacité se branche par contrat, jamais par réécriture du cœur.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "capability_bridge",
+   "v6_status": "contrat",
+   "v6_refs": [
+    "docs/adr/0023-roles-par-contrat-routeur-de-capacites.md"
+   ],
+   "integration": "Rôles par contrat et table d'affectation révisable.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P08",
+   "name": "Rigs déclaratifs : meneur, ouvrier, relecteur",
+   "value": "Les sièges sont déclarés, pas improvisés ; le relecteur n'est jamais l'ouvrier.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "holon_registry",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/capacites/affectations.md",
+    "docs/adr/0012-chaine-de-verdict.md"
+   ],
+   "integration": "La table des affectations nomme les sièges.",
+   "holder": "dot"
+  },
+  {
+   "id": "P09",
+   "name": "Boucle d'apprentissage fermée et compétences auto-écrites",
+   "value": "Chaque mission réussie laisse une compétence réutilisable ; chaque échec, une règle.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "memory_fabric",
+   "v6_status": "à porter",
+   "v6_refs": [],
+   "integration": "À porter : une mission close dépose sa leçon dans la Memory Fabric, lisible par la mission suivante.",
+   "holder": "muse"
+  },
+  {
+   "id": "P10",
+   "name": "Raffinement récursif par la preuve",
+   "value": "On améliore seulement ce qu'une mesure montre meilleur.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "evidence_engine",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0022-benchmark-de-souverainete.md",
+    ".github/workflows/sovereignty-benchmark.yml"
+   ],
+   "integration": "Le benchmark de souveraineté est une suite de tests.",
+   "holder": "dot"
+  },
+  {
+   "id": "P11",
+   "name": "Passerelle de confiance, exécution non fiable, politique dans le code",
+   "value": "Les secrets restent derrière la passerelle ; ce qui exécute ne reçoit que le strict nécessaire ; la règle vit en SQL et en CI.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "capability_bridge",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0003-zero-secret-tirage-github.md",
+    "supabase/workgraph/shared_secrets.sql"
+   ],
+   "integration": "Zéro secret au dépôt, politiques RLS.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P12",
+   "name": "Collègues persistants avec leur propre espace",
+   "value": "Un agent a une identité, une mémoire et un poste de travail qui survivent à sa machine.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB00_Runtime/principes-fusion-runtime.md",
+   "asset": "holon_registry",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0017-une-identite-et-un-bail-par-ecrivain.md",
+    "docs/adr/0018-sept-actifs-souverains.md"
+   ],
+   "integration": "Un agent peut perdre sa machine sans perdre une décision.",
+   "holder": "muse"
+  },
+  {
+   "id": "P13",
+   "name": "Acceptation d'une fusion par (H, C, D)",
+   "value": "Les hold-outs verts sont un veto ; une fusion sans progrès mesurable est rejetée comme no-op.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FUSIONS-REGISTRY.md",
+   "asset": "evidence_engine",
+   "v6_status": "contrat",
+   "v6_refs": [
+    "estate/stap/passports.py"
+   ],
+   "integration": "Les passeports STAP portent déjà la promotion par preuve ; reste à exiger le veto des hold-outs et le rejet des no-op.",
+   "holder": "dot"
+  },
+  {
+   "id": "P14",
+   "name": "Budget d'expérience fixe",
+   "value": "Une expérience : une seule modification, une minuterie, coût monétaire zéro.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FUSIONS-REGISTRY.md",
+   "asset": "execution_engine",
+   "v6_status": "contrat",
+   "v6_refs": [
+    "orchestration/quotas_w08.json"
+   ],
+   "integration": "Les quotas W08 bornent déjà le coût ; la règle « une modification par expérience » devient un champ de mission.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P15",
+   "name": "Source unique, un écrivain, un validateur",
+   "value": "Un état n'a qu'un fichier qui le porte, un écrivain qui le change et un validateur qui le juge.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FUSIONS-REGISTRY.md",
+   "asset": "constitution",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0016-sources-de-verite-supabase-reconstructible.md",
+    "docs/adr/0017-une-identite-et-un-bail-par-ecrivain.md"
+   ],
+   "integration": "Hiérarchie des sources de vérité et bail unique.",
+   "holder": "dot"
+  },
+  {
+   "id": "P16",
+   "name": "Clean-room pour toute source sans licence",
+   "value": "Un fork sans licence est une référence seule : rien n'est copié, tout est réécrit depuis la spécification.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FUSIONS-REGISTRY.md",
+   "asset": "holon_registry",
+   "v6_status": "présent",
+   "v6_refs": [
+    "estate/stap/passports.py",
+    "docs/adr/0007-travers-v5-evites.md"
+   ],
+   "integration": "Le passeport STAP porte la licence du code ; un fork n'entre qu'avec son passeport.",
+   "holder": "dot"
+  },
+  {
+   "id": "P17",
+   "name": "Veille à cinq filtres avant toute adoption",
+   "value": "Dédoublonner, vérifier l'authenticité, mesurer le risque, estimer la durabilité, choisir le vecteur d'entrée.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB01_Inference/04_Inference_Youtube_Discovery_Registry/SKILL_WATCH.md",
+   "asset": "capability_bridge",
+   "v6_status": "à porter",
+   "v6_refs": [
+    "estate/conversations/youtube_themes.py"
+   ],
+   "integration": "À porter : chaque découverte YouTube devient une hypothèse filtrée avant de toucher la table des capacités.",
+   "holder": "muse"
+  },
+  {
+   "id": "P18",
+   "name": "Inférence locale d'abord, frontière sur incident",
+   "value": "Une requête traverse local, gratuit puis distant ; une panne de fournisseur ne casse pas la requête.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FUSIONS-REGISTRY.md",
+   "asset": "capability_bridge",
+   "v6_status": "présent",
+   "v6_refs": [
+    "docs/adr/0011-routage-local-d-abord.md"
+   ],
+   "integration": "Routage local d'abord.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P19",
+   "name": "Une seule mémoire partagée lisible par tous les harnais",
+   "value": "Un fait écrit par un agent est relu par un autre ; aucune mémoire en double.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FUSIONS-REGISTRY.md",
+   "asset": "memory_fabric",
+   "v6_status": "contrat",
+   "v6_refs": [
+    "docs/adr/0016-sources-de-verite-supabase-reconstructible.md",
+    "docs/adr/0002-memoire-chatgpt.md"
+   ],
+   "integration": "Le registre Supabase reconstructible est la mémoire commune ; reste l'accès MCP pour chaque harnais.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P20",
+   "name": "Un monde spatial unique pour voir le travail",
+   "value": "Citadelle au centre (A0 et les huit domaines de vie), anneau routier des flux, districts par famille de capacités ; un agent visible déclenche une action réelle.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:01_Forkable/FKB03_3DWorlds/index.md",
+   "asset": "workgraph",
+   "v6_status": "à porter",
+   "v6_refs": [
+    "supabase/workgraph/public_projection.sql"
+   ],
+   "integration": "À porter : une vue spatiale de la projection publique du WorkGraph, sans aucune bibliothèque 3D vendorisée.",
+   "holder": "antigravity"
+  },
+  {
+   "id": "P21",
+   "name": "Journal en ajout seul, vérifiable contre un commit",
+   "value": "La mémoire ne se réécrit pas ; on vérifie un journal contre un commit Git explicite.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:02_Factory/verify_append_only_log.py",
+   "asset": "memory_fabric",
+   "v6_status": "contrat",
+   "v6_refs": [
+    "docs/adr/0016-sources-de-verite-supabase-reconstructible.md"
+   ],
+   "integration": "Supabase se reconstruit depuis le dépôt ; reste un test d'ajout seul sur les journaux d'observation.",
+   "holder": "dot"
+  },
+  {
+   "id": "P22",
+   "name": "Porte sémantique avant fusion",
+   "value": "Une modification est validée sur sa forme et ses invariants, pas sur un simple balayage de texte.",
+   "source_v5": "Amdkn/Aspace_OS_V5@bfc82ce:02_Factory/semantic_gate.py",
+   "asset": "evidence_engine",
+   "v6_status": "contrat",
+   "v6_refs": [
+    "docs/adr/0019-neuf-invariants-l0.md"
+   ],
+   "integration": "Les neuf invariants L0 donnent la liste ; reste leur contrôle automatique en CI.",
+   "holder": "dot"
+  }
+ ]
+}

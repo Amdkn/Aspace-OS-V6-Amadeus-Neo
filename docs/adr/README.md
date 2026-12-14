@@ -35,3 +35,4 @@ Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources 
 | 0023 | [Des rôles par contrat ; l'affectation des modèles dans une table révisable](0023-roles-par-contrat-routeur-de-capacites.md) | Adoptée (principe) · table proposée |
 | 0024 | [Une première entreprise réelle comme terrain de l'Enterprise Factory](0024-liberty-ride-premier-organisme.md) | Proposée |
 | 0025 | [Carte des thèmes YouTube : taxonomie publique, titres privés, liens en hypothèse](0025-carte-des-themes-youtube.md) | Adoptée |
+| 0026 | [Intégrer les primitives de V5 sans reconstruire de bibliothèque de modules](0026-primitives-v5-sans-bibliotheque.md) | Adoptée |
