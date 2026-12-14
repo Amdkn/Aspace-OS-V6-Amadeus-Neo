@@ -17,3 +17,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 orchestration/tests/test_scheduler.py
+      - name: Agent workstations are persistent and isolated (STAP agent-office)
+        run: python3 -I -m unittest discover -s orchestration/tests -p 'test_workstation.py' -v

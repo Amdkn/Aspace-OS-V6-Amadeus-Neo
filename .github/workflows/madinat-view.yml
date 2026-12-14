@@ -19,5 +19,5 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Deterministic layout of synthetic missions
-        run: node --test public/madinat/layout.test.mjs
+      - name: Deterministic layout and mission state machine
+        run: node --test public/madinat/*.test.mjs
