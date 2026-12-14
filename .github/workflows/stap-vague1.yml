@@ -1,0 +1,22 @@
+name: STAP vague 1 briefs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['estate/stap/**', 'registry/modules_v5.json', '.github/workflows/stap-vague1.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  vague1:
+    name: STAP vague 1 briefs
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Every wave-1 passport has a complete brief, judged by another provider
+        run: python3 -I -m unittest discover -s estate/stap/tests -v
