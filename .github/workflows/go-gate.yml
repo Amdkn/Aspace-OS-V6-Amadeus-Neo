@@ -1,0 +1,22 @@
+name: GO gate rules
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['governance/**', 'ontology/schema.json', '.github/workflows/go-gate.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  go-gate:
+    name: GO gate rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: What needs Amadeus's GO is detected, and only his label releases it
+        run: python3 -I governance/tests/test_go_gate.py -v
