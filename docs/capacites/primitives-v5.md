@@ -25,8 +25,8 @@ Statuts : **présent** (V6 le tient déjà, preuve citée), **contrat** (la règ
 | P17 | Veille à cinq filtres avant toute adoption | Dédoublonner, vérifier l'authenticité, mesurer le risque, estimer la durabilité, choisir le vecteur d'entrée. | Capability Bridge | à porter | Muse |
 | P18 | Inférence locale d'abord, frontière sur incident | Une requête traverse local, gratuit puis distant ; une panne de fournisseur ne casse pas la requête. | Capability Bridge | présent | Antigravity |
 | P19 | Une seule mémoire partagée lisible par tous les harnais | Un fait écrit par un agent est relu par un autre ; aucune mémoire en double. | Memory Fabric | contrat | Antigravity |
-| P20 | Un monde spatial unique pour voir le travail | Citadelle au centre (A0 et les huit domaines de vie), anneau routier des flux, districts par famille de capacités ; un agent visible déclenche une action réelle. | WorkGraph | à porter | Antigravity |
+| P20 | Un monde spatial unique pour voir le travail | Citadelle au centre (A0 et les huit domaines de vie), anneau routier des flux, districts par famille de capacités ; un agent visible déclenche une action réelle. | WorkGraph | contrat | Claude |
 | P21 | Journal en ajout seul, vérifiable contre un commit | La mémoire ne se réécrit pas ; on vérifie un journal contre un commit Git explicite. | Memory Fabric | contrat | Dot |
 | P22 | Porte sémantique avant fusion | Une modification est validée sur sa forme et ses invariants, pas sur un simple balayage de texte. | Evidence Engine | contrat | Dot |
 
-Bilan : 11 présentes, 7 en contrat, 4 à porter.
+Bilan : 11 présentes, 8 en contrat, 3 à porter.
