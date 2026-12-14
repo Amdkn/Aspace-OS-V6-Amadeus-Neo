@@ -1,0 +1,1650 @@
+{
+ "schema": "aspace.v6.modules-v5.v1",
+ "source_revision": "bfc82ce",
+ "gitmodules": "registry/v5_gitmodules_bfc82ce.tsv",
+ "verdicts": {
+  "passeport": "le code entre en V6 par passeport STAP, licence permissive exigée",
+  "contrat": "la valeur entre comme primitive, le code reste en V5",
+  "outil": "utilisé depuis l'extérieur par le pont de capacités, jamais copié",
+  "reserve": "gardé en V5, réveillé par une mission qui le demande"
+ },
+ "chains": {
+  "1": "Personnages 3D par IA",
+  "2": "Agent qui pilote Blender",
+  "3": "Web 3D interactif",
+  "4": "Motion design par le code",
+  "5": "Film d'animation par IA",
+  "6": "Jeu vidéo par agents",
+  "7": "Agents visibles dans un bureau 3D"
+ },
+ "modules": [
+  {
+   "repo": "Amdkn/a0-plugins",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/adk-recipes",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/agent-browser",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/agent-desktop",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/agent-office",
+   "families": [
+    "FKB03_3DWorlds"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    7
+   ],
+   "primitives": [
+    "P20",
+    "P12"
+   ],
+   "asset": "workgraph",
+   "wave": 1,
+   "reason": "Bureau 3D d'agents : base de la vue Madinat du WorkGraph (chaîne 7 de l'Atelier)."
+  },
+  {
+   "repo": "Amdkn/ai-hedge-fund",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/api-anything",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/argo",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [
+    4
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Compétences vidéo absorbées par le studio unique : leur recette devient une étape de video-director, pas un module."
+  },
+  {
+   "repo": "Amdkn/auto-ontology",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/autogluon",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "evidence_engine",
+   "wave": 3,
+   "reason": "Prévision (fusion F9) : réveillée quand une entreprise réelle (Liberty Ride) a une série à prévoir."
+  },
+  {
+   "repo": "Amdkn/bifrost",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/billion-context",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/BlenderWorld",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    2
+   ],
+   "primitives": [
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 1,
+   "reason": "Boucle rendu, critique, correction vers .glb : la chaîne 2 (agent qui pilote Blender) pour les quartiers de Madinat."
+  },
+  {
+   "repo": "Amdkn/BusinessOS",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "none",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/caveman",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/changedetection.io",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/chronos-forecasting",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "evidence_engine",
+   "wave": 3,
+   "reason": "Prévision (fusion F9) : réveillée quand une entreprise réelle (Liberty Ride) a une série à prévoir."
+  },
+  {
+   "repo": "Amdkn/city-office",
+   "families": [
+    "FKB03_3DWorlds"
+   ],
+   "license": "none",
+   "verdict": "contrat",
+   "chains": [
+    7,
+    3
+   ],
+   "primitives": [
+    "P20",
+    "P16"
+   ],
+   "asset": "workgraph",
+   "wave": 1,
+   "reason": "Fusion V5 propre (sans licence) : sa disposition citadelle, anneau, districts est réécrite en V6, rien n'est copié."
+  },
+  {
+   "repo": "Amdkn/claude-code",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "none",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/claude-mem",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/claude-trading-skills",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/claude-video",
+   "families": [
+    "FKB08_Plugins"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    1,
+    5
+   ],
+   "primitives": [
+    "P17"
+   ],
+   "asset": "capability_bridge",
+   "wave": 1,
+   "reason": "Déjà candidat STAP W06 : regarder une vidéo de l'Atelier et en extraire images et transcription."
+  },
+  {
+   "repo": "Amdkn/CLI-Anything",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [
+    2,
+    6
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 1,
+   "reason": "Rend les logiciels de création pilotables par agent (Blender compris) ; utilisé depuis l'extérieur."
+  },
+  {
+   "repo": "Amdkn/codex",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/codex-chatgpt-web",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/context-language-models",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/cross-platform-llm-client",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/cubefarm",
+   "families": [
+    "FKB03_3DWorlds"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    7
+   ],
+   "primitives": [
+    "P20",
+    "P12"
+   ],
+   "asset": "workgraph",
+   "wave": 1,
+   "reason": "Bureau 3D d'agents : base de la vue Madinat du WorkGraph (chaîne 7 de l'Atelier)."
+  },
+  {
+   "repo": "Amdkn/daily_stock_analysis",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/DeepInfer",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/deepseek-harness",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/DeepTutor",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [
+    1
+   ],
+   "primitives": [
+    "P09"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Le parcours en 6 étapes de l'Atelier devient un tuteur personnel nourri de tes propres vidéos."
+  },
+  {
+   "repo": "Amdkn/dify",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/dox",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/dream-rsi",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/earshot",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    5
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Le son du pilote MAS : entendre, relire et produire l'audio sans GPU."
+  },
+  {
+   "repo": "Amdkn/elephant-goldfish-model",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/explainroo",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [
+    4
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Compétences vidéo absorbées par le studio unique : leur recette devient une étape de video-director, pas un module."
+  },
+  {
+   "repo": "Amdkn/financial-services",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/flute",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    3,
+    4
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 1,
+   "reason": "Scènes 3D cinématiques depuis une interface React (Web Prodigies, déjà vu dans ton historique) : page d'accueil 3D de Madinat."
+  },
+  {
+   "repo": "Amdkn/freebuff",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/freellmapi",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/FreeVPS",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "?",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/freqtrade",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "GPL-3.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/gbrain",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/GLiNER2.5-multi-Decide",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "none",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/graphify",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/gsd-core",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/gstack",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/herdr",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/herdr-app",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/hermes-agent",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [
+    7
+   ],
+   "primitives": [
+    "P09"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Boucle d'apprentissage fermée et bureau 3D Hermes vu dans ton historique ; la boucle est un contrat V6, le code reste dehors."
+  },
+  {
+   "repo": "Amdkn/huashu-motion",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [
+    4
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Compétences vidéo absorbées par le studio unique : leur recette devient une étape de video-director, pas un module."
+  },
+  {
+   "repo": "Amdkn/impeccable",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [
+    3
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Vocabulaire de design pour les agents qui codent les pages Madinat."
+  },
+  {
+   "repo": "Amdkn/infinite-brain-harness",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/infinite-brain-os",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/knowledge-catalog",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P19",
+    "P21"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Mémoire partagée unique (fusion F3) : la règle entre en V6, le registre Supabase reconstructible la tient."
+  },
+  {
+   "repo": "Amdkn/LFM3-Omni-2B",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/LLM-Trading-Lab",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "none",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/LoRA",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/mattpocock-skills",
+   "families": [
+    "FKB08_Plugins"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Catalogue de compétences (fusion F10) appelé par son nom unique."
+  },
+  {
+   "repo": "Amdkn/mesh-llm",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/mimi",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "none",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/MiroFish",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "AGPL-3.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "evidence_engine",
+   "wave": 3,
+   "reason": "Prévision (fusion F9) : réveillée quand une entreprise réelle (Liberty Ride) a une série à prévoir."
+  },
+  {
+   "repo": "Amdkn/mitra-2",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "evidence_engine",
+   "wave": 3,
+   "reason": "Prévision (fusion F9) : réveillée quand une entreprise réelle (Liberty Ride) a une série à prévoir."
+  },
+  {
+   "repo": "Amdkn/moshi",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/nansen-cli",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/needle",
+   "families": [
+    "FKB01_Inference"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Inférence et voix locales (fusions F1, F2) : réveillées par une mission qui exige du local, via passeport."
+  },
+  {
+   "repo": "Amdkn/open-notebook",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [
+    1
+   ],
+   "primitives": [
+    "P09"
+   ],
+   "asset": "memory_fabric",
+   "wave": 2,
+   "reason": "Le parcours en 6 étapes de l'Atelier devient un tuteur personnel nourri de tes propres vidéos."
+  },
+  {
+   "repo": "Amdkn/openai-plugins",
+   "families": [
+    "FKB08_Plugins"
+   ],
+   "license": "none",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Catalogue de compétences (fusion F10) appelé par son nom unique."
+  },
+  {
+   "repo": "Amdkn/openclaw",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/OpenMausBot",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/OpenMontage",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "AGPL-3.0",
+   "verdict": "outil",
+   "chains": [
+    5
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Production vidéo agentique complète ; AGPL, donc utilisée comme outil externe, jamais fusionnée dans le code V6."
+  },
+  {
+   "repo": "Amdkn/orca",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/PathFM",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "evidence_engine",
+   "wave": 3,
+   "reason": "Prévision (fusion F9) : réveillée quand une entreprise réelle (Liberty Ride) a une série à prévoir."
+  },
+  {
+   "repo": "Amdkn/powerbi-to-ai-visuals",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/presenton",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/rea",
+   "families": [
+    "FKB04_Tools_Anything"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/reanimate",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    1,
+    4
+   ],
+   "primitives": [
+    "P09"
+   ],
+   "asset": "memory_fabric",
+   "wave": 1,
+   "reason": "Rétro-ingénierie d'une animation image par image : transforme une vidéo de ton historique en recette réutilisable."
+  },
+  {
+   "repo": "Amdkn/RigInfinity",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [
+    7
+   ],
+   "primitives": [
+    "P05",
+    "P08"
+   ],
+   "asset": "execution_engine",
+   "wave": 2,
+   "reason": "Fusion souveraine V5 (OpenRig) : rigs déclaratifs et présence par heartbeat, réécrits comme contrats V6."
+  },
+  {
+   "repo": "Amdkn/rossark-motion-skill",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [
+    4
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Compétences vidéo absorbées par le studio unique : leur recette devient une étape de video-director, pas un module."
+  },
+  {
+   "repo": "Amdkn/rrsi",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/Scrapling",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "BSD-3-Clause",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/servers",
+   "families": [
+    "FKB02_Memory"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/skills",
+   "families": [
+    "FKB08_Plugins"
+   ],
+   "license": "none",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Catalogue de compétences (fusion F10) appelé par son nom unique."
+  },
+  {
+   "repo": "Amdkn/space-agent",
+   "families": [
+    "FKB03_3DWorlds"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [
+    7
+   ],
+   "primitives": [
+    "P20"
+   ],
+   "asset": "workgraph",
+   "wave": 2,
+   "reason": "Pointeur amont non souverain en V5 ; réveillé si la vue Madinat a besoin d'agents qui remodèlent l'espace."
+  },
+  {
+   "repo": "Amdkn/spynel",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/superpowers",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/t3code",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P07",
+    "P11",
+    "P18"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Outil d'agent utilisé depuis l'extérieur par le pont de capacités ; V6 garde le contrat, pas le code."
+  },
+  {
+   "repo": "Amdkn/tabfm",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "evidence_engine",
+   "wave": 3,
+   "reason": "Prévision (fusion F9) : réveillée quand une entreprise réelle (Liberty Ride) a une série à prévoir."
+  },
+  {
+   "repo": "Amdkn/take-one",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [
+    4
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Compétences vidéo absorbées par le studio unique : leur recette devient une étape de video-director, pas un module."
+  },
+  {
+   "repo": "Amdkn/text-to-cad",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    1,
+    2
+   ],
+   "primitives": [
+    "P07"
+   ],
+   "asset": "capability_bridge",
+   "wave": 2,
+   "reason": "Objets et accessoires physiques des personnages MAS et du mobilier de Madinat."
+  },
+  {
+   "repo": "Amdkn/timesfm",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "evidence_engine",
+   "wave": 3,
+   "reason": "Prévision (fusion F9) : réveillée quand une entreprise réelle (Liberty Ride) a une série à prévoir."
+  },
+  {
+   "repo": "Amdkn/TradingAgents",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "Apache-2.0",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/tradingview-indicator-search-mcp-server",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/TradingView-Unified-MCP",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/tuxee",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "NOASSERTION",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  },
+  {
+   "repo": "Amdkn/uptime-kuma",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "outil",
+   "chains": [],
+   "primitives": [
+    "P06"
+   ],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Moteur Money Maker (fusion F7) : outils de service appelés au besoin d'une offre réelle."
+  },
+  {
+   "repo": "Amdkn/Vibe-Trading",
+   "families": [
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "reserve",
+   "chains": [],
+   "primitives": [],
+   "asset": "capability_bridge",
+   "wave": 3,
+   "reason": "Trading : copilote strict en V5 ; V6 ne passe aucun ordre, lecture seule si une mission le demande."
+  },
+  {
+   "repo": "Amdkn/video-director",
+   "families": [
+    "FKB06_Video_SaaS",
+    "FKB07_Money_Maker"
+   ],
+   "license": "MIT",
+   "verdict": "passeport",
+   "chains": [
+    4,
+    5
+   ],
+   "primitives": [
+    "P01",
+    "P02"
+   ],
+   "asset": "capability_bridge",
+   "wave": 1,
+   "reason": "Canonique du studio vidéo unique (fusion F4) : réalise et vérifie des vidéos rendues par le code."
+  },
+  {
+   "repo": "Amdkn/wikiskill",
+   "families": [
+    "FKB00_Runtime"
+   ],
+   "license": "MIT",
+   "verdict": "contrat",
+   "chains": [],
+   "primitives": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "asset": "execution_engine",
+   "wave": 3,
+   "reason": "Runtime et méthode V5 (fusions F8, F9) : leurs valeurs sont dans les primitives, aucun code n'est repris."
+  }
+ ]
+}
