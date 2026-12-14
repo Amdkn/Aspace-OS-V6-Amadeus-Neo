@@ -1,0 +1,37 @@
+{
+ "schema": "aspace.v6.ontology-schema.v1",
+ "rule": "Ontologie de V6 en formats ouverts (ADR 0029) : trois couches, objets, liens et actions. Le schéma est écrit à la main ; les instances sont projetées depuis le dépôt par ontology/build.py, jamais saisies.",
+ "object_types": {
+  "asset": {"label": "Actif souverain", "source": "docs/adr/0018-sept-actifs-souverains.md", "required": ["id", "number", "name", "seat"]},
+  "adr": {"label": "Décision d'architecture", "source": "docs/adr/*.md", "required": ["id", "number", "title", "status", "ratified", "path"]},
+  "primitive": {"label": "Primitive V5 portée comme contrat V6", "source": "registry/primitives_v5.json", "required": ["id", "name", "value", "v6_status"]},
+  "module": {"label": "Dépôt V5 et son verdict", "source": "registry/modules_v5.json", "required": ["id", "verdict", "license", "wave"]},
+  "chain": {"label": "Chaîne de l'Atelier YouTube", "source": "registry/modules_v5.json", "required": ["id", "name"]},
+  "theme": {"label": "Sous-thème de la taxonomie YouTube publique", "source": "estate/conversations/youtube_themes.py", "required": ["id", "theme", "taxonomy"]},
+  "agent": {"label": "Écrivain attribuable", "source": "journal/ledger.py", "required": ["id", "role"]},
+  "journal_event": {"label": "Événement du journal en ajout seul", "source": "journal/events/*.jsonl", "required": ["id", "seq", "kind", "actor", "ts"]},
+  "mission": {"label": "Mission du WorkGraph", "source": "supabase/migrations/20261212040000_workgraph_v2.sql", "required": ["id"], "projected": false}
+ },
+ "link_types": {
+  "primitive_serves_asset": {"from": "primitive", "to": "asset"},
+  "primitive_held_by": {"from": "primitive", "to": "agent"},
+  "module_carries_primitive": {"from": "module", "to": "primitive"},
+  "module_feeds_chain": {"from": "module", "to": "chain"},
+  "module_serves_asset": {"from": "module", "to": "asset"},
+  "adr_amends_adr": {"from": "adr", "to": "adr"},
+  "adr_replaces_adr": {"from": "adr", "to": "adr"},
+  "adr_cites_adr": {"from": "adr", "to": "adr"},
+  "event_by_agent": {"from": "journal_event", "to": "agent"},
+  "event_cites_adr": {"from": "journal_event", "to": "adr"}
+ },
+ "action_types": {
+  "ratify_adr": {"on": "adr", "by": ["amadeus"], "requires_go": true, "journal": ["go", "decision"], "effect": "le statut passe à adoptée ; seul Amadeus ratifie (ADR 0013, 0019)"},
+  "merge_pull_request": {"on": "module", "by": ["ci"], "requires_go": false, "journal": ["receipt"], "effect": "fusion d'une PR verte sans conflit, sans demander (règle d'Amadeus du 13 décembre 2026)"},
+  "close_pull_request": {"on": "module", "by": ["amadeus"], "requires_go": true, "journal": ["go"], "effect": "fermer une PR non fusionnée"},
+  "delete_journal_or_registry_data": {"on": "journal_event", "by": ["amadeus"], "requires_go": true, "journal": ["go"], "effect": "retirer une donnée durable ; le journal lui-même ne se retire jamais (ADR 0028)"},
+  "destructive_migration": {"on": "mission", "by": ["amadeus"], "requires_go": true, "journal": ["go"], "effect": "DROP, TRUNCATE ou DELETE dans une migration Supabase"},
+  "spend": {"on": "agent", "by": ["amadeus"], "requires_go": true, "journal": ["go"], "effect": "toute dépense d'argent"},
+  "port_primitive": {"on": "primitive", "by": ["antigravity", "muse", "dot", "claude"], "requires_go": false, "journal": ["receipt"], "effect": "le porteur rend le contrat exécutable ; le producteur ne juge pas son propre travail (ADR 0012)"},
+  "start_mission": {"on": "mission", "by": ["antigravity", "muse", "dot", "claude"], "requires_go": false, "journal": ["mission"], "effect": "prendre un bail sur une mission prête (ADR 0017, 0020)"}
+ }
+}
