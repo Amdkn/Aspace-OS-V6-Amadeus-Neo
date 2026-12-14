@@ -37,3 +37,4 @@ Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources 
 | 0025 | [Carte des thèmes YouTube : taxonomie publique, titres privés, liens en hypothèse](0025-carte-des-themes-youtube.md) | Adoptée |
 | 0026 | [Intégrer les primitives de V5 sans reconstruire de bibliothèque de modules](0026-primitives-v5-sans-bibliotheque.md) | Adoptée |
 | 0027 | [Plan stratégique : les 101 dépôts de V5 triés en quatre verdicts, par chaîne de l'Atelier](0027-plan-strategique-modules-v5.md) | Adoptée |
+| 0028 | [Un journal V6 en ajout seul, chaîné et vérifié par la CI](0028-journal-en-ajout-seul.md) | Proposée |
