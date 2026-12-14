@@ -1,0 +1,19 @@
+{
+  "id": "madinat-accueil",
+  "note": "Scène d'accueil de la vue Madinat : la caméra entre par la porte sud, survole l'anneau et se pose sur la citadelle.",
+  "duration_ms": 8000,
+  "camera": { "x": 0, "y": 14, "z": 30, "fov": 45 },
+  "surfaces": [{ "id": "citadelle" }, { "id": "anneau" }, { "id": "titre" }],
+  "tracks": [
+    { "target": { "kind": "camera" }, "property": "z", "keyframes": [
+      { "time_ms": 0, "value": 30, "easing": "cinematic" }, { "time_ms": 5000, "value": 14, "easing": "cinematic" }, { "time_ms": 8000, "value": 9 } ] },
+    { "target": { "kind": "camera" }, "property": "y", "keyframes": [
+      { "time_ms": 0, "value": 14, "easing": "easeInOut" }, { "time_ms": 8000, "value": 7 } ] },
+    { "target": { "kind": "camera" }, "property": "rotateY", "keyframes": [
+      { "time_ms": 2000, "value": 0, "easing": "cinematic" }, { "time_ms": 7000, "value": 36 } ] },
+    { "target": { "kind": "focus" }, "property": "distance", "keyframes": [
+      { "time_ms": 0, "value": 30, "easing": "linear" }, { "time_ms": 8000, "value": 9 } ] },
+    { "target": { "kind": "surface", "id": "titre" }, "property": "opacity", "keyframes": [
+      { "time_ms": 0, "value": 0, "easing": "easeInOut" }, { "time_ms": 1200, "value": 1, "easing": "easeInOut" }, { "time_ms": 3500, "value": 1, "easing": "easeInOut" }, { "time_ms": 4500, "value": 0 } ] }
+  ]
+}

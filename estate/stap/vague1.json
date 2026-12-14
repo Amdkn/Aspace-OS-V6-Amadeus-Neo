@@ -151,13 +151,13 @@
         "public/madinat/accueil.scene.json"
       ],
       "proof_command": "node --test public/madinat/*.test.mjs",
-      "producer": "antigravity",
-      "judge": "claude",
+      "producer": "claude",
+      "judge": "antigravity",
       "target_level": 1,
       "depends_on": [
         "cubefarm"
       ],
-      "status": "à produire"
+      "status": "produite, en attente du juge"
     },
     {
       "key": "reanimate",
@@ -180,13 +180,13 @@
         "estate/stap/tests/test_animation_recipe.py"
       ],
       "proof_command": "python3 -m unittest discover -s estate/stap/tests",
-      "producer": "antigravity",
-      "judge": "claude",
+      "producer": "claude",
+      "judge": "antigravity",
       "target_level": 1,
       "depends_on": [
         "video-director"
       ],
-      "status": "à produire"
+      "status": "produite, en attente du juge"
     },
     {
       "key": "claude-video",
