@@ -16,3 +16,6 @@ L'ADR 0027 trie les 101 dépôts de V5 et ouvre la vague 1 : la vue Madinat des 
 - Antigravity peut lancer quatre missions en parallèle sans question à Amadeus. Chaque livrable arrive en PR en brouillon, rejouée, jugée, puis fusionnée par l'autopilote si la porte GO ne la retient pas.
 - city-office (verdict « contrat », sans licence) n'a pas de brief de portage : sa disposition est réécrite dans la vue Madinat par le brief cubefarm.
 - Les crédits payants d'un générateur restent hors de ces briefs : ils attendent le GO d'Amadeus.
+
+## Exécution du 14 décembre 2026
+Le 14 décembre à 13 h 29 UTC, Amadeus a demandé de poursuivre l'intégration sans nouveau coût, sans nouvel accès et sans changement de production. Claude a donc produit lui-même les quatre premières missions, sur une branche, sans PR : machine d'états des missions (cubefarm), postes d'agents (agent-office), évaluateur rendu contre référence (BlenderWorld) et reçu de vidéo rendue (video-director). Pour respecter l'ADR 0012, le producteur devient Claude et le juge devient Antigravity (Google). Les fiches indiquent « produite, en attente du juge ». flute, reanimate et claude-video restent à produire.
