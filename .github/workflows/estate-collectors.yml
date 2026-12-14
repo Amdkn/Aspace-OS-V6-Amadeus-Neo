@@ -41,3 +41,4 @@ jobs:
           estate/tests/rehearse_gemini_takeout.sh
           estate/tests/rehearse_chatgpt_extraction.sh
           estate/tests/rehearse_youtube_history.sh
+          estate/tests/rehearse_youtube_themes.sh
