@@ -1,0 +1,41 @@
+name: Flotte V6 — synchronisation
+
+# ADR 0031 : V6 est le dépôt maître. Chaque jour, ses règles sont posées sur tous les dépôts d'Amdkn,
+# y compris ceux créés depuis. Écrit seulement avec le secret FLEET_TOKEN ; sinon passe à blanc et rend compte.
+
+on:
+  schedule:
+    - cron: "11 7 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Passe à blanc (ne rien changer)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - governance/fleet.json
+      - fleet/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v6-fleet-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Appliquer les règles de V6 à la flotte
+        env:
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: python3 -I fleet/sync.py
