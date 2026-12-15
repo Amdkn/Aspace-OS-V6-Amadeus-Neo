@@ -153,6 +153,13 @@ def main():
             note(f"{tag} : fusion refusée ({e.status})."); continue
         note(f"{tag} fusionnée ({m}) dans `{default}`.")
         prune(repo, full, default)
+    # Branches de PR déjà fusionnées qui traînent encore (fusion à la main, réglage absent) : même règle.
+    for p in gh.get(f"repos/{repo}/pulls?state=closed&sort=updated&direction=desc&per_page=100"):
+        if p.get("merged_at") and p["head"].get("repo") and p["head"]["repo"]["full_name"] == repo:
+            try:
+                prune(repo, p, default)
+            except gh.Err as e:
+                note(f"branche `{p['head']['ref']}` gardée ({e.status}).")
 
 
 if __name__ == "__main__":

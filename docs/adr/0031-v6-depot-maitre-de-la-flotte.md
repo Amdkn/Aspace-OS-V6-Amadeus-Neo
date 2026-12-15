@@ -24,7 +24,9 @@ Le 14 décembre 2026 à 23 h 51 UTC, Amadeus : « V6 doit devenir un home dépô
 
 ## Ce qui a été posé le 15 décembre 2026
 - Les réglages des dépôts n'ont pas pu être écrits depuis la session de Claude : son accès à GitHub refuse toute écriture de réglages de dépôt. Ils le seront par `fleet-sync.yml` dès que `FLEET_TOKEN` existe.
-- L'autopilote est proposé par PR dans les 17 dépôts actifs non gelés et non vides ; il fait déjà, sans les réglages, la fusion des PR vertes et la suppression des branches fusionnées.
+- L'autopilote est posé et fusionné dans 16 des 17 dépôts actifs non gelés et non vides ; il fait déjà, sans les réglages, la fusion des PR vertes et la suppression des branches fusionnées, y compris celles de PR fusionnées plus tôt qui traînaient encore. Essai réel sur mimi le 15 décembre : passage réussi.
+- city-office : la PR de l'autopilote (#1) reste ouverte, car le déploiement Vercel échoue déjà sur main ; elle sera fusionnée par la règle normale dès que Vercel repassera au vert.
+- La synchronisation quotidienne a tourné à blanc sur les 128 dépôts du compte (dont les forks) : sans `FLEET_TOKEN`, elle n'écrit rien et liste ce qu'elle poserait.
 - omk-services (OMK-DESKTOP-WEB-OS, 00-omk-landing-page) appartient à une organisation où l'application GitHub de Claude n'est pas installée : hors flotte tant qu'Amadeus ne l'y installe pas et ne l'ajoute pas à `fleet.json`.
 - Les ensembles de règles sur dépôt privé demandent un forfait GitHub payant : non posés (limite paiement).
 
