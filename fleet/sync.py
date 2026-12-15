@@ -35,6 +35,7 @@ def caller_for(repo):
 
 def sync(repo, token, write):
     full, name = repo["full_name"], repo["name"]
+    repo = {**repo, **gh.get(f"repos/{full}", token)}  # la liste ne donne pas les réglages de fusion
     did = []
     want = {k: v for k, v in CFG["settings"].items() if repo.get(k) is not v and k in repo}
     if want:
@@ -44,7 +45,7 @@ def sync(repo, token, write):
     if repo.get("size", 1) == 0 and not repo.get("fork"):
         out(f"| {name} | {'; '.join(did) or 'à jour'} | dépôt vide |")
         return
-    if not repo["private"] and not repo.get("fork"):
+    if not repo["private"] and not repo.get("fork") and name != CFG["home"]:
         have = gh.pages(f"repos/{full}/rulesets", token)
         if not any(r["name"] == CFG["ruleset_name"] for r in have):
             did.append("règles de branche")
