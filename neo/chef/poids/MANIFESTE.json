@@ -1,0 +1,17 @@
+{
+  "fichiers": {
+    "champion.safetensors": {
+      "octets": 2147832,
+      "sha256": "8adf6890dbda449b790a4378a5592fd832a856686b762494ba9c13ba83590e41"
+    }
+  },
+  "licence": "poids d'Amadeus, format ouvert safetensors",
+  "principes": [
+    "le harnais est l'actif, le modèle est remplaçable",
+    "local d'abord, modèle de pointe seulement en escalade, autre fournisseur sur refus",
+    "Amadeus juge, aucun fournisseur ne se note",
+    "formats ouverts dans Git, données privées en local",
+    "poids ouverts"
+  ],
+  "schema": "aspace.v6.neo-chef.manifeste.v1"
+}

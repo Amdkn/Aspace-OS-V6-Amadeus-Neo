@@ -43,3 +43,4 @@ Priorités issues de la revue du 13 décembre 2026 : 1. hiérarchie des sources 
 | 0031 | [V6, dépôt maître : ses règles valent pour tous les dépôts d'Amdkn](0031-v6-depot-maitre-de-la-flotte.md) | Proposée |
 | 0032 | [Plomberie déterministe entre Google Workspace, Supabase, GitHub et Vercel](0032-plomberie-deterministe-workspace.md) | Proposée |
 | 0033 | [NEO-R04 : un routeur souverain inspiré de la méthode Fugu](0033-neo-r04-routeur-souverain.md) | Proposée |
+| 0034 | [Le chef d'orchestre souverain : AMADEUS Nano, ses propres poids, les cinq principes de « Fuck Anthropic »](0034-chef-orchestre-souverain-amadeus-nano.md) | Proposée |

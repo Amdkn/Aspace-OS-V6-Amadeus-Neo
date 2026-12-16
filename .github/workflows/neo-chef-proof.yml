@@ -1,0 +1,22 @@
+name: NEO chef proof
+on:
+  pull_request:
+    paths: ['neo/**', '.github/workflows/neo-chef-proof.yml']
+  push:
+    branches: [main]
+    paths: ['neo/**']
+permissions:
+  contents: read
+jobs:
+  chef:
+    name: Chef d'orchestre souverain (AMADEUS Nano)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: numpy, seule dépendance, version fixée
+        run: python3 -m venv /tmp/chef && /tmp/chef/bin/pip install --quiet numpy==2.5.3
+      - name: Principes, calcul, poids et banc
+        run: /tmp/chef/bin/python -I neo/chef/tests/test_chef.py

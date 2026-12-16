@@ -1,0 +1,40 @@
+{
+  "schema": "aspace.v6.neo-chef.banc.v1",
+  "nature": "simulation : forces des exécutants cachées, formulations d'épreuve jamais vues",
+  "chef": {
+    "reussite_attendue": 0.7475,
+    "reussite_profondeur_complete": 0.7475,
+    "bon_executant_choisi": 0.75,
+    "recompense_flux": {
+      "forme_choisie_par_le_chef": 0.902,
+      "toujours_seul": 0.8738
+    },
+    "profondeur_moyenne": 3.55,
+    "profondeur_max": 4,
+    "latence_ms": {
+      "p50": 50.95,
+      "p95": 134.07
+    },
+    "memoire_pointe_mo": 42.66,
+    "etalonnage": {
+      "brier": 0.0497,
+      "ece": 0.1554
+    },
+    "incertitude": {
+      "taux_essai_reversible": 0.0083,
+      "reussite_quand_confiant": 0.75,
+      "regle": "incertain : meilleur-de-N sur les exécutants locaux, jamais un arrêt"
+    },
+    "appels_payants": 0,
+    "taches_epreuve": 120,
+    "config": "nano-4x128",
+    "parametres": 535450,
+    "parametres_hors_embedding": 273306
+  },
+  "neo_r04_harnais": 0.7933,
+  "meilleur_executant_seul": {
+    "id": "local-general",
+    "valeur": 0.5917
+  },
+  "oracle": 0.8333
+}
