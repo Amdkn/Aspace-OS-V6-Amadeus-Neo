@@ -17,4 +17,4 @@ Sakana a publié la méthode (Fugu, arXiv 2606.21228 ; Trinity, ICLR 2026 ; Cond
 ## Conséquences
 - Le banc synthétique montre que la mécanique apprend à router (79 % contre 59 % pour le meilleur exécutant seul). Il ne mesure pas encore les modèles locaux réels.
 - Prochaines phases : brancher Ollama sur la machine d'Amadeus, router les vraies missions V6, entraîner sur ses verdicts, puis apprendre le chef d'orchestre (récompense de Fugu Ultra déjà codée).
-- Écart à trancher par Amadeus : ADR 0011 dit de ne jamais agir sur un refus, son artefact dit de changer de fournisseur sur refus. NEO-R04 applique l'artefact sans montée de palier.
+- L'écart avec l'ADR 0011 sur les refus est tranché le 16 décembre 2026 : l'ADR 0011 est amendée selon l'artefact d'Amadeus (autre fournisseur au même palier, jamais de montée).
