@@ -1,0 +1,30 @@
+{
+ "schema": "aspace.v6.neo-r04.pool.v1",
+ "regle": "Le harnais est l'actif, le modèle une pièce remplaçable (artefact « Fuck Anthropic », ADR-006 de V5 ; ADR 0023). Changer de modèle = changer une ligne ici, par PR. Les modèles Ollama sont des propositions : garde ceux que tu as installés.",
+ "executants": [
+  {"id": "outil-calcul", "fournisseur": "aspace", "palier": "local", "nature": "outil",
+   "moteur": {"type": "outil", "nom": "calcul"}, "payant": false, "actif": true, "cout": 0,
+   "role": "calcul exact, sans modèle"},
+  {"id": "local-general", "fournisseur": "google-gemma-ouvert", "palier": "local", "nature": "llm",
+   "moteur": {"type": "ollama", "modele": "gemma3:4b"}, "payant": false, "actif": true, "cout": 0,
+   "role": "rédaction, résumé, tri"},
+  {"id": "local-code", "fournisseur": "qwen-ouvert", "palier": "local", "nature": "llm",
+   "moteur": {"type": "ollama", "modele": "qwen2.5-coder:7b"}, "payant": false, "actif": true, "cout": 0,
+   "role": "code, scripts, tests"},
+  {"id": "local-raisonnement", "fournisseur": "deepseek-ouvert", "palier": "local", "nature": "llm",
+   "moteur": {"type": "ollama", "modele": "deepseek-r1:8b"}, "payant": false, "actif": true, "cout": 0,
+   "role": "raisonnement, plans, vérification"},
+  {"id": "distant-gemma", "fournisseur": "google-ai-studio", "palier": "distant_gratuit", "nature": "llm",
+   "moteur": {"type": "openai_compatible", "url": "https://generativelanguage.googleapis.com/v1beta/openai", "modele": "gemma-4-31b", "cle_env": "GEMINI_API_KEY"},
+   "payant": false, "actif": false, "cout": 0,
+   "role": "palier gratuit à quota (orchestration/engines_w08.json) ; à activer quand la clé est posée en local"},
+  {"id": "frontiere-escalade", "fournisseur": "a-choisir", "palier": "frontiere", "nature": "llm",
+   "moteur": {"type": "openai_compatible", "url": "https://a-renseigner.invalid/v1", "modele": "a-renseigner", "cle_env": "NEO_R04_FRONTIERE_CLE"},
+   "payant": true, "actif": false, "cout": 1,
+   "role": "dernier palier, sur incident mesuré seulement ; payant, donc jamais sans ton autorisation"},
+  {"id": "comparaison-sakana-fugu", "fournisseur": "sakana", "palier": "frontiere", "nature": "llm",
+   "moteur": {"type": "openai_compatible", "url": "https://a-renseigner.invalid/v1", "modele": "fugu-max-v2", "cle_env": "NEO_R04_SAKANA_CLE"},
+   "payant": true, "actif": false, "cout": 1, "comparaison_seulement": true,
+   "role": "point de comparaison externe pour le banc d'essai, jamais une brique de V6"}
+ ]
+}

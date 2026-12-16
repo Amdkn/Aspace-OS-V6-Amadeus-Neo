@@ -1,0 +1,28 @@
+{
+  "appels_payants": 0,
+  "bon_executant_choisi": 0.8833,
+  "entrainement": {
+    "exemples": 84,
+    "note_es_apres": 0.8333,
+    "note_es_avant": 0.8333,
+    "perte_kl_debut": 0.7932,
+    "perte_kl_fin": 0.0034
+  },
+  "nature": "simulation : forces des exécutants cachées, formulations d'épreuve jamais vues",
+  "reussite_attendue": {
+    "chaque_executant_seul": {
+      "local-code": 0.475,
+      "local-general": 0.5917,
+      "local-raisonnement": 0.55,
+      "outil-calcul": 0.1667
+    },
+    "meilleur_executant_seul": {
+      "id": "local-general",
+      "valeur": 0.5917
+    },
+    "neo_r04": 0.7933,
+    "oracle": 0.8333
+  },
+  "schema": "aspace.v6.neo-r04.banc.v1",
+  "taches_epreuve": 120
+}
