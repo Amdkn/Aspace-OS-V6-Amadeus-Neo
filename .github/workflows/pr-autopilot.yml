@@ -3,7 +3,7 @@ name: PR autopilot
 # Règle d'Amadeus (13 déc. 2026) : « Fusion sans jamais rien demander ».
 # 1. Chaque PR du dépôt vers main (brouillon compris) passe en prête et reçoit l'auto-merge :
 #    GitHub la fusionne seul dès que les 4 contrôles requis sont verts et qu'il n'y a pas de conflit.
-# 2. Une PR fusionnée voit sa branche supprimée (restaurable depuis la PR).
+# 2. Une PR fusionnée voit sa branche supprimée (restaurable depuis la PR), à la fusion ou à la tournée horaire.
 # 3. Toutes les heures : une PR en retard sur main est mise à jour ; une PR rouge ou en conflit
 #    depuis plus de 48 h reçoit un seul signalement. Rien n'est jamais fermé.
 # 4. Porte GO (ADR 0030) : une PR qui touche ce que governance/go_rules.json réserve au GO d'Amadeus
@@ -171,6 +171,25 @@ jobs:
                 -f body="$MARK
           Cette PR $why depuis plus de 48 h sur le commit ${head:0:7}. Elle reste ouverte ; la fusion automatique reprendra dès qu'elle sera verte et sans conflit." >/dev/null
             fi
+          done
+      - name: Delete heads of merged PRs that the merge event missed
+        # Une fusion faite par l'auto-merge avec le jeton natif ne déclenche pas l'événement « closed » :
+        # le job prune ne tourne pas et les branches s'empilent. La tournée horaire les rattrape, avec les
+        # mêmes gardes que prune : même dépôt, branche inchangée depuis la fusion, aucune PR ouverte dessus.
+        shell: bash
+        run: |
+          set -uo pipefail
+          for page in 1 2 3; do
+            gh api -X GET "repos/$REPO/pulls" -f state=closed -f base=main -f per_page=100 -f page=$page \
+              --jq '.[] | select(.merged_at != null and .head.repo.full_name == env.REPO) | "\(.head.ref) \(.head.sha)"'
+          done | sort -u | while read -r ref sha; do
+            case "$ref" in main|release-canary) continue;; esac
+            enc=$(jq -rn --arg r "$ref" '$r|@uri')
+            cur=$(gh api "repos/$REPO/git/ref/heads/$enc" --jq .object.sha 2>/dev/null) || continue
+            [ "$cur" = "$sha" ] || { echo "::notice::$ref a avancé après la fusion, gardée"; continue; }
+            open=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="${REPO%%/*}:$ref" --jq length)
+            [ "$open" = "0" ] || continue
+            gh api -X DELETE "repos/$REPO/git/refs/heads/$enc" >/dev/null && echo "supprimée : $ref"
           done
       - name: Nudge the issues mirror
         run: gh workflow run workgraph-issues-mirror.yml -R "$REPO" --ref main || true
