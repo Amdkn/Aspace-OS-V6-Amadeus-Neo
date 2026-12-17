@@ -18,12 +18,15 @@ function tests(api, hash) {
   rejects(()=>plan({...p,changes:[{...c,file:{...c.file,id:"x"}}]}),"INVALID_FILE");
   rejects(()=>plan({...p,newStartPageToken:"t1"}),"AMBIGUOUS_CURSOR");
   rejects(()=>plan({...p,nextPageToken:"t3"}),"AMBIGUOUS_CURSOR");
+  check(plan({changes:[],newStartPageToken:"t1"}).terminal===true,"idle terminal");
+  check(plan({changes:[c],nextPageToken:"t3"}).terminal===false,"pagination");
+  rejects(()=>plan({...p,changes:[{...c,file:{...c.file,version:123}}]}),"INVALID_VERSION");
   let cursor="t1", durable=new Map(), fail=true, writes=0;
   const io={lock:f=>f(),cursor:()=>cursor,read:()=>p,classify:()=> "inside",sha256:hash,
     commit:b=>{for(const e of b.events)durable.set(e.source+":"+e.id,e);return {durable:true,digest:b.digest,scope:b.scope,cursor:b.cursor,next:b.next,accepted:b.events.length};},
     advance:(old,next)=>{if(fail)throw Error("INTERRUPTED");if(cursor!==old)return false;cursor=next;writes++;return true;}};
   rejects(()=>runPage(io,"V6"),"INTERRUPTED");check(cursor==="t1"&&durable.size===1,"commit before checkpoint");
-  fail=false;runPage(io,"V6");check(cursor==="t2"&&durable.size===1&&writes===1,"replay");
+  fail=false;check(runPage(io,"V6").terminal===true,"terminal result");check(cursor==="t2"&&durable.size===1&&writes===1,"replay");
   cursor="t1";const commit=io.commit;io.commit=()=>({durable:true});rejects(()=>runPage(io,"V6"),"ACK_MISMATCH");check(cursor==="t1","no cursor advance");
   io.commit=commit;io.advance=()=>false;rejects(()=>runPage(io,"V6"),"CURSOR_CONFLICT");
   check(validateHeaders(["asset_id","revision"],["asset_id","revision"]),"headers");
