@@ -1,0 +1,94 @@
+{
+  "schema": "aspace.workspace.projection-manifest.v1",
+  "status": "candidate",
+  "authority": "aspace_v6",
+  "rules": {
+    "mode": "read_only_projection",
+    "unknown_mapping": "null",
+    "header_mismatch": "fail_closed",
+    "writes": "explicit authorized command only",
+    "publish": "compare source revision then verify readback",
+    "legacy_tabs": "preserve"
+  },
+  "tabs": [
+    {
+      "logical": "missions",
+      "source": "aspace_v6.mission",
+      "key": [
+        "mission_id"
+      ],
+      "columns": [
+        "mission_id",
+        "front_id",
+        "title",
+        "owner_agent",
+        "wave",
+        "state",
+        "needs_go",
+        "updated_at",
+        "saga_id",
+        "horizon_id",
+        "phase_id",
+        "domain_id",
+        "mapping_status",
+        "schema_version",
+        "projected_at"
+      ]
+    },
+    {
+      "logical": "assets",
+      "source": "aspace_v6.asset + observation",
+      "key": [
+        "asset_id"
+      ],
+      "columns": [
+        "asset_id",
+        "provider",
+        "scope",
+        "native_id",
+        "kind",
+        "identity_quality",
+        "observation_id",
+        "observed_at",
+        "source_digest",
+        "revision_status",
+        "schema_version",
+        "projected_at"
+      ]
+    },
+    {
+      "logical": "provenance",
+      "source": "aspace_v6 workspace provenance extension (candidate)",
+      "key": [
+        "assertion_id"
+      ],
+      "columns": [
+        "assertion_id",
+        "subject_id",
+        "predicate",
+        "object_id",
+        "evidence_ref",
+        "status",
+        "recorded_at",
+        "schema_version"
+      ]
+    },
+    {
+      "logical": "sync",
+      "source": "aspace_v6.registry_sync_run + registry_action_run",
+      "key": [
+        "run_id"
+      ],
+      "columns": [
+        "run_id",
+        "root_native_id",
+        "scan_started_at",
+        "recorded_at",
+        "snapshot_sha256",
+        "routed",
+        "changes",
+        "schema_version"
+      ]
+    }
+  ]
+}
