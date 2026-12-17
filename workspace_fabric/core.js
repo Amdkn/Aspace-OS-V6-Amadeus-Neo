@@ -16,7 +16,7 @@ function required(v, name) {
 function planPage(page, cursor, scope, classify, sha256) {
   required(cursor,"CURSOR"); required(scope,"SCOPE");
   const next=required(page.nextPageToken || page.newStartPageToken,"NEXT_CURSOR");
-  if (next === cursor || (!!page.nextPageToken === !!page.newStartPageToken)) throw Error("AMBIGUOUS_CURSOR");
+  if ((!!page.nextPageToken === !!page.newStartPageToken) || (next === cursor && (page.nextPageToken || !Array.isArray(page.changes) || page.changes.length))) throw Error("AMBIGUOUS_CURSOR");
   if (!Array.isArray(page.changes)) throw Error("INVALID_CHANGES");
   const source="urn:aspace:workspace:drive:"+encodeURIComponent(scope);
   const byId=new Map(); let excluded=0;
@@ -33,14 +33,14 @@ function planPage(page, cursor, scope, classify, sha256) {
     else {
       const f=change.file;
       if (!f || f.id!==id) throw Error("INVALID_FILE");
-      data={native_id:id,observation:"observed",version:required(String(f.version??""),"VERSION"),mime_type:required(f.mimeType,"MIME"),name:required(f.name,"NAME"),trashed:f.trashed===true,author_status:"unknown"};
+      data={native_id:id,observation:"observed",version:required(f.version,"VERSION"),mime_type:required(f.mimeType,"MIME"),name:required(f.name,"NAME"),trashed:f.trashed===true,author_status:"unknown"};
     }
     const material={type:removed?"aspace.workspace.asset.unavailable.v1":"aspace.workspace.asset.observed.v1",time,subject:id,data};
     const event={specversion:"1.0",source,id:sha256(canonical(material)),datacontenttype:"application/json",...material};
     byId.set(event.id,event);
   }
-  const events=[...byId.values()].sort((a,b)=>a.id.localeCompare(b.id));
-  const material={schema:"aspace.workspace.batch.v1",scope,cursor,next,events};
+  const events=[...byId.values()].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const material={schema:"aspace.workspace.batch.v1",scope,cursor,next,terminal:!page.nextPageToken,events};
   return {...material,digest:sha256(canonical(material)),excluded};
 }
 
@@ -52,7 +52,7 @@ function runPage(io,scope) {
     if (!ack || ack.durable!==true || ack.digest!==batch.digest || ack.scope!==scope || ack.cursor!==cursor || ack.next!==batch.next || ack.accepted!==batch.events.length) throw Error("ACK_MISMATCH");
     // compare-and-set protects against stale execution; receiver must deduplicate event (source,id).
     if (io.advance(cursor,batch.next)!==true) throw Error("CURSOR_CONFLICT");
-    return {events:batch.events.length,excluded:batch.excluded,terminal:!io.hasMore?.(),digest:batch.digest};
+    return {events:batch.events.length,excluded:batch.excluded,terminal:batch.terminal,digest:batch.digest};
   });
 }
 
