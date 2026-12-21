@@ -13,3 +13,6 @@ La session ChatGPT du 4 décembre 2026 relie trois moteurs : AMADEUS (intelligen
 ## Conséquences
 - Le benchmark économique de l'ADR 0022 se mesure d'abord sur cette première entreprise.
 - Aucune donnée commerciale réelle dans le dépôt public : seulement le modèle de la Factory et des données synthétiques.
+
+## Amendement proposé — fidélité au mandat
+Le terrain initial est révisable selon la décision souveraine en vigueur. Priorité à la finalisation et au dogfooding du Marketplace ; les projets clients suspendus ne sont pas réactivés par cet ADR. Les simulations et recherches indépendantes restent possibles sans engagement commercial.
