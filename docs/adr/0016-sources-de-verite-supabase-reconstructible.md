@@ -32,3 +32,6 @@ En V5, le planificateur gardait son état en mémoire, et un redémarrage le per
 - La perte du projet Supabase coûte au plus une journée d'état, et rien de la définition.
 - Un écart entre le dépôt et la production est visible sous 24 heures au lieu d'être découvert lors d'une panne.
 - Les ADR 0001 et 0002 sont amendés dans ce sens ; la projection publique (ADR 0004) et les reçus (ADR 0012) reposent sur cette hiérarchie.
+
+## Amendement proposé — fidélité au mandat
+La source de vérité est définie par type d'objet : Git pour les contrats techniques, Supabase pour l'état opérationnel, Workspace pour les documents natifs de conception et de pilotage désignés comme canoniques, registre privé pour le patrimoine protégé. Un miroir reste non autoritatif. Les données privées ne sont jamais publiées ; leur traitement suit les permissions et classifications applicables. Les divergences bloquent uniquement les promotions dépendantes. La reconstruction et la restauration doivent être éprouvées ; une sauvegarde quotidienne ne prouve pas à elle seule un RPO de 24 heures.
