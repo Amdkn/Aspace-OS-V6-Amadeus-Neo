@@ -50,3 +50,6 @@ Travers ajoutés, chacun avec son ADR :
 | État non reconstructible | ADR 0016 |
 | Écrivains concurrents | ADR 0017 |
 | Contrats d'agents maintenus à la main (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) | Évité : V6 n'en a aucun ; les briefs sont générés depuis le registre |
+
+## Amendement proposé — fidélité au mandat
+Les preuves conditionnent la promotion, non le droit de commencer un front indépendant (ADR 0021). Les prototypes et hypothèses sont explicitement étiquetés ; ils ne comptent pas comme production. Réutiliser les actifs V5 éprouvés après contrôle de compatibilité, sans réécriture automatique.
