@@ -31,3 +31,28 @@
 ## Limites Résiduelles Conservées Honnêtement
 - **T16 Council Codex** : revue indépendante `deepseek-v4-flash` (`freellmapi:31415`) `APPROVE` vérifiée (`c0dedfa0...`) ; seconde revue Codex `gpt-6-astra` absente (`codex_gpt6_astra_present: false`).
 - **CDP `browser.debugger.attach`** : `UNAVAILABLE` (attendu sans attachement debugger sur profil Elephant).
+
+## Final Fusion & Permanent Capacity Acquisition (C0–C8) — reprise après épuisement des quotas Antigravity
+
+- **Reçu unique** : `docs/reports/2026-12-21-genesis-shf-001-final-fusion-receipt.json` (copie `~/.aspace/shf-runtime/receipts/genesis-shf-001-final-fusion-receipt.json`) · SHA-256 `c8cf16aad01b843ad1e778270493f8d9dd21ed1dd7dbfb73364ce1bdfad918a7`
+- **Ledger** : événement `receipt` seq 7, hash `003dd086aa5abf0e605f9126554a5f2af039f82cc542fa7b3527064eb17b58f2` (`journal intègre (7 événements)`, `verify-append-only --base origin/main` PASS)
+- **Manifeste inter-dépôts** : `registry/shf_cross_repo_manifest_v6.json` · composition `02b966595d51741b394dbf01178b359ace9c9b43525db28483580370bd0e5111`
+
+### Ce qui est intégré sur `release/genesis-shf-001`
+- **V6** : PR #85 (Sovereign Harness Fabric + 5e moteur + ADR 0035 Proposée + AF01–AF10 10/10) puis PR #87 (Golden Mission) · tête `96ef649`.
+- **AMF V3** : PR #595 · tête `1bc3a07` · brouillon #596 `release → main` (GO S0).
+- **Codex-ChatGPT-Web** : PR #2 ouverte, tête `cad7b2b` (T03 rappel zéro-indice après rechargement + correctifs de dépendances). Vérifiée dans la composition ; fusion en attente du GO d'A0 (contrôle `verify` rouge sur `launcher:audit`, dette préexistante de la chaîne `electron-builder`, `tar <8` sans correction amont).
+
+### Golden Mission `GM-SHF-CAP-001` — PASS
+1. Intention `INTENT-SHF-CAP-001` → mission WorkGraph → Issue #86 → branche `feat/gm-shf-cap-001-drift-radar` (par le moteur).
+2. Route AMF `software` exécutable (santé live, transport `harness.cli_anything`).
+3. Test 7/7 → commit `192925a` `LOCAL_SAVED` → push `REMOTE_VERIFIED` → PR #87 → CI GitHub verte → admissibilité recalculée → fusion `--no-ff` `96ef649` → post-fusion PASS → C6. Fin du processus.
+4. Reprise à froid : `python -m shf.capacity_continuity … cold-acquire-verify` dans un **nouveau processus OS** sans contexte → découverte dans le registre, invocation réelle (code 0) → **C8 `ACQUIRED_AUTONOMOUS`** (leçon `AF-LESSON-SHF-NARROW-FETCH-REFSPEC` attachée).
+
+### Tests post-fusion inter-dépôts — `shf/tests/test_post_merge_cross_repo.py` 6/6
+Checkouts = cibles fusionnées (CCW = tête de la PR candidate), contrats V6 + ADR, routeur AMF + 4 harness chargés depuis l'arbre fusionné, contrats du broker CCW, tests broker + `local-chrome-cdp`, invocation bout en bout du radar sur la composition avec AMF `HEALTHY`.
+
+### Distinction explicite
+- **Expérimentation** : Amd-PC `ACTIVE`.
+- **Intégration** : `release/genesis-shf-001` fusionnée et vérifiée (V6, AMF) ; CCW candidate vérifiée.
+- **Production** : `NOT_ACTIVATED`. Autorisations restantes d'A0 : GO pour fusionner CCW #2 dans `release`, puis GO S0 `release → main / aspace-v5-native` et ratification des ADR 0034 & 0035.
