@@ -26,3 +26,6 @@ Trois constats, vérifiés le 15 décembre 2026 :
 - Les miroirs se reconstruisent à volonté : supprimer le tableau ou le dossier de miroirs puis relancer `installer()` les recrée.
 - Le budget Make reste entier pour les flux à valeur. Si Amadeus passe un jour à Workspace, les flux F1 à F3 pourront migrer vers Workspace Studio sans changer les sources.
 - Carte des flux : [plomberie-workspace.md](../operations/plomberie-workspace.md).
+
+## Amendement proposé — fidélité au mandat
+Les flux distinguent miroirs et objets Workspace natifs canoniques selon ADR 0016 amendée. Une capture autorisée peut déclencher un workflow idempotent avec provenance, validation et reçu ; elle n'exige pas systématiquement une PR manuelle. Choisir le transport natif autorisé selon le résultat, sans imposer Make. Une synchronisation n'est pas une automatisation métier livrée : démontrer au moins un effet utilisateur de bout en bout avant de déclarer le flux opérationnel.
