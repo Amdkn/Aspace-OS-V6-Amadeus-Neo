@@ -27,3 +27,6 @@ V6 a déjà ses boucles : `w09-autoclose.yml` (chaque jour à 06:17 UTC), `sover
 - Le coût maximal de chaque boucle est connu avant qu'elle tourne, et une boucle qui tourne à vide s'arrête d'elle-même en moins de 10 exécutions.
 - Les boucles existantes de V6 reçoivent leur entrée avant toute nouvelle planification ; les boucles de V5 relèvent de l'ADR 0014.
 - Le routage des modèles (ADR 0011) compte « boucle détectée » parmi les incidents techniques mesurés, à partir de ce même coupe-circuit.
+
+## Amendement proposé — fidélité au mandat
+Distinguer boucle productive et service permanent de veille ou d'attente événementielle. Un service permanent possède un mandat durable, un budget et un état WAITING_EVENT ; dix observations sans événement ne constituent pas dix échecs. Le coupe-circuit protège les exécutions défaillantes, non l'attente normale. Reprise automatique sur événement admissible ou incident résolu dans le mandat ; aucune extension de permissions ou de budget.
