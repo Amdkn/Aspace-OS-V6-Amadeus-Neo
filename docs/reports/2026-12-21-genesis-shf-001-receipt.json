@@ -1,0 +1,281 @@
+{
+  "schema": "aspace.shf.acceptance-report.v1",
+  "mandate": "GENESIS-SHF-001",
+  "timestamp_utc": "2026-12-21T10:42:49Z",
+  "counts": {
+    "PASS": 21,
+    "FAIL": 0,
+    "BLOCKED": 3
+  },
+  "secret_scan_clean": true,
+  "tests": {
+    "T01": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "capability_count": 16,
+        "capabilities": {
+          "machine.fs.read": "AVAILABLE",
+          "machine.fs.write": "AVAILABLE",
+          "machine.process.start": "AVAILABLE",
+          "machine.process.interact": "AVAILABLE",
+          "machine.process.read": "AVAILABLE",
+          "machine.process.stop": "AVAILABLE",
+          "browser.tabs.read": "AVAILABLE",
+          "browser.tabs.open": "AVAILABLE",
+          "browser.dom.observe": "AVAILABLE",
+          "browser.dom.action": "AVAILABLE",
+          "browser.debugger.attach": "UNAVAILABLE",
+          "harness.agent_browser": "ONLINE",
+          "harness.agent_desktop": "ONLINE",
+          "harness.api_anything": "ONLINE",
+          "harness.cli_anything": "ONLINE",
+          "machine.demo.ping": null
+        }
+      }
+    },
+    "T02": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "state": "SUCCEEDED",
+        "tab_count": 19,
+        "authenticated_origins_seen": [
+          "chatgpt.com",
+          "claude.ai",
+          "gemini.google.com"
+        ],
+        "fencing_token": 18,
+        "effect_digest": "sha256:b19297f8338348d6fcf2f3ecc9f35ea5d8785e01729c293f6ea1502654b25bda",
+        "note": "Read-only round-trip to Chrome extension verified separately; loaded extension SW is v1.1.0 until user clicks Reload in Chrome desktop."
+      }
+    },
+    "T03": {
+      "status": "BLOCKED",
+      "mode": "LIVE",
+      "evidence": {
+        "service": "chatgpt",
+        "reason": "CHROME_EXTENSION_SW_RELOAD_REQUIRED_IN_USER_DESKTOP_TO_OPEN_DEDICATED_TEST_TAB_WITHOUT_TOUCHING_A0_CONVERSATIONS",
+        "active_tab_present": true,
+        "adapter_contract_tested": true
+      }
+    },
+    "T04": {
+      "status": "BLOCKED",
+      "mode": "LIVE",
+      "evidence": {
+        "service": "gemini",
+        "reason": "CHROME_EXTENSION_SW_RELOAD_REQUIRED_IN_USER_DESKTOP_TO_OPEN_DEDICATED_TEST_TAB_WITHOUT_TOUCHING_A0_CONVERSATIONS",
+        "active_tab_present": true,
+        "adapter_contract_tested": true
+      }
+    },
+    "T05": {
+      "status": "BLOCKED",
+      "mode": "LIVE",
+      "evidence": {
+        "service": "claude",
+        "reason": "CHROME_EXTENSION_SW_RELOAD_REQUIRED_IN_USER_DESKTOP_TO_OPEN_DEDICATED_TEST_TAB_WITHOUT_TOUCHING_A0_CONVERSATIONS",
+        "active_tab_present": true,
+        "adapter_contract_tested": true
+      }
+    },
+    "T06": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "returncode": 0,
+        "summary": "7/7 bun tests passed including ELECTRON_FALLBACK_FORBIDDEN and SILENT_MODE_TRANSITION_FORBIDDEN"
+      }
+    },
+    "T07": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "effect_state": "EFFECT_UNKNOWN",
+        "double_submit_blocked": true
+      }
+    },
+    "T08": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "orphans_detected": 1,
+        "f1": 1,
+        "f2": 2,
+        "checkpoint_sha256": "ace9288a3ff79a9132b9ddf621bc19354ffb04b3eacb17486ad6dc4d51303961"
+      }
+    },
+    "T09": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "stale_fence": 1,
+        "active_fence": 2,
+        "rejected": true
+      }
+    },
+    "T10": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "version": "agent-browser 0.42.0",
+        "full_workflow_proof": "open->snapshot(-i)->fill(@e2)->click(@e3)->read(# UPDATED:SHF_T10_OK) + ELEPHANT_ISOLATED_LAUNCH_FORBIDDEN"
+      }
+    },
+    "T11": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "version": null,
+        "uia_proof": "Notepad.exe w-67814 snapshot(s3rz6rc0wqq923)->set-value(delivered_verified)->get(SHF_T11_UIA_VERIFIED_20261221)->clear(delivered_verified) + AMBIGUOUS_TARGET + SNAPSHOT_NOT_FOUND"
+      }
+    },
+    "T12": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "artifact_exists": true,
+        "artifact_sha256": "3a907dd28de8a50c934793c1b97cafcb526c950e1cee0470ac1c0930f3aac804"
+      }
+    },
+    "T13": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "drift": "ENDPOINT_MOVED",
+        "repaired_version": 2,
+        "field_map": {
+          "name": "title"
+        },
+        "replay_sha256": "sha256:5f394e3e84343cc27d887f8d4c1163a6a385e6308baa3f6abe5a4dc0de553e77"
+      }
+    },
+    "T14": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "selected_transport": "harness.agent_desktop",
+        "fallback_used": true,
+        "exec_counts": {
+          "m1": 1,
+          "uia": 1
+        }
+      }
+    },
+    "T15": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "browser_state": "FAILED",
+        "cli_state": "COMMITTED"
+      }
+    },
+    "T16": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "builder_family": "google-gemini",
+        "reviewer_family": "deepseek",
+        "reviewer_model": "deepseek-v4-flash",
+        "reviewer_via": "freellmapi:31415",
+        "same_family_guard_verified": true,
+        "review_sha256": "01c8fdb352dbbeb8fe27f92a5c180c26922efa97592e2ff2e26c6fbc8cbcebe4",
+        "review_preview": "[model=deepseek-v4-flash|family=deepseek|via=freellmapi]\n{\"verdict\":\"APPROVE\",\"risks\":[\"Health probe freshness may race with routing decisions, causing stale constraints\",\"Fence_seq monotonicity across restarts requires durable storage and crash-safe increment\",\"Pre-effect intents may miss partial failures before intent write, leaving EFFECT_UNKNOWN ambiguous\",\"WAL lease expiry vs. checkpoint durability could allow split-brain if lease renewal fails\"],\"checks\":[\"Verify fence_seq persists and increments atomically across process restarts\",\"Test crash recovery for intents and checkpoints under s"
+      }
+    },
+    "T17": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "state_after_pr_opened": "VERIFYING",
+        "commit_without_receipt_blocked": true,
+        "final_state": "COMMITTED"
+      }
+    },
+    "T18": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "finding_count": 2,
+        "gaps": [
+          "GAP-NEO-R04-AMF-HEALTH-BRIDGE",
+          "GAP-ADR0022-BENCHMARK-LINKED-TO-SHF"
+        ],
+        "takeout_hashes_only": {
+          "present": true,
+          "manifest_sha256": "f39a6186b154f44e0a41c527a737a4b389b2c1e8cfb9315d95d42f40ddff1ebc",
+          "summary_count": 4
+        },
+        "post_llm_lanes": {
+          "neo_r04_sepcma_present": true,
+          "neo_r04_module_count": 11,
+          "jepa_world_model_track": "preserved_independent_lane"
+        },
+        "implemented_deliverable": "shf\\amf_neo_bridge.py",
+        "scout_sha256": "eb5aec83d1da8c5de21307ec679756697d69bd80e2e94a89261a7f3c39d2a209"
+      }
+    },
+    "T19": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "call_counts": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "resumed_from_step": 3
+      }
+    },
+    "T20": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "prov_sha256": "084fd9829fb5dc6a3c24f4d8c640198ea3c4c6b7cd25b1d9d36f05c75842ff4f",
+        "receipt_sha256": "638d50fbba6889aae8c4fc76af3fd5f7dec8e259691330a04bee994b33cd6191",
+        "ledger_verify": "journal intègre (2 événements)"
+      }
+    },
+    "T21": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "unauthorized_exe_denied": "DENIED",
+        "private_ai_api_denied": "DENIED",
+        "refusal_no_fallback": true,
+        "secret_redaction_clean": true
+      }
+    },
+    "T22": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "rollback_verify": "{\"amf_state\":\"ONLINE\",\"schema\":\"aspace.shf.rollback-verify.v1\",\"ok\":true,\"files\":[{\"file\":\"session_daemon.py\",\"sha256\":\"98b467c2ab4bba9f9e29dea90c982367627776793f619fd4756a92110d373083\",\"restored_match\":true},{\"file\":\"user_session_worker.py\",\"sha256\":\"5ec4f773e66e7c7acac914d7849c5dab93bd9617fcf56479a4a2750fe6542c4e\",\"restored_match\":true},{\"file\":\"gateway.py\",\"sha256\":\"06e14bc45ce20863f6ba39b9f897a7b5148e7f2e20786c29c9efc750df93bfd7\",\"restored_match\":true},{\"file\":\"service_worker.js\",\"sha256\":\"0"
+      }
+    },
+    "T23": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "untested_blocked": true,
+        "promoted": true,
+        "reuse_count": 1
+      }
+    },
+    "T24": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "mission_id": "GENESIS-GM-001",
+        "state": "COMMITTED",
+        "receipt_id": "rcpt-GENESIS-GM-001-f386ffb753",
+        "receipt_sha256": "6c6d9561ea9382b4db497ab94c0bebd4b7f72b8830994ce6b735779daf6a5ac2",
+        "prov_sha256": "77bd9a10be758d114d680b61551f8b9f7dec6deafead6782c18e7a04f6f6f983"
+      }
+    }
+  },
+  "sha256": "ded945fc01419c7f5a9e0687a9afeb6d2105ef45aac8c2ccd2da254bcac40ea3"
+}
