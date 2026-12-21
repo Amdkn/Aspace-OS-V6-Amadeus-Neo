@@ -15,3 +15,6 @@ Trois affectations des modèles coexistent dans les sessions d'Amadeus : ChatGPT
 ## Conséquences
 - Une nouvelle version de modèle se traite par une ligne de la table, pas par une refonte de la gouvernance.
 - Un changement d'affectation se juge sur une tâche identique avec un critère mesurable (ADR 0022).
+
+## Amendement proposé — Routage par résultat
+Le contrat de capacité porte le niveau de qualité attendu, les permissions, les données admissibles et le budget. Le routeur choisit dès le départ le meilleur moteur autorisé selon l'amendement ADR 0011 ; le local n'est pas un passage obligé. Les abonnements déjà autorisés sont des ressources utilisables dans leurs limites. Le rôle, le périmètre et le bénéficiaire ne changent pas lors d'un reroutage. Code déterministe quand il satisfait le contrat. Cette disposition remplace la mention « frontière sur incident mesuré » si adoptée.
