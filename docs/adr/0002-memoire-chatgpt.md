@@ -24,3 +24,10 @@ Statut : proposé, issu de la revue d'architecture du 13 décembre 2026.
 - Au prochain export, l'entrée d'export remplace la lecture d'interface de même identifiant. L'écart entre les deux nombres de messages est relevé.
 - Le volume de « À classer » est publié chaque semaine, en nombre seulement. Ces entrées forment le jeu d'entraînement et d'évaluation du juge (ADR 0012). Les règles versionnées tranchent ensuite.
 - Le registre privé reste la source de cette mémoire (ADR 0016).
+
+
+## Amendement D05 — fidélité d'ambition (2026-12-21)
+
+**Statut : correction candidate sur branche de revue, sans promotion en production.**
+
+Une exportation ou un inventaire de conversations ne démontre pas la complétude de la mémoire ni l'assimilation de son contenu. La clarification distingue énoncé humain, citation relayée d'un autre agent, réponse du modèle, événement automatique et contenu manquant. Les modèles peuvent proposer une classification sémantique documentée ; l'identité des événements, la déduplication, les rapprochements et la provenance sont vérifiés par règles reproductibles. Toute fusion sémantique reste traçable à ses sources et ne réactive aucun engagement ancien par défaut.

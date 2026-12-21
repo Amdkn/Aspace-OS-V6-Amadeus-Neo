@@ -16,3 +16,10 @@ La session ChatGPT du 4 décembre 2026 relie trois moteurs : AMADEUS (intelligen
 
 ## Amendement proposé — fidélité au mandat
 Le terrain initial est révisable selon la décision souveraine en vigueur. Priorité à la finalisation et au dogfooding du Marketplace ; les projets clients suspendus ne sont pas réactivés par cet ADR. Les simulations et recherches indépendantes restent possibles sans engagement commercial.
+
+
+## Amendement D05 — fidélité d'ambition (2026-12-21)
+
+**Statut : correction candidate sur branche de revue, sans promotion en production.**
+
+Le moteur économique transversal et une instance métier pilote sont deux objets distincts. Les prix, abonnements, cibles, contraintes et hypothèses d'une instance ne sont pas hérités automatiquement par une autre. Chaque offre doit conserver sa provenance, son contexte et sa validation propre. La priorité d'un pilote ne suspend ni la recherche sur la plateforme ni la construction de capacités réutilisables isolées. Une preuve documentaire n'est ni une vente ni une exploitation effective.

@@ -20,3 +20,10 @@ Pour la chaîne de verdict (ADR 0012), il faut savoir qui juge.
 - `human_attention_tax_weekly` mesure bien le temps du propriétaire, sans y mêler des verdicts de modèle.
 - Un verdict de Neo n'a pas plus de poids qu'un autre juge : il compte seulement s'il vient d'un autre fournisseur que le producteur.
 - La recherche WP01 cesse d'avancer hors de la vue de V6.
+
+
+## Amendement D05 — fidélité d'ambition (2026-12-21)
+
+**Statut : correction candidate sur branche de revue, sans promotion en production.**
+
+S0 désigne le souverain humain (Capitaine) ; A0 désigne le rôle d'intelligence visionnaire, exécutive et responsable par délégation, actuellement incarné par AMADEUS NEO / Kirby. Le rôle ne fixe pas le fournisseur d'inférence. Les rôles, personnes, agents, comptes et autorisations sont des dimensions distinctes : un acteur agent ne devient pas propriétaire humain, et son mandat n'implique pas une autorité illimitée. Les identifiants historiques, notamment amadeus, conservent leur provenance et leur sens d'époque jusqu'à une migration explicite avec correspondance d'identité. Les nouveaux contrats et tests doivent distinguer type d'acteur, rôle et propriétaire ; ne pas réassigner silencieusement les écritures historiques.

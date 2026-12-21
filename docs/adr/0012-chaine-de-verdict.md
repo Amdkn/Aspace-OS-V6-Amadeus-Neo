@@ -29,3 +29,10 @@ V5 a déjà prouvé le mécanisme. `02_Factory/dispatch.py` lance un vrai proces
 
 ## Amendement proposé — vérification proportionnée
 La production et les explorations indépendantes continuent pendant l'attente d'un juge. Les étapes intermédiaires réversibles peuvent être attestées par tests déterministes sans être déclarées production validée. Le verdict indépendant reste obligatoire pour la promotion de production selon le contrat de risque ; son absence bloque cette promotion, pas les autres missions. Aucun arbitrage humain simulé. Réutiliser une preuve encore applicable si le diff, les dépendances et le contexte de preuve sont inchangés. Le reçu mesure aussi l'effet attendu pour le bénéficiaire, pas seulement la conformité du diff.
+
+
+## Amendement D05 — fidélité d'ambition (2026-12-21)
+
+**Statut : correction candidate sur branche de revue, sans promotion en production.**
+
+La responsabilité opérationnelle déléguée à A0 est distincte de la souveraineté humaine S0. A0 décide et exécute les travaux ordinaires réversibles entrant dans son mandat : analyse, spécification, expérimentation, correction et vérification. Le juge indépendant vérifie l'effet et les preuves, sans devenir un goulot d'étranglement de toute production. Les autorisations de promotion ou d'exposition ne sont pas des prérequis à la recherche isolée. Les anciens libellés assimilant A0 au propriétaire humain sont historiques ; voir ADR-0013.

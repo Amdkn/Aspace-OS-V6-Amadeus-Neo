@@ -21,3 +21,10 @@ Statut : proposé, issu de la revue d'architecture du 13 décembre 2026.
 - Le Drive n'est pas une source de vérité (ADR 0016). La source est Git : le dépôt public pour la technique, le registre privé local pour le patrimoine.
 - Le Drive reçoit un miroir généré, en lecture seule. Chaque page porte le commit source et la date de génération.
 - On n'édite rien dans le Drive. Une correction se fait dans Git, et le miroir est régénéré. Le générateur est le seul écrivain du miroir (ADR 0017).
+
+
+## Amendement D05 — fidélité d'ambition (2026-12-21)
+
+**Statut : correction candidate sur branche de revue, sans promotion en production.**
+
+L'arborescence V6 distingue trois OS fonctionnels de premier rang : Tech OS, Life OS et Business OS. Areas OS porte les domaines de vie transversaux, et non les départements d'entreprise. Un portefeuille d'activité reste rattaché à son domaine sans remplacer le canon Business OS. Les archives restent historiques. La documentation native de travail peut être rectifiée dans son emplacement canonique avec contrôle de version et relecture ; le miroir Git reste distinct du document source selon ADR-0016. Aucun déplacement ou doublon n'est requis pour créer des liens de navigation.

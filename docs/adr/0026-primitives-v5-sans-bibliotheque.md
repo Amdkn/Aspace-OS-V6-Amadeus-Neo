@@ -15,3 +15,10 @@ Amadeus demande de récupérer les modules git de V5 et de les développer autou
 - Porter une primitive, c'est changer son statut avec la preuve, jamais importer un dossier V5.
 - Les missions à porter sont réparties par rôle : Antigravity code, Muse cherche, Dot relit (ADR 0023).
 - Actifs renforcés : Constitution et Holon Registry. Preuve : `registry/tests/test_primitives_v5.py`.
+
+
+## Amendement D05 — fidélité d'ambition (2026-12-21)
+
+**Statut : correction candidate sur branche de revue, sans promotion en production.**
+
+La réutilisation par primitive est une stratégie d'assimilation, pas une interdiction d'adapter une intégration native déjà opérationnelle. Pour tout module repris ou adapté : contrat, licence, dépendances, tests de conformité, preuves et voie de remplacement. La sélection d'un fournisseur, modèle ou outil se fonde sur ses capacités effectivement accessibles, les coûts et les résultats vérifiés, non sur un rôle figé. La portabilité des contrats et l'usage intelligent des capacités natives sont compatibles ; ne pas réimplémenter une capacité uniquement pour respecter une préférence abstraite.

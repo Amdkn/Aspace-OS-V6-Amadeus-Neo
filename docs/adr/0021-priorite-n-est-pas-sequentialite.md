@@ -14,3 +14,10 @@ Amadeus rejette chaque réduction de périmètre : « tu ne m'aides pas avec ta 
 ## Conséquences
 - Un agent qui propose de réduire le périmètre doit le présenter comme une option d'Amadeus, jamais comme sa recommandation par défaut.
 - Les Sagas et phases du WorkGraph peuvent tourner en parallèle quand leurs dépendances le permettent.
+
+
+## Amendement D05 — fidélité d'ambition (2026-12-21)
+
+**Statut : correction candidate sur branche de revue, sans promotion en production.**
+
+Une priorité exprime l'ordre d'allocation des ressources, jamais un plafond de capacité ou l'obligation de terminer un front avant d'en expérimenter un autre. Les fronts indépendants peuvent progresser par contrats de dépendance explicites. Les limites techniques, les hypothèses de performance, les résultats observés et le statut commercial sont des états séparés. Une limitation issue d'un prototype ne devient pas une définition normative du produit. La réduction substantielle de l'objectif n'est pas une optimisation ordinaire.
