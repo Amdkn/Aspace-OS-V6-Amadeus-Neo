@@ -1,21 +1,21 @@
 {
   "schema": "aspace.shf.terminal-receipt.v1",
   "mandate": "GENESIS-SHF-001",
-  "gate": "Final Closure Gate",
-  "timestamp_utc": "2026-12-21T11:52:11Z",
+  "gate": "Final Closure Gate (Temporal Awareness Closure)",
+  "timestamp_utc": "2026-12-21T12:11:44Z",
   "branches": {
     "v6": "genesis/shf-001-sovereign-harness-fabric",
     "amf": "genesis/shf-001-polymorphic-amf",
     "ccw": "genesis/shf-001-model-session-broker"
   },
   "counts": {
-    "PASS": 22,
+    "PASS": 24,
     "FAIL": 0,
-    "BLOCKED": 1,
-    "PARTIAL": 1
+    "BLOCKED": 0,
+    "PARTIAL": 0
   },
   "secret_scan_clean": true,
-  "version_audit_sha256": "9ec4b76e99630dae0731bb81e1c2748377963ffa641fa87be87a8d9db5ef7a72",
+  "version_audit_sha256": "ee65eb5a88bbac75575f98fb52f61d66f25f52a80046b23d5befd28eaef138ad",
   "all_harness_commits_match": true,
   "all_live_files_match": true,
   "governance_layers": {
@@ -25,7 +25,7 @@
       "genesis/shf-001-model-session-broker"
     ],
     "experimental_amd_pc_deployment": "ACTIVE (AMF plugins + Extension service_worker.js synced & loaded)",
-    "active_amf_runtime": "ONLINE (Generation 3+, supervisor PID 13764, ~/.aspace/api-catalog persisted)",
+    "active_amf_runtime": "ONLINE (Generation 3+, supervisor PID 13764, ~/.aspace/api-catalog persisted, 24 tabs incl. cold reload verification)",
     "authorized_v6_production": "NOT_ACTIVATED (no merge to main, no PR opened, no Supabase/Vercel prod change)"
   },
   "tests": {
@@ -74,15 +74,51 @@
       }
     },
     "T03": {
-      "status": "BLOCKED",
+      "status": "PASS",
       "mode": "LIVE",
       "evidence": {
         "service": "chatgpt",
-        "status": "BLOCKED",
+        "status": "PASS",
         "mode": "LIVE",
+        "challenge_nonce": "SHF_V6_CHATGPT_OK_QE9RAT3",
+        "turn2_challenge_nonce": "PERSISTED_SHF_V6_CHATGPT_OK_QE9RAT3",
         "tab_id": 537114724,
         "window_id": 537114412,
-        "reason": "COMPOSER_OR_AUTH:unknown"
+        "conversation_id": "6b2958b1-2198-83e9-9cb3-bc2042686eaa",
+        "conversation_url": "https://chatgpt.com/c/6b2958b1-2198-83e9-9cb3-bc2042686eaa",
+        "temporal_readiness": {
+          "status": "READY",
+          "auth_state": "AUTHENTICATED",
+          "composer_state": "READY",
+          "sidebar_state": "READY",
+          "primary_composer_matched": false,
+          "semantic_composer_matched": true,
+          "selector_drift_detected": true,
+          "resolved_composer_selector": "form [contenteditable=\"true\"][role=\"textbox\"]",
+          "attempts": 1,
+          "elapsed_ms": 7002
+        },
+        "turn1_submit_method": "button_click:form button[type=\"submit\"]",
+        "turn1_response": "SHF_V6_CHATGPT_OK_QE9RAT3",
+        "turn1_receipt_digest": "sha256:d3fd760b62da62e5290acab6ed2a41eca0625a863e3d8a12dac748667dc7c388",
+        "turn1_reply_digest": "80aa5af89764fe1064a12ab955e2b47f8469393c48d8216edf3c37817bb17659",
+        "turn1_verification_source": "main_occurrence_verified",
+        "turn2_submit_method": "button_click:form button[type=\"submit\"]",
+        "turn2_response": "PERSISTED_SHF_V6_CHATGPT_OK_QE9RAT3",
+        "turn2_receipt_digest": "sha256:02b5c7b52102649e571bf7da335c6434098841696e681b7f7f8e9d68851e3ef0",
+        "turn2_reply_digest": "a907f120afa9c3bbb9533be06c47eab710e5637634cf35ceea3985f5206e9e25",
+        "turn2_verification_source": "main_occurrence_verified",
+        "cold_reload_verification": {
+          "tab_id": 537114733,
+          "url": "https://chatgpt.com/c/6b2958b1-2198-83e9-9cb3-bc2042686eaa",
+          "turn1_occurrences": 4,
+          "turn2_occurrences": 2,
+          "verified": true
+        },
+        "persistence_verified": true,
+        "reconcile_status": "CONFIRMED",
+        "recorded_at": "2026-12-21T12:11:03.973Z",
+        "evidence_sha256": "5403cba1bb76bad2083b71af7d7bfea06314d1cdcdb42384f105f4f84f1585b1"
       }
     },
     "T04": {
@@ -374,18 +410,18 @@
       }
     },
     "T24": {
-      "status": "PARTIAL",
+      "status": "PASS",
       "mode": "LIVE",
       "evidence": {
         "T24_CORE": "PASS",
         "T24_ELEPHANT_WEB": {
-          "chatgpt_T03": "BLOCKED",
+          "chatgpt_T03": "PASS",
           "gemini_T04": "PASS",
           "claude_T05": "PASS"
         },
-        "note": "Explicitly split per Council audit: T24-CORE verified end-to-end; T24-ELEPHANT-WEB 2/3 LIVE PASS (Gemini + Claude 2-turn persistence verified; ChatGPT dedicated test tab did not hydrate composer)."
+        "note": "T24-CORE and T24-ELEPHANT-WEB 3/3 LIVE PASS (ChatGPT 2 turns + canonical /c/ UUID + cold HTTP reload verified; Gemini 2 turns verified; Claude 2 turns verified). Council Codex second review remains absent (codex_gpt6_astra_present=false)."
       }
     }
   },
-  "sha256": "2ca91d0efa70ecc03622fbeb410c73308f1a8b2bcf00b38c8d7654b7060a0cf7"
+  "sha256": "b5f121d826f24e5949f1dce5d2028db18170d90e5b900945837dc0fdc4617991"
 }
