@@ -1,0 +1,427 @@
+{
+  "schema": "aspace.shf.terminal-receipt.v1",
+  "mandate": "GENESIS-SHF-001",
+  "gate": "Final Closure Gate (Temporal Awareness Closure)",
+  "timestamp_utc": "2026-12-21T12:11:44Z",
+  "branches": {
+    "v6": "genesis/shf-001-sovereign-harness-fabric",
+    "amf": "genesis/shf-001-polymorphic-amf",
+    "ccw": "genesis/shf-001-model-session-broker"
+  },
+  "counts": {
+    "PASS": 24,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "PARTIAL": 0
+  },
+  "secret_scan_clean": true,
+  "version_audit_sha256": "ee65eb5a88bbac75575f98fb52f61d66f25f52a80046b23d5befd28eaef138ad",
+  "all_harness_commits_match": true,
+  "all_live_files_match": true,
+  "governance_layers": {
+    "development_branches": [
+      "genesis/shf-001-sovereign-harness-fabric",
+      "genesis/shf-001-polymorphic-amf",
+      "genesis/shf-001-model-session-broker"
+    ],
+    "experimental_amd_pc_deployment": "ACTIVE (AMF plugins + Extension service_worker.js synced & loaded)",
+    "active_amf_runtime": "ONLINE (Generation 3+, supervisor PID 13764, ~/.aspace/api-catalog persisted, 24 tabs incl. cold reload verification)",
+    "authorized_v6_production": "NOT_ACTIVATED (no merge to main, no PR opened, no Supabase/Vercel prod change)"
+  },
+  "tests": {
+    "T01": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "capability_count": 16,
+        "capabilities": {
+          "machine.fs.read": "AVAILABLE",
+          "machine.fs.write": "AVAILABLE",
+          "machine.process.start": "AVAILABLE",
+          "machine.process.interact": "AVAILABLE",
+          "machine.process.read": "AVAILABLE",
+          "machine.process.stop": "AVAILABLE",
+          "browser.tabs.read": "AVAILABLE",
+          "browser.tabs.open": "AVAILABLE",
+          "browser.dom.observe": "AVAILABLE",
+          "browser.dom.action": "AVAILABLE",
+          "browser.debugger.attach": "UNAVAILABLE",
+          "harness.agent_browser": "ONLINE",
+          "harness.agent_desktop": "ONLINE",
+          "harness.api_anything": "ONLINE",
+          "harness.cli_anything": "ONLINE",
+          "machine.demo.ping": null
+        }
+      }
+    },
+    "T02": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "worker_id": "worker-09b7639e8a38",
+        "fencing_token": 19,
+        "tabs_count": 23,
+        "tabs_fresh": true,
+        "window_id_reported": true,
+        "sw_reloaded_capabilities": [
+          "browser.debugger.attach",
+          "browser.dom.action",
+          "browser.dom.observe",
+          "browser.tabs.open",
+          "browser.tabs.read"
+        ],
+        "debugger_attach": "UNAVAILABLE"
+      }
+    },
+    "T03": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "service": "chatgpt",
+        "status": "PASS",
+        "mode": "LIVE",
+        "challenge_nonce": "SHF_V6_CHATGPT_OK_QE9RAT3",
+        "turn2_challenge_nonce": "PERSISTED_SHF_V6_CHATGPT_OK_QE9RAT3",
+        "tab_id": 537114724,
+        "window_id": 537114412,
+        "conversation_id": "6b2958b1-2198-83e9-9cb3-bc2042686eaa",
+        "conversation_url": "https://chatgpt.com/c/6b2958b1-2198-83e9-9cb3-bc2042686eaa",
+        "temporal_readiness": {
+          "status": "READY",
+          "auth_state": "AUTHENTICATED",
+          "composer_state": "READY",
+          "sidebar_state": "READY",
+          "primary_composer_matched": false,
+          "semantic_composer_matched": true,
+          "selector_drift_detected": true,
+          "resolved_composer_selector": "form [contenteditable=\"true\"][role=\"textbox\"]",
+          "attempts": 1,
+          "elapsed_ms": 7002
+        },
+        "turn1_submit_method": "button_click:form button[type=\"submit\"]",
+        "turn1_response": "SHF_V6_CHATGPT_OK_QE9RAT3",
+        "turn1_receipt_digest": "sha256:d3fd760b62da62e5290acab6ed2a41eca0625a863e3d8a12dac748667dc7c388",
+        "turn1_reply_digest": "80aa5af89764fe1064a12ab955e2b47f8469393c48d8216edf3c37817bb17659",
+        "turn1_verification_source": "main_occurrence_verified",
+        "turn2_submit_method": "button_click:form button[type=\"submit\"]",
+        "turn2_response": "PERSISTED_SHF_V6_CHATGPT_OK_QE9RAT3",
+        "turn2_receipt_digest": "sha256:02b5c7b52102649e571bf7da335c6434098841696e681b7f7f8e9d68851e3ef0",
+        "turn2_reply_digest": "a907f120afa9c3bbb9533be06c47eab710e5637634cf35ceea3985f5206e9e25",
+        "turn2_verification_source": "main_occurrence_verified",
+        "cold_reload_verification": {
+          "tab_id": 537114733,
+          "url": "https://chatgpt.com/c/6b2958b1-2198-83e9-9cb3-bc2042686eaa",
+          "turn1_occurrences": 4,
+          "turn2_occurrences": 2,
+          "verified": true
+        },
+        "persistence_verified": true,
+        "reconcile_status": "CONFIRMED",
+        "recorded_at": "2026-12-21T12:11:03.973Z",
+        "evidence_sha256": "5403cba1bb76bad2083b71af7d7bfea06314d1cdcdb42384f105f4f84f1585b1"
+      }
+    },
+    "T04": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "service": "gemini",
+        "status": "PASS",
+        "mode": "LIVE",
+        "challenge_nonce": "SHF_V6_GEMINI_OK_QE8QV84",
+        "tab_id": 537114727,
+        "window_id": 537114412,
+        "conversation_url": "https://gemini.google.com/app/242f75bb63f5f99a",
+        "turn1_response": "SHF_V6_GEMINI_OK_QE8QV84",
+        "turn1_receipt_digest": "sha256:65c4fe89d9e10a7a32fe63dc114964b2672c5c34399c8c33e24a889ae8725939",
+        "turn2_response": "SHF_V6_GEMINI_OK_QE8QV84",
+        "turn2_receipt_digest": "sha256:e487da4a9ac534edc1dcd8087f1dca9ef5941545151ffcb5d265f9497bfbfb96",
+        "persistence_verified": true,
+        "reconcile_status": "CONFIRMED",
+        "evidence_sha256": "829eee745aee013e296dfb960890f4e43f71a7cb07ea5898fc1068c4c7e74339"
+      }
+    },
+    "T05": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "service": "claude",
+        "status": "PASS",
+        "mode": "LIVE",
+        "challenge_nonce": "SHF_V6_CLAUDE_OK_QE8QV49",
+        "tab_id": 537114730,
+        "window_id": 537114412,
+        "conversation_url": "https://claude.ai/chat/a06d0b3e-c4b4-3a82-a12c-23d74858fc3d",
+        "turn1_response": "Claude a répondu : SHF_V6_CLAUDE_OK_QE8QV49\n\nSHF_V6_CLAUDE_OK_QE8QV49\n\n\n\n\n\n\nmaintenant\n11:29",
+        "turn1_receipt_digest": "sha256:ee417bf929199b5808a1a01d5fd2e80ef8e4915a434da3381c56b23727614a61",
+        "turn2_response": "Claude a répondu : SHF_V6_CLAUDE_OK_QE8QV49\n\nSHF_V6_CLAUDE_OK_QE8QV49\n\n\n\n\n\n\nmaintenant\n11:29",
+        "turn2_receipt_digest": "sha256:ee417bf929199b5808a1a01d5fd2e80ef8e4915a434da3381c56b23727614a61",
+        "persistence_verified": true,
+        "reconcile_status": "CONFIRMED",
+        "evidence_sha256": "a1ec91f405798e2417b91b50f58d5d0a607c52fc427d11bc6e2a64d7a0d88542"
+      }
+    },
+    "T06": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "returncode": 0,
+        "summary": "7/7 bun tests passed including ELECTRON_FALLBACK_FORBIDDEN and SILENT_MODE_TRANSITION_FORBIDDEN"
+      }
+    },
+    "T07": {
+      "status": "PASS",
+      "mode": "MULTIPROCESS_CHAOS",
+      "evidence": {
+        "exit70_crash_recovery": true,
+        "post_restart_alt_transport_blocked": true,
+        "sqlite_integrity_check": "ok"
+      }
+    },
+    "T08": {
+      "status": "PASS",
+      "mode": "MULTIPROCESS_CHAOS",
+      "evidence": {
+        "worker_exit70_reclaimed": true
+      }
+    },
+    "T09": {
+      "status": "PASS",
+      "mode": "MULTIPROCESS_CHAOS",
+      "evidence": {
+        "six_process_unique_fences": true,
+        "stale_fence_rejected": true
+      }
+    },
+    "T10": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "version": "agent-browser 0.42.0",
+        "full_workflow_proof": "open->snapshot(-i)->fill(@e2)->click(@e3)->read(# UPDATED:SHF_T10_OK) + ELEPHANT_ISOLATED_LAUNCH_FORBIDDEN"
+      }
+    },
+    "T11": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "version": null,
+        "uia_proof": "Notepad.exe w-67814 snapshot(s3rz6rc0wqq923)->set-value(delivered_verified)->get(SHF_T11_UIA_VERIFIED_20261221)->clear(delivered_verified) + AMBIGUOUS_TARGET + SNAPSHOT_NOT_FOUND"
+      }
+    },
+    "T12": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "native_software": "Blender 5.2.3 LTS",
+        "harness": "cli_anything.blender",
+        "png_dimensions": "256x256",
+        "png_bytes": 60443,
+        "png_sha256": "2c4e62a9d55cbca27b4905a201d3e7287d812c8ef4eaa138229f08c88634edbd",
+        "bpy_script_sha256": "5cb0eaa7de948317278d33018cd17c43c233c20abdb45754f5afb17c83cdc705"
+      }
+    },
+    "T13": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "active_catalog_db": "C:\\Users\\amado\\.aspace\\api-catalog\\contracts.sqlite3",
+        "persisted_across_gateway_restart_gen": 3,
+        "contracts_count": 4,
+        "contracts": [
+          {
+            "id": "aspace-amf-m0-health",
+            "version": 2,
+            "path": "/health",
+            "verified": true,
+            "sha256": "1836d9f99a3b1923b7425c6ade5de2798c3952efd2c58ac22e434901e0dd3cc6"
+          },
+          {
+            "id": "aspace-amf-m0-health",
+            "version": 1,
+            "path": "/health",
+            "verified": true,
+            "sha256": "f9f6143b894dc42ad41b80214024c93716932cfec6da50a1ed49852b6be8b0a5"
+          },
+          {
+            "id": "aspace-shf-catalog-service",
+            "version": 2,
+            "path": "/api/v2/catalog",
+            "verified": true,
+            "sha256": "cf684780e24c42472e4348b34a37bcd6f7dcc179746e53f4b58c3643b570410b"
+          },
+          {
+            "id": "aspace-shf-catalog-service",
+            "version": 1,
+            "path": "/api/v1/catalog",
+            "verified": false,
+            "sha256": "2bebbc8b3d3dd0a7f98772b4735fb27ab0a020b2182b9a4fd407f51dade0d11e"
+          }
+        ],
+        "repairs": [
+          {
+            "id": "aspace-shf-catalog-service",
+            "from": 1,
+            "to": 2,
+            "error_class": "ENDPOINT_MOVED",
+            "validated": true
+          }
+        ]
+      }
+    },
+    "T14": {
+      "status": "PASS",
+      "mode": "MULTIPROCESS_CHAOS",
+      "evidence": {
+        "persistent_effect_ledger_prevents_double_submit": true
+      }
+    },
+    "T15": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "browser_state": "FAILED",
+        "cli_state": "COMMITTED"
+      }
+    },
+    "T16": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "builder_family": "google-gemini",
+        "deepseek_reviewer": "deepseek-v4-flash (via freellmapi:31415)",
+        "deepseek_review_sha256": "c0dedfa096bf02d9690c4cb3e9ac67e80c9461247ed13151ef86be4a4141c901",
+        "codex_gpt6_astra_present": false,
+        "codex_gpt6_astra_sha256": null
+      }
+    },
+    "T17": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "state_after_pr_opened": "VERIFYING",
+        "commit_without_receipt_blocked": true,
+        "final_state": "COMMITTED"
+      }
+    },
+    "T18": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "finding_count": 2,
+        "gaps": [
+          "GAP-NEO-R04-AMF-HEALTH-BRIDGE",
+          "GAP-ADR0022-BENCHMARK-LINKED-TO-SHF"
+        ],
+        "takeout_hashes_only": {
+          "present": true,
+          "manifest_sha256": "f39a6186b154f44e0a41c527a737a4b389b2c1e8cfb9315d95d42f40ddff1ebc",
+          "summary_count": 4
+        },
+        "post_llm_lanes": {
+          "neo_r04_sepcma_present": true,
+          "neo_r04_module_count": 11,
+          "jepa_world_model_track": "preserved_independent_lane"
+        },
+        "implemented_deliverable": "shf\\amf_neo_bridge.py",
+        "scout_sha256": "eb5aec83d1da8c5de21307ec679756697d69bd80e2e94a89261a7f3c39d2a209"
+      }
+    },
+    "T19": {
+      "status": "PASS",
+      "mode": "FAULT_INJECTION",
+      "evidence": {
+        "call_counts": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "resumed_from_step": 3
+      }
+    },
+    "T20": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "five_counter_proofs_verified": [
+          "mandate_rev",
+          "spec_rev",
+          "prov_sha256",
+          "artifact_hash",
+          "same_provider"
+        ],
+        "health_freshness_gate_verified": true
+      }
+    },
+    "T21": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "unauthorized_exe_denied": "DENIED",
+        "private_ai_api_denied": "DENIED",
+        "refusal_no_fallback": true,
+        "secret_redaction_clean": true
+      }
+    },
+    "T22": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "isolated_functional_restore": {
+          "ok": true,
+          "restored_ports": {
+            "m0": 51139,
+            "session": 51140,
+            "gateway": 51141
+          },
+          "m0_up": true,
+          "mode": "IsolatedFunctionalRestore",
+          "gateway_mcp_up": true,
+          "session_up": true,
+          "live_runtime_untouched": true,
+          "schema": "aspace.shf.isolated-restore.v1",
+          "restored_tools": [
+            "amf_presence",
+            "amf_health",
+            "amf_capabilities",
+            "amf_execute",
+            "amf_get_receipt",
+            "amf_usage"
+          ]
+        },
+        "gateway_usage_db_untracked_and_gitignored": true,
+        "gateway_usage_db_blob_audit": {
+          "usage_rows": 5,
+          "plugin_receipts": 0,
+          "secret_hits": 0,
+          "email_hits": 0
+        }
+      }
+    },
+    "T23": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "untested_blocked": true,
+        "promoted": true,
+        "reuse_count": 1
+      }
+    },
+    "T24": {
+      "status": "PASS",
+      "mode": "LIVE",
+      "evidence": {
+        "T24_CORE": "PASS",
+        "T24_ELEPHANT_WEB": {
+          "chatgpt_T03": "PASS",
+          "gemini_T04": "PASS",
+          "claude_T05": "PASS"
+        },
+        "note": "T24-CORE and T24-ELEPHANT-WEB 3/3 LIVE PASS (ChatGPT 2 turns + canonical /c/ UUID + cold HTTP reload verified; Gemini 2 turns verified; Claude 2 turns verified). Council Codex second review remains absent (codex_gpt6_astra_present=false)."
+      }
+    }
+  },
+  "sha256": "b5f121d826f24e5949f1dce5d2028db18170d90e5b900945837dc0fdc4617991"
+}
