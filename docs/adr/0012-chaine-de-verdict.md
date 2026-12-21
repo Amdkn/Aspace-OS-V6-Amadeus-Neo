@@ -26,3 +26,6 @@ V5 a déjà prouvé le mécanisme. `02_Factory/dispatch.py` lance un vrai proces
 - Une mission ne passe à done qu'avec deux éléments indépendants : un rejeu et un juge d'un autre fournisseur.
 - La chaîne de verdict est la condition pour protéger `main` par un ruleset et laisser le Release Engine fusionner dans une enveloppe de GO (ADR 0008).
 - Le reçu `ci` actuel de `v6_autoclose` reste valable pour la mission de test, mais pas pour une mission de production.
+
+## Amendement proposé — vérification proportionnée
+La production et les explorations indépendantes continuent pendant l'attente d'un juge. Les étapes intermédiaires réversibles peuvent être attestées par tests déterministes sans être déclarées production validée. Le verdict indépendant reste obligatoire pour la promotion de production selon le contrat de risque ; son absence bloque cette promotion, pas les autres missions. Aucun arbitrage humain simulé. Réutiliser une preuve encore applicable si le diff, les dépendances et le contexte de preuve sont inchangés. Le reçu mesure aussi l'effet attendu pour le bénéficiaire, pas seulement la conformité du diff.
