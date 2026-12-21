@@ -22,3 +22,6 @@ V5 compte environ 200 branches distantes, dont environ 25 créées le 12 décemb
 - Le nombre de branches ouvertes suit le nombre de missions en cours, et non l'activité des agents.
 - Un agent qui pousse sans mission voit sa branche signalée sous 24 heures.
 - Le travail utile d'une branche abandonnée reste retrouvable par son étiquette d'archive.
+
+## Amendement proposé — fidélité au mandat
+Une mission peut porter plusieurs branches et PR indépendantes si leurs périmètres et dépendances sont tracés. La règle des 24 heures ne force pas une PR déclenchant un déploiement non autorisé : une branche et un checkpoint durable suffisent jusqu'au GO applicable. Ne pas découper artificiellement les missions pour satisfaire une métrique de branches.
