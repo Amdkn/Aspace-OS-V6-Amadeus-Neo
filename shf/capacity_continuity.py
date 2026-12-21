@@ -834,7 +834,9 @@ class SourceControlCapacityEngine:
             reasons.append(f"NOT_REMOTE_VERIFIED:{cs.get('save_state')}")
 
         # Check concurrent target movement (fetch remote target first; prefer remote-tracking ref)
-        _run_git(wt, ["fetch", "origin", target_branch], check=False)
+        # Explicit refspec: Amd-PC worktrees often only track main, so a bare
+        # `fetch origin <branch>` would leave refs/remotes/origin/<branch> stale.
+        _run_git(wt, ["fetch", "origin", f"+refs/heads/{target_branch}:refs/remotes/origin/{target_branch}"], check=False)
         target_sha_proc = _run_git(wt, ["rev-parse", f"refs/remotes/origin/{target_branch}"], check=False)
         if target_sha_proc.returncode != 0:
             target_sha_proc = _run_git(wt, ["rev-parse", f"refs/heads/{target_branch}"], check=False)
