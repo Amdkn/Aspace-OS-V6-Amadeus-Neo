@@ -1,0 +1,220 @@
+{
+  "schema": "aspace.shf.final-fusion-receipt.v1",
+  "mandate": "GENESIS-SHF-001 — Final Fusion & Permanent Capacity Acquisition (C0–C8)",
+  "date": "2026-12-21",
+  "executor": "claude (reprise après épuisement des quotas Antigravity)",
+  "acquired_capabilities_ge_c7": [
+    {
+      "id": "amadeus.shf.workspace_drift_radar",
+      "maturity_level": "C8",
+      "is_acquired": true,
+      "status": "ACQUIRED_AUTONOMOUS",
+      "merged_sha": "96ef649389b7d2014b2f234112ed0f8709516985",
+      "invocation_receipt_sha256": "f137c91d42bfc74f6800133a5fb76a4ce0f7e179da6e4c8b79e8ff05fd9ce18b",
+      "recovery_receipt_sha256": "f137c91d42bfc74f6800133a5fb76a4ce0f7e179da6e4c8b79e8ff05fd9ce18b",
+      "antifragile_lesson_id": "AF-LESSON-SHF-NARROW-FETCH-REFSPEC"
+    }
+  ],
+  "engine": {
+    "name": "Source Control & Capacity Continuity Engine",
+    "module": "shf/capacity_continuity.py",
+    "adr": "docs/adr/0035-source-control-capacity-continuity-engine.md (Statut : Proposée)",
+    "operations": 12,
+    "antifragility_counter_proofs": {
+      "suite": "shf/tests/test_capacity_continuity_antifragility.py",
+      "result": "10/10 OK",
+      "duration_s": 120.5
+    }
+  },
+  "issues": {
+    "genesis": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/issues/84",
+    "gm_cap_001": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/issues/86"
+  },
+  "prs": {
+    "v6_genesis": {
+      "url": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/pull/85",
+      "state": "MERGED",
+      "merge_sha": "9ea09e5f8cf90b1af13f3a4436b0017057561b1c",
+      "ci": "verte (10 contrôles)"
+    },
+    "v6_gm_cap_001": {
+      "url": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/pull/87",
+      "state": "MERGED",
+      "merge_sha": "96ef649389b7d2014b2f234112ed0f8709516985",
+      "merged_by": "SourceControlCapacityEngine.integrate_changeset (--no-ff, admissibilité recalculée)",
+      "ci": "verte"
+    },
+    "amf_genesis": {
+      "url": "https://github.com/Amdkn/Aspace_OS_V3/pull/595",
+      "state": "MERGED",
+      "merge_sha": "1bc3a070796e242d7b8efdd34b52b2a652a086ba",
+      "ci": "verte après relance d'un test natif instable (timeout HttpClient 5 s)"
+    },
+    "amf_to_main": {
+      "url": "https://github.com/Amdkn/Aspace_OS_V3/pull/596",
+      "state": "DRAFT",
+      "requires": "GO S0 A0"
+    },
+    "ccw_genesis": {
+      "url": "https://github.com/Amdkn/codex-chatgpt-web/pull/2",
+      "state": "OPEN",
+      "head": "cad7b2b6b4af92f592e7f70cdcc77d211cb931a1",
+      "blocking_check": "verify -> launcher:audit (27 avis préexistants dans la chaîne electron-builder, tar <8 sans correction amont)",
+      "requires": "GO A0 pour fusionner malgré le contrôle rouge"
+    }
+  },
+  "commits": {
+    "ccw": [
+      "8a2bbce T03 rappel zéro-indice + about:blank NOT_READY",
+      "cad7b2b correctifs de dépendances (audit racine 10 -> 0)"
+    ],
+    "v6": [
+      "f1fe6d8 5e moteur + ADR 0035 + AF01–AF10",
+      "192925a GM-SHF-CAP-001 workspace_drift_radar + refspec explicite"
+    ]
+  },
+  "golden_mission": {
+    "id": "GM-SHF-CAP-001",
+    "capability": "amadeus.shf.workspace_drift_radar",
+    "amf_route": {
+      "lane": "software",
+      "can_execute": true,
+      "preferred_transport": "harness.cli_anything",
+      "stale_rejected": false,
+      "age_ms": 0
+    },
+    "build": {
+      "changeset": {
+        "changeset_id": "cs-GM-SHF-CAP-001-fbaf1ed745",
+        "commit_sha": "192925aea1a2f947d0c780bba128d30adb04c9a5",
+        "tree_sha": "f5d197c50c26308bce11ede07c51e9b5762eb611",
+        "diff_sha256": "9617531019cd89b3c6181a2ebf99a5953e462c3f4eecc68f7732b1b859383432",
+        "save_state": "REMOTE_VERIFIED",
+        "remote_verified_sha": "192925aea1a2f947d0c780bba128d30adb04c9a5"
+      },
+      "post_merge": {
+        "status": "PASS",
+        "merged_sha": "96ef649389b7d2014b2f234112ed0f8709516985",
+        "results": [
+          {
+            "cmd": [
+              "shf/tests/test_workspace_drift_radar.py"
+            ],
+            "rc": 0
+          },
+          {
+            "cmd": [
+              "ontology/build.py",
+              "--check"
+            ],
+            "rc": 0
+          },
+          {
+            "cmd": [
+              "governance/tests/test_go_gate.py"
+            ],
+            "rc": 0
+          }
+        ]
+      },
+      "capability_after_build": {
+        "maturity_level": "C6",
+        "is_acquired": false,
+        "status": "INVOCABLE_NOT_YET_RECOVERED"
+      },
+      "receipt_sha256": "0c6fb02d3d6ae3d1b429ef486374458891b124870af97b4a048bc1e88d603538"
+    },
+    "cold_resume": {
+      "process": "python -m shf.capacity_continuity cold-acquire-verify (processus OS indépendant, sans contexte)",
+      "maturity": "C8",
+      "is_acquired": true,
+      "probe_returncode": 0,
+      "receipt_sha256": "fc3dd6158c7899f4a24bdc14fa7842ff61d9731e9e83b2380a8fcb36729d3b2a",
+      "prov": {
+        "@context": "http://www.w3.org/ns/prov#",
+        "schema": "aspace.shf.prov.v1",
+        "entity": {
+          "urn:aspace:artifact:cold-verify-amadeus.shf.workspace_drift_radar": {
+            "prov:type": "prov:Entity",
+            "aspace:sha256": "0ca7fb45ffb629b0d63b1f68972c4d1ad1fd95f999f36ce9fd2d00decd4bf8a1",
+            "aspace:mission_id": "GM-SHF-CAP-001"
+          }
+        },
+        "activity": {
+          "urn:aspace:op:cold-verify-amadeus.shf.workspace_drift_radar": {
+            "prov:type": "shf:ColdAcquireVerify",
+            "prov:startedAtTime": "2026-12-21T17:53:41.162296+00:00",
+            "prov:endedAtTime": "2026-12-21T17:53:41.162296+00:00"
+          }
+        },
+        "agent": {
+          "urn:aspace:agent:amadeus:cold-verifier": {
+            "prov:type": "prov:SoftwareAgent",
+            "aspace:identity": "amadeus:cold-verifier"
+          }
+        },
+        "wasGeneratedBy": {
+          "prov:entity": "urn:aspace:artifact:cold-verify-amadeus.shf.workspace_drift_radar",
+          "prov:activity": "urn:aspace:op:cold-verify-amadeus.shf.workspace_drift_radar"
+        },
+        "wasAssociatedWith": {
+          "prov:activity": "urn:aspace:op:cold-verify-amadeus.shf.workspace_drift_radar",
+          "prov:agent": "urn:aspace:agent:amadeus:cold-verifier"
+        },
+        "used": [
+          {
+            "prov:activity": "urn:aspace:op:cold-verify-amadeus.shf.workspace_drift_radar",
+            "prov:entity": "urn:aspace:sha256:192925aea1a2f947d0c780bba128d30adb04c9a5"
+          }
+        ],
+        "prov_sha256": "e4fa617c5b0df9e433b56fee076dff63804a84afa24efff5e3942690410e4d1d"
+      }
+    },
+    "result": "PASS"
+  },
+  "post_merge_cross_repo": {
+    "suite": "shf/tests/test_post_merge_cross_repo.py",
+    "composition": {
+      "v6": "96ef649389b7d2014b2f234112ed0f8709516985",
+      "amf_v3": "1bc3a070796e242d7b8efdd34b52b2a652a086ba",
+      "ccw_candidate": "cad7b2b6b4af92f592e7f70cdcc77d211cb931a1"
+    },
+    "result": "6/6 OK (manifeste vérifié au rejeu dans l'arbre fusionné)"
+  },
+  "t03_chatgpt": {
+    "memory_recall_zero_hint_verified": true,
+    "post_reload_turns_verified": true,
+    "receipt": "~/.aspace/shf-runtime/receipts/t03_t05_live_web_broker.json"
+  },
+  "cross_repo_manifest": {
+    "path": "registry/shf_cross_repo_manifest_v6.json",
+    "composition_sha256": "02b966595d51741b394dbf01178b359ace9c9b43525db28483580370bd0e5111"
+  },
+  "decisions": [
+    "Aucune PR vers main sur V6 (pr-autopilot.yml déclencherait la prod Vercel) : intégration sur release/genesis-shf-001.",
+    "Historique AMF : gateway_usage.db (20 Ko) présent puis retiré dans d91743c ; contenu inspecté = 5 lignes d'opérations de test, publié tel quel.",
+    "Correctif moteur : fetch à refspec explicite (worktrees d'Amd-PC limités à main), capitalisé en leçon antifragile AF-LESSON-SHF-NARROW-FETCH-REFSPEC.",
+    "CCW : la fusion d'une PR à contrôle rouge a été refusée par la garde d'exécution ; elle attend le GO d'A0."
+  ],
+  "residual_limits": [
+    "codex_gpt6_astra_present: false (T16)",
+    "browser.debugger.attach: UNAVAILABLE",
+    "CCW : 1 test de compaction (délai 5 s) et 6 tests Linux de update.test.cjs échouent sur Amd-PC, à l'identique sur la base 48f014e"
+  ],
+  "environments": {
+    "experimentation": "Amd-PC ACTIVE",
+    "integration": "release/genesis-shf-001 MERGED_AND_POST_MERGE_VERIFIED",
+    "production": "NOT_ACTIVATED (GO S0 A0 requis : release -> main / aspace-v5-native, ratification ADR 0034 & 0035)"
+  },
+  "resume_and_restore": {
+    "resume": "python -m shf.capacity_continuity --db ~/.aspace/shf-runtime/workgraph_shf.sqlite3 resume --mission GM-SHF-CAP-001",
+    "audit": "python -m shf.capacity_continuity --db ~/.aspace/shf-runtime/workgraph_shf.sqlite3 audit-capabilities",
+    "restore": "git revert -m 1 <merge_sha> sur release/genesis-shf-001 ; restore_or_revoke_capability(...)",
+    "rebuild": [
+      "git clone https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo && git -C <clone> checkout 96ef649389b7d2014b2f234112ed0f8709516985",
+      "git clone https://github.com/Amdkn/Aspace_OS_V3 && git -C <clone> checkout 1bc3a070796e242d7b8efdd34b52b2a652a086ba",
+      "git clone https://github.com/Amdkn/codex-chatgpt-web && git -C <clone> checkout 48f014e46b3714f6d6d22721ae6f241252dc964b"
+    ]
+  },
+  "sha256": "c8cf16aad01b843ad1e778270493f8d9dd21ed1dd7dbfb73364ce1bdfad918a7"
+}

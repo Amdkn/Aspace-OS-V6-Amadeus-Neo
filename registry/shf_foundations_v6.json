@@ -11,7 +11,12 @@
         "pinned_commit": "e254e9cb8c26b9974e1a835d37f5a91e75939c36",
         "license": "MIT",
         "destination": "shf/council.py",
-        "primitives": ["blind_review", "separate_builder_reviewer", "cold_check", "arbiter_synthesis"]
+        "primitives": [
+          "blind_review",
+          "separate_builder_reviewer",
+          "cold_check",
+          "arbiter_synthesis"
+        ]
       },
       {
         "id": "cloudroom",
@@ -19,7 +24,12 @@
         "pinned_commit": "185ce79c2a037a8e25518a1d2b21258f31701e35",
         "license": "Apache-2.0",
         "destination": "shf/continuity.py",
-        "primitives": ["durable_checkpoints", "session_recovery", "leases_fencing", "orphan_detection"]
+        "primitives": [
+          "durable_checkpoints",
+          "session_recovery",
+          "leases_fencing",
+          "orphan_detection"
+        ]
       },
       {
         "id": "marshal-factory-v2",
@@ -27,7 +37,12 @@
         "pinned_commit": "641b310ada40535c1968960d925a7ab44d2f217a",
         "license": "MIT",
         "destination": "shf/marshal.py",
-        "primitives": ["event_driven_missions", "parallel_lanes", "reconciliation", "receipts_gate"]
+        "primitives": [
+          "event_driven_missions",
+          "parallel_lanes",
+          "reconciliation",
+          "receipts_gate"
+        ]
       },
       {
         "id": "codeden",
@@ -35,7 +50,11 @@
         "pinned_commit": "edf40d528ddf148c6176c211ca9496f43c6d36d9",
         "license": "MIT",
         "destination": "shf/ambition_scout.py",
-        "primitives": ["autonomous_gap_discovery", "executable_missions", "lessons_capitalization"]
+        "primitives": [
+          "autonomous_gap_discovery",
+          "executable_missions",
+          "lessons_capitalization"
+        ]
       }
     ],
     "harness_modalities": [
@@ -45,7 +64,12 @@
         "pinned_commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
         "license": "MIT",
         "destination": "AMF Software Fabric (plugins/cli_anything_plugin.py)",
-        "primitives": ["cli_generation", "structured_json", "command_discovery", "artifact_sha256"]
+        "primitives": [
+          "cli_generation",
+          "structured_json",
+          "command_discovery",
+          "artifact_sha256"
+        ]
       },
       {
         "id": "agent-browser",
@@ -53,7 +77,12 @@
         "pinned_commit": "f88c40b7ed7c2344af54b804b440b11169f98906",
         "license": "Apache-2.0",
         "destination": "AMF Browser Fabric (plugins/agent_browser_plugin.py)",
-        "primitives": ["accessibility_tree", "element_refs", "snapshots", "post_action_observe"]
+        "primitives": [
+          "accessibility_tree",
+          "element_refs",
+          "snapshots",
+          "post_action_observe"
+        ]
       },
       {
         "id": "agent-desktop",
@@ -61,7 +90,12 @@
         "pinned_commit": "54855b6225aec00da4ac65e2d0362fd41cd9fcb3",
         "license": "Apache-2.0",
         "destination": "AMF Desktop Fabric (plugins/agent_desktop_plugin.py)",
-        "primitives": ["windows_uia_json", "stale_ref_detection", "ambiguous_target_detection", "native_verify"]
+        "primitives": [
+          "windows_uia_json",
+          "stale_ref_detection",
+          "ambiguous_target_detection",
+          "native_verify"
+        ]
       },
       {
         "id": "api-anything",
@@ -69,7 +103,11 @@
         "pinned_commit": "3372d36560ad409a2997d201f2b60f9314f3fdc6",
         "license": "MIT",
         "destination": "AMF API Fabric (plugins/api_anything_plugin.py)",
-        "primitives": ["private_contract_catalog", "drift_classification", "contract_repair_and_replay"]
+        "primitives": [
+          "private_contract_catalog",
+          "drift_classification",
+          "contract_repair_and_replay"
+        ]
       }
     ],
     "bridge_infrastructures": [
@@ -95,5 +133,20 @@
       "branch": "genesis/shf-001-sovereign-harness-fabric",
       "role": "Canonical Control Plane, Append-Only Ledger, NEO-R04 Router, GO Gate"
     }
-  }
+  },
+  "acquired_capabilities": [
+    {
+      "id": "amadeus.shf.workspace_drift_radar",
+      "name": "Workspace Drift Radar",
+      "repo": "Amdkn/Aspace-OS-V6-Amadeus-Neo",
+      "entrypoint": "shf/capabilities/workspace_drift_radar.py",
+      "maturity_level": "C8",
+      "is_acquired": true,
+      "status": "ACQUIRED_AUTONOMOUS",
+      "merged_sha": "96ef649389b7d2014b2f234112ed0f8709516985",
+      "invocation_receipt_sha256": "f137c91d42bfc74f6800133a5fb76a4ce0f7e179da6e4c8b79e8ff05fd9ce18b",
+      "recovery_receipt_sha256": "f137c91d42bfc74f6800133a5fb76a4ce0f7e179da6e4c8b79e8ff05fd9ce18b",
+      "antifragile_lesson_id": "AF-LESSON-SHF-NARROW-FETCH-REFSPEC"
+    }
+  ]
 }
