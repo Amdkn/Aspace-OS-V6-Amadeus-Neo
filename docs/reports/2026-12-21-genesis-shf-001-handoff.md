@@ -1,42 +1,27 @@
-# Handoff Durable — `GENESIS-SHF-001` (Sovereign Harness Fabric V6)
+# Handoff Durable — `GENESIS-SHF-001` (Final Closure Gate · Sovereign Harness Fabric V6)
 
 - **Date** : `2026-12-21`
-- **Autorité** : `A0 — Capitaine`
-- **Exécutant** : `antigravity` (`gemini-carbon`)
-- **Juge indépendant Council (`T16`)** : `deepseek-v4-flash` (`family: deepseek`, via `freellmapi:31415`) — Verdict : **`APPROVE`**
-- **Architecture** : `4 + 4 + 2 + 1` (4 Factory + 4 Harness + 2 Bridges + 1 Control Plane WorkGraph V6)
-- **Reçu consolidé SHA-256** : `ded945fc01419c7f5a9e0687a9afeb6d2105ef45aac8c2ccd2da254bcac40ea3`
-- **Événements Journal V6 (`journal/events/2026-12.jsonl`)** :
-  - `mission` : `a76bd3e835e48ccb3f2a1eb2434ac3815f74fac4c1ee2fd410fc26035655ba65`
-  - `receipt` : `4cbf2de646caa7016354a78152d92da3c4a49017e8e19856fe372e540f01664c`
-  - Intégrité : `journal intègre (3 événements)` (`verify` + `verify-append-only --base main`).
+- **Reçu terminal unique** : `docs/reports/2026-12-21-genesis-shf-001-terminal-receipt.json`
+  - **SHA-256** : `2ca91d0efa70ecc03622fbeb410c73308f1a8b2bcf00b38c8d7654b7060a0cf7`
+  - **Secret scan clean** : `true`
+- **Reçu précédent conservé intact** : `docs/reports/2026-12-21-genesis-shf-001-receipt.json` (`ded945fc...`)
+- **Compteur Terminal (`T01`–`T24`)** : **`22 PASS · 0 FAIL · 1 BLOCKED (T03 ChatGPT) · 1 PARTIAL (T24-CORE PASS / T24-ELEPHANT-WEB 2/3)`**
 
-## Branches isolées (aucun merge `main`, aucune PR, aucune activation prod)
-1. `Amdkn/Aspace-OS-V6-Amadeus-Neo` -> `genesis/shf-001-sovereign-harness-fabric` (worktree `C:\Users\amado\.aspace\worktrees\genesis-shf-001\v6-shf`)
-2. `Amdkn/Aspace_OS_V3` -> `genesis/shf-001-polymorphic-amf` (worktree `C:\Users\amado\.aspace\worktrees\genesis-shf-001\amf-v3-shf`)
-3. `Amdkn/Codex-ChatGPT-Web` -> `genesis/shf-001-model-session-broker` (worktree `C:\Users\amado\.aspace\worktrees\genesis-shf-001\ccw-shf`)
+## 4 Couches de Gouvernance (distinction explicite)
+1. **Branches de développement** : `genesis/shf-001-sovereign-harness-fabric` (V6), `genesis/shf-001-polymorphic-amf` (AMF V3), `genesis/shf-001-model-session-broker` (CCW).
+2. **Déploiement expérimental sur `Amd-PC`** : 4 plugins Harness + `capability_router.py` + `service_worker.js` synchronisés et parité SHA-256 `10/10 MATCH`.
+3. **Runtime AMF actif** : `ONLINE` (Generation `3`, superviseur PID `13764`, 20 onglets Chrome Elephant avec `windowId: 537114412`, catalogue `~/.aspace/api-catalog/contracts.sqlite3` peuplé et persisté après redémarrage : `4` versions / `2` contrats actifs).
+4. **Production V6 officiellement autorisée** : **`NOT_ACTIVATED`** (aucun merge `main`, aucune PR ouverte, aucune activation Supabase/Vercel prod).
 
-## Statut des 24 Tests (`T01`–`T24`)
-- **PASS : 21** (`14 LIVE`, `7 FAULT_INJECTION`)
-- **FAIL : 0**
-- **BLOCKED : 3** (`T03` ChatGPT live, `T04` Gemini live, `T05` Claude live)
-
-### Cause unique des 3 `BLOCKED` et action de reprise en 1 clic
-Le nouveau `service_worker.js` (supportant `browser.tabs.open` et `browser.dom.observe` sans toucher aux conversations actives d'A0) a déjà été copié dans `C:\Users\amado\AppData\Local\Aspace\Extension\service_worker.js`. Le shell Antigravity étant isolé du bureau principal (`EnumWindows` sur Chrome vide), un seul clic humain **Reload** sur l'extension *A'Space Machine Fabric M1* (`occamkcdejbkfmobilobgcloapndicjk`) dans `chrome://extensions` suffit à charger le nouveau service worker pour exécuter immédiatement `T03`, `T04`, `T05` sur des onglets dédiés de test.
-
-## Procédure de Rollback Testée (`T22`)
-```powershell
-# Vérification sans effet (staging + SHA-256)
-pwsh -NoProfile -File shf/rollback_shf.ps1 -Mode Verify
-
-# Restauration effective si nécessaire
-pwsh -NoProfile -File shf/rollback_shf.ps1 -Mode RestoreLive
-```
-Backups originaux pré-SHF (`207c788`) conservés dans `C:\Users\amado\.aspace\shf-backups\`.
-
-## Point de reprise & Gouvernance
-- Tous les fichiers `registry/shf_foundations_v6.json`, `docs/adr/0034-sovereign-harness-fabric-v6.md`, `shf/*.py`, et `docs/reports/2026-12-21-genesis-shf-001-receipt.json` respectent la porte GO (`G1–G6`).
-- **GO requis d'A0 (groupé)** :
-  1. Cliquer **Reload** sur *A'Space Machine Fabric M1* dans `chrome://extensions` pour débloquer `T03`/`T04`/`T05` live.
-  2. Autoriser l'ouverture des PR / fusion sur `main` des 3 branches `genesis/shf-001-*`.
-  3. Ratifier `ADR 0034` si conforme à votre vision V6.
+## Preuves Clés Clôturées à la Final Closure Gate
+- **T04 Gemini LIVE (`PASS`)** : 2 tours confirmés sur onglet dédié `537114727` (`https://gemini.google.com/app/242f75bb63f5f99a`), token `SHF_V6_GEMINI_OK_QE8QV84`, persistance vérifiée.
+- **T05 Claude LIVE (`PASS`)** : 2 tours confirmés sur onglet dédié `537114730` (`https://claude.ai/chat/a06d0b3e-c4b4-3a82-a12c-23d74858fc3d`), token `SHF_V6_CLAUDE_OK_QE8QV49`, persistance vérifiée.
+- **T03 ChatGPT LIVE (`BLOCKED`)** : onglet dédié `537114724` ouvert sur `https://chatgpt.com/`, mais `composer=False` (`body_len=589566`, `captcha=False`, aucun contournement tenté). Les 20 conversations actives d'A0 sont restées intactes.
+- **T12 Blender 5.2 LTS natif (`PASS`)** : scène générée par `cli_anything.blender` et rendue réellement par `blender.exe --background` -> PNG valide `256x256` (`60 443` octets), SHA-256 `2c4e62a9d55cbca27b4905a201d3e7287d812c8ef4eaa138229f08c88634edbd`.
+- **T13 Catalogue souverain actif (`PASS`)** : `aspace-amf-m0-health` + `aspace-shf-catalog-service` (dérive `404` -> réparation `v1 -> v2` `name->title`) persistés dans `~/.aspace/api-catalog/contracts.sqlite3` et réutilisés après redémarrage réel du Gateway (Gen 3).
+- **Multi-processus & 5 contre-épreuves (`PASS`)** : `test_multiprocess_fencing_and_chaos.py` 4/4 OK (crash brutal `os._exit(70)`, `PRAGMA integrity_check=ok`, 6 processus concurrents `fence_seq` uniques, blocage post-restart de toute double soumission sur transport alternatif, fraîcheur santé `max_health_age_ms=5000`, 5 contre-épreuves `mandate_rev`/`spec_rev`/`prov_sha256`/`artifact_hash`/`same_provider`).
+- **T22 Restauration fonctionnelle isolée (`PASS`)** : `rollback_shf.ps1 -Mode IsolatedFunctionalRestore` lance réellement la pile pré-SHF restaurée (`m0`, `session`, `gateway` MCP sur ports isolés `60134..60136`, `ok=true`, `live_runtime_untouched=true`).
+- **Hygiène Git `gateway_usage.db` (`PASS`)** : blob audité (`5` lignes test, `0` secret, `0` email), désuivi (`git rm --cached`), `*.db/*.sqlite*` ajoutés au `.gitignore`, `test_gateway.py` utilise `tempfile` (`exists=False` après run).
+- **Audit Versions/Commits/Parité (`PASS`)** : `all_harness_commits_match=true` (4/4), `all_live_files_match=true` (10/10).
+- **T16 Council** : revue indépendante `deepseek-v4-flash` (`freellmapi:31415`) `APPROVE` vérifiée. `~/.codex/config.toml` corrigé (`gpt-6.2-astra` -> `gpt-6-astra`, backup `.orig`).
+- **T24 Golden Mission 001** : explicitement qualifiée **`T24-CORE = PASS`** et **`T24-ELEPHANT-WEB = 2/3 LIVE PASS`** (Gemini + Claude OK, ChatGPT `BLOCKED`).

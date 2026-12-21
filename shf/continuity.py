@@ -23,6 +23,86 @@ class EffectUnknownBlockedError(RuntimeError):
     """Raised when code tries to resubmit an operation still in EFFECT_UNKNOWN."""
 
 
+class MandateSpecMismatchError(RuntimeError):
+    """Raised when a receipt or checkpoint mandate_rev / spec_rev does not match expected governance."""
+
+
+class ProvenanceVerificationError(RuntimeError):
+    """Raised when any authenticity or provenance counter-proof fails."""
+
+
+DEFAULT_MANDATE_REV = "GENESIS-SHF-001-v1"
+DEFAULT_SPEC_REV = "ADR-0034-v1"
+
+
+def infer_provider_family(actor_id: str) -> str:
+    low = (actor_id or "").lower()
+    if any(x in low for x in ("gemini", "google", "antigravity")):
+        return "google-gemini"
+    if any(x in low for x in ("openai", "codex", "gpt")):
+        return "openai"
+    if any(x in low for x in ("claude", "anthropic")):
+        return "anthropic"
+    if "deepseek" in low:
+        return "deepseek"
+    if "qwen" in low:
+        return "alibaba-qwen"
+    if "system-one" in low:
+        return "system-one-deterministic"
+    return low.split(":", 1)[0] or "unknown"
+
+
+def verify_receipt_authenticity(
+    bundle: Dict[str, Any],
+    expected_mandate_rev: str = DEFAULT_MANDATE_REV,
+    expected_spec_rev: str = DEFAULT_SPEC_REV,
+    artifact_paths: Optional[Dict[str, str]] = None,
+) -> Dict[str, Any]:
+    """Runs the 5 Council counter-proofs on a persisted receipt bundle."""
+    receipt = bundle.get("receipt") or {}
+    prov = bundle.get("prov") or {}
+    # 1. mandate_rev match
+    if receipt.get("mandate_rev") != expected_mandate_rev:
+        raise MandateSpecMismatchError(
+            f"MANDATE_REV_MISMATCH:got={receipt.get('mandate_rev')},expected={expected_mandate_rev}"
+        )
+    # 2. spec_rev match
+    if receipt.get("spec_rev") != expected_spec_rev:
+        raise MandateSpecMismatchError(
+            f"SPEC_REV_MISMATCH:got={receipt.get('spec_rev')},expected={expected_spec_rev}"
+        )
+    # 3. provenance digest integrity
+    prov_body = {k: v for k, v in prov.items() if k != "prov_sha256"}
+    computed_prov = sha256_hex(prov_body)
+    if not prov.get("prov_sha256") or prov["prov_sha256"] != computed_prov:
+        raise ProvenanceVerificationError(
+            f"PROVENANCE_TAMPERED:got={prov.get('prov_sha256')},computed={computed_prov}"
+        )
+    # 4. receipt payload artifact hash match (when provided)
+    if artifact_paths:
+        expected_hashes = (receipt.get("payload") or {}).get("artifact_hashes") or {}
+        for label, fpath in artifact_paths.items():
+            actual = hashlib.sha256(Path(fpath).read_bytes()).hexdigest()
+            exp = expected_hashes.get(label)
+            if not exp or actual != exp:
+                raise ProvenanceVerificationError(f"ARTIFACT_HASH_MISMATCH:{label}")
+    # 5. independent verifier provider check
+    prod = str(receipt.get("produced_by") or "")
+    ver = str(receipt.get("verified_by") or "")
+    if ver and infer_provider_family(prod) == infer_provider_family(ver):
+        raise ProvenanceVerificationError(
+            f"SAME_PROVIDER_VERIFIER_REJECTED:prod={prod},ver={ver}"
+        )
+    return {
+        "ok": True,
+        "mandate_rev": expected_mandate_rev,
+        "spec_rev": expected_spec_rev,
+        "prov_sha256": computed_prov,
+        "producer_family": infer_provider_family(prod),
+        "verifier_family": infer_provider_family(ver) if ver else None,
+    }
+
+
 def canonical_json(obj: Any) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
@@ -105,6 +185,7 @@ class ContinuityStore:
         c.row_factory = sqlite3.Row
         c.execute("pragma journal_mode=WAL")
         c.execute("pragma synchronous=FULL")
+        c.execute("pragma busy_timeout=10000")
         return c
 
     def _init_db(self) -> None:
@@ -318,6 +399,8 @@ class ContinuityStore:
         input_hashes: List[str] | None = None,
         verified_by: Optional[str] = None,
         derived_from: Optional[str] = None,
+        mandate_rev: str = DEFAULT_MANDATE_REV,
+        spec_rev: str = DEFAULT_SPEC_REV,
     ) -> Dict[str, Any]:
         receipt = {
             "schema": "aspace.shf.receipt.v1",
@@ -326,6 +409,8 @@ class ContinuityStore:
             "operation_id": operation_id,
             "produced_by": produced_by,
             "verified_by": verified_by,
+            "mandate_rev": mandate_rev,
+            "spec_rev": spec_rev,
             "payload": payload,
             "created_at": now_iso(),
         }
