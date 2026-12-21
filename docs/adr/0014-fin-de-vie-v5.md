@@ -27,3 +27,6 @@ Une génération remplacée est gelée, dans cet ordre.
 - V5 cesse de consommer et de diverger, et ce qu'il a prouvé n'est pas perdu.
 - L'inventaire alimente directement l'ADR 0012 (portage du dispatch et des reçus) et la mission V6-W07 (jeu WP01).
 - La structure Areas OS (LD01, B1, B2 × 8) reçoit, avec la projection Rock B1, un premier candidat de mission dans V6.
+
+## Amendement proposé — fidélité au mandat
+Inventorier les dépendances et services utiles avant de suspendre ceux qui les portent. Geler les écritures obsolètes sans interrompre les capacités encore nécessaires. Le passeport STAP autorise la réutilisation directe d'un actif compatible, avec provenance, licence, tests et preuve de non-régression ; réécrire uniquement si un écart le justifie. Aucun archivage définitif sans autorisation.
