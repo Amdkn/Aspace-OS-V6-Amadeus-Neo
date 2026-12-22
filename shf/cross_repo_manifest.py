@@ -37,6 +37,9 @@ CONTRACTS = [
     "ontology/schema.json",
     "shf/capacity_continuity.py",
     "shf/capabilities/workspace_drift_radar.py",
+    "shf/quota_continuity.py",
+    "shf/continuity.py",
+    "governance/adr_ratification_check.py",
 ]
 
 

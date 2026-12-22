@@ -2,8 +2,9 @@
   "schema": "aspace.shf.cross-repo-manifest.v1",
   "mandate": "GENESIS-SHF-001",
   "issues": {
-    "genesis": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/issues/84",
-    "gm_cap_001": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/issues/86"
+    "mission": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/issues/84",
+    "quota_continuity": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/issues/89",
+    "ccw_security": "https://github.com/Amdkn/codex-chatgpt-web/issues/3"
   },
   "repos": {
     "v6": {
@@ -14,10 +15,10 @@
       "integration_target": "release/genesis-shf-001",
       "principal_target": "main",
       "principal_merge": "NOT_ACTIVATED_REQUIRES_GO_S0",
-      "merged_sha": "96ef649389b7d2014b2f234112ed0f8709516985",
-      "tree_sha": "f5d197c50c26308bce11ede07c51e9b5762eb611",
+      "merged_sha": "01b7cdc52b297e931b4ee5af9a062065ca60a20b",
+      "tree_sha": "0b3ec97d736d37ce2be4e7f24b60f61598c96a0c",
       "source_branch": "genesis/shf-001-sovereign-harness-fabric",
-      "pr": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/pull/85",
+      "pr": "https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo/pull/90",
       "worktree": ".aspace/worktrees/genesis-shf-001/v6-release"
     },
     "amf_v3": {
@@ -28,22 +29,22 @@
       "integration_target": "release/genesis-shf-001",
       "principal_target": "main",
       "principal_merge": "NOT_ACTIVATED_REQUIRES_GO_S0",
-      "merged_sha": "1bc3a070796e242d7b8efdd34b52b2a652a086ba",
-      "tree_sha": "8e41ffe44a46f023b2fdb2a87abcae18d0d460ef",
+      "merged_sha": "440b2665784e20d0d565a534b4bbdaae1f3371ab",
+      "tree_sha": "6e4ad1822043bfb0d16f0e9cd9113417367a07d3",
       "source_branch": "genesis/shf-001-polymorphic-amf",
-      "pr": "https://github.com/Amdkn/Aspace_OS_V3/pull/595",
+      "pr": "https://github.com/Amdkn/Aspace_OS_V3/pull/598",
       "worktree": ".aspace/worktrees/genesis-shf-001/amf-release"
     },
     "ccw": {
-      "source_head": "cad7b2b6b4af92f592e7f70cdcc77d211cb931a1",
-      "source_integrated": false,
-      "integration_status": "PENDING_A0_GO (PR ouverte, vérifiée dans la composition)",
+      "source_head": "c410be301b53820cd7577a7cf2deac7ee3b7371e",
+      "source_integrated": true,
+      "integration_status": "MERGED",
       "repo": "Amdkn/codex-chatgpt-web",
       "integration_target": "release/genesis-shf-001",
       "principal_target": "aspace-v5-native",
       "principal_merge": "NOT_ACTIVATED_REQUIRES_GO_S0",
-      "merged_sha": "48f014e46b3714f6d6d22721ae6f241252dc964b",
-      "tree_sha": "70287db267741e2858d00590c3bcb069e8538103",
+      "merged_sha": "2e179ab83f40211befe57e73c9de6513a10e1b31",
+      "tree_sha": "1eee3170e1775177868c0768ed9c7f7d014df80e",
       "source_branch": "genesis/shf-001-model-session-broker",
       "pr": "https://github.com/Amdkn/codex-chatgpt-web/pull/2",
       "worktree": ".aspace/worktrees/genesis-shf-001/ccw-release"
@@ -141,19 +142,22 @@
   ],
   "contracts_sha256": {
     "docs/adr/0034-sovereign-harness-fabric-v6.md": "fa59713b6c495fa058b39daae27fff8a17ec147393edca52e59d65afdac7e355",
-    "docs/adr/0035-source-control-capacity-continuity-engine.md": "db9de5c2eba83cd8aeb800be5b1a4e5aca1882d09d4f5a1e21c3b8ded9826d29",
+    "docs/adr/0035-source-control-capacity-continuity-engine.md": "7af318e26d37b7afdf43d3ce6482e189d5fbe89164372c8c2874767c9e4bcc5a",
     "governance/go_rules.json": "a6d43b800ba3fc96197deec268ef3c83b694b54e6d91c7c5aa9131857c2bcd83",
     "journal/ledger.py": "0ce72a90e71aa61fa154952a77ff4cc339b017c3a6decacefa7de19789c73114",
     "ontology/schema.json": "ba58441ed2130bd40055bf2caba56a8e6090a98cff318f472a6432f02275c377",
-    "shf/capacity_continuity.py": "5a057297fdc0a29464f6e724e07fb849236677cd3acf0d1d162ac4213d71aa0b",
-    "shf/capabilities/workspace_drift_radar.py": "6cdf1db31489ad897d02f97e4ed221cf060ef1550249e08cf7853561cc3a9630"
+    "shf/capacity_continuity.py": "d2c26d8790e46c01f1dfe1c96e273a60715371baf2514ad0f9da0ffe7cab6ff0",
+    "shf/capabilities/workspace_drift_radar.py": "6cdf1db31489ad897d02f97e4ed221cf060ef1550249e08cf7853561cc3a9630",
+    "shf/quota_continuity.py": "dd3517902530eb04ba9aa1ccb4c6a189ae4a4097ff624f9bf74979e9a1d2bed1",
+    "shf/continuity.py": "e900b8ddda71ff9fe5d70b9fb892f322568fe8251b77588af3ba9952eb6baab2",
+    "governance/adr_ratification_check.py": "9d84858e5e3b9e63a280f77be03d1cfe4a365d5592af340abd5b5bbba3eab5c9"
   },
   "maturity_matrix": [
     {
       "id": "amadeus.shf.workspace_drift_radar",
-      "maturity_level": "C8",
+      "maturity_level": "C7",
       "is_acquired": true,
-      "status": "ACQUIRED_AUTONOMOUS",
+      "status": "ACQUIRED_RECOVERABLE",
       "merged_sha": "96ef649389b7d2014b2f234112ed0f8709516985"
     }
   ],
@@ -164,9 +168,9 @@
     "production": "NOT_ACTIVATED (GO S0 A0 requis : release -> main / aspace-v5-native, ratification ADR 0034 & 0035)"
   },
   "rebuild": [
-    "git clone https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo && git -C <clone> checkout 96ef649389b7d2014b2f234112ed0f8709516985",
-    "git clone https://github.com/Amdkn/Aspace_OS_V3 && git -C <clone> checkout 1bc3a070796e242d7b8efdd34b52b2a652a086ba",
-    "git clone https://github.com/Amdkn/codex-chatgpt-web && git -C <clone> checkout 48f014e46b3714f6d6d22721ae6f241252dc964b"
+    "git clone https://github.com/Amdkn/Aspace-OS-V6-Amadeus-Neo && git -C <clone> checkout 01b7cdc52b297e931b4ee5af9a062065ca60a20b",
+    "git clone https://github.com/Amdkn/Aspace_OS_V3 && git -C <clone> checkout 440b2665784e20d0d565a534b4bbdaae1f3371ab",
+    "git clone https://github.com/Amdkn/codex-chatgpt-web && git -C <clone> checkout 2e179ab83f40211befe57e73c9de6513a10e1b31"
   ],
-  "composition_sha256": "02b966595d51741b394dbf01178b359ace9c9b43525db28483580370bd0e5111"
+  "composition_sha256": "ff98eb486715bd28ff685fa388917037c9a81e61b1f2e4953dbd4eaf6ecac6b8"
 }
