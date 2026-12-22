@@ -204,6 +204,29 @@ class QuotaAwareContinuityCounterProofs(unittest.TestCase):
         cs = self.eng.get_changeset("cs-qa")
         self.assertEqual(cs["save_state"], "REMOTE_VERIFIED")
 
+    def test_qa11_dedupe_is_per_run_not_per_mission(self):
+        # Regression found by the golden run: a second run of the same mission had its steps
+        # rejected as duplicates of the first run.
+        st = self.eng.continuity
+        f1 = st.acquire_lease("run:1", "gemini-antigravity", "QA", ttl_s=300)
+        f2 = st.acquire_lease("run:2", "gemini-antigravity", "QA", ttl_s=300)
+        self.assertTrue(self.qc.submit_result("QA", "run:1", "G3", "gemini-antigravity", f1, {"v": 1})["accepted"])
+        self.assertTrue(self.qc.submit_result("QA", "run:2", "G3", "gemini-antigravity", f2, {"v": 1})["accepted"])
+        self.assertFalse(self.qc.submit_result("QA", "run:2", "G3", "gemini-antigravity", f2, {"v": 1})["accepted"])
+        self.assertEqual(self.qc.reconcile("QA", "run:2", [])["unique_steps"], 1)
+        # Quota exhaustion sent as HTTP 429 is classified as the longer outage.
+        self.assertEqual(classify_provider_signal({"status": 429, "message": "weekly quota exhausted"}), "QUOTA_EXHAUSTED")
+
+    def test_qa12_resume_uses_the_sealed_handoff_checkpoint(self):
+        # Regression found by the golden run: resume picked a later checkpoint written by another run.
+        h = self._handoff(self._lease())
+        st = self.eng.continuity
+        other = st.acquire_lease("run:other", "gpt-codex", "QA", ttl_s=300)
+        st.save_checkpoint("run:other", "QA", 9, "other-step", "DONE", {"other": True}, "gpt-codex", other)
+        ctx = self.qc.resume_for("QA", RES, h["to_agent"], h["to_fence"])
+        self.assertEqual(ctx["work_in_progress"], {"draft": "half done", "files": ["a.txt"]})
+        self.assertEqual(ctx["resume_from_step_id"], "step-2")
+
     def test_qa10_c8_requires_verified_autonomous_maintenance(self):
         script = self.tmp / "cap.py"
         script.write_text("print('ok')\n", encoding="utf-8")

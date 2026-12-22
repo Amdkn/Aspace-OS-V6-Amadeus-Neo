@@ -1,21 +1,21 @@
-"""Quota-aware Continuity â€” primitive du Source Control & Capacity Continuity Engine.
+"""Quota-aware Continuity — primitive du Source Control & Capacity Continuity Engine.
 
-Ce n'est pas un sixiÃ¨me moteur : c'est une extension du moteur de continuitÃ©
-(ContinuityStore + SourceControlCapacityEngine) et du courtier multimodÃ¨le.
+Ce n'est pas un sixième moteur : c'est une extension du moteur de continuité
+(ContinuityStore + SourceControlCapacityEngine) et du courtier multimodèle.
 
-Quand un fournisseur de modÃ¨le devient indisponible (quota Ã©puisÃ©, limite de dÃ©bit,
+Quand un fournisseur de modèle devient indisponible (quota épuisé, limite de débit,
 surcharge, panne), la primitive :
-  1. dÃ©tecte l'indisponibilitÃ© Ã  partir du signal d'erreur et la persiste ;
-  2. sauvegarde le travail en cours dans un checkpoint fencÃ© ;
-  3. libÃ¨re proprement le bail de mission (fence conservÃ© : l'ancien agent reste exclu) ;
-  4. confie la suite Ã  un autre agent disponible et autorisÃ© (jamais un agent non autorisÃ©,
-     jamais un fournisseur Ã©puisÃ©) ; sans candidat, la mission est PARQUÃ‰E durablement ;
+  1. détecte l'indisponibilité à partir du signal d'erreur et la persiste ;
+  2. sauvegarde le travail en cours dans un checkpoint fencé ;
+  3. libère proprement le bail de mission (fence conservé : l'ancien agent reste exclu) ;
+  4. confie la suite à un autre agent disponible et autorisé (jamais un agent non autorisé,
+     jamais un fournisseur épuisé) ; sans candidat, la mission est PARQUÉE durablement ;
   5. reprend depuis les changesets et checkpoints ;
-  6. rÃ©concilie les rÃ©sultats sans doublon (un rÃ©sultat par Ã©tape, fence valide).
+  6. réconcilie les résultats sans doublon (un résultat par étape, fence valide).
 
-Aucune dÃ©pense : la primitive n'active jamais de dÃ©passement payant ("overages") ;
-un fournisseur Ã©puisÃ© n'est rÃ©utilisÃ© qu'aprÃ¨s sa fenÃªtre de remise Ã  zÃ©ro.
-BibliothÃ¨que standard uniquement.
+Aucune dépense : la primitive n'active jamais de dépassement payant ("overages") ;
+un fournisseur épuisé n'est réutilisé qu'après sa fenêtre de remise à zéro.
+Bibliothèque standard uniquement.
 """
 
 from __future__ import annotations
@@ -28,8 +28,9 @@ from typing import Any, Dict, Iterable, List, Optional
 from .continuity import FencingTokenRejectedError, now_iso, sha256_hex
 
 UNAVAILABLE_PATTERNS = [
-    (re.compile(r"\b429\b|too many requests|rate.?limit", re.I), "RATE_LIMITED"),
+    # Quota first: providers often send quota exhaustion as HTTP 429, and the longer outage wins.
     (re.compile(r"quota|exhausted|insufficient.?credit|usage limit|weekly limit|resource_exhausted", re.I), "QUOTA_EXHAUSTED"),
+    (re.compile(r"\b429\b|too many requests|rate.?limit", re.I), "RATE_LIMITED"),
     (re.compile(r"\b529\b|overloaded", re.I), "OVERLOADED"),
     (re.compile(r"\b503\b|service unavailable|\b502\b|bad gateway|connection refused|timed? ?out", re.I), "DOWN"),
 ]
@@ -98,18 +99,19 @@ class QuotaAwareContinuity:
               created_at text not null,
               unique(mission_id, resource_id, from_fence)
             );
-            create table if not exists qc_results(
+            create table if not exists qc_step_results(
               mission_id text not null,
+              resource_id text not null,
               step_id text not null,
               agent_id text not null,
               fence_seq integer not null,
               output_sha256 text not null,
               created_at text not null,
-              primary key(mission_id, step_id)
+              primary key(mission_id, resource_id, step_id)
             );
             """)
 
-    # 1. DÃ©tection
+    # 1. Détection
     def detect_unavailability(self, provider: str, signal: str | Dict[str, Any], reset_at: Optional[str] = None) -> Optional[str]:
         state = classify_provider_signal(signal)
         if state is None:
@@ -137,7 +139,7 @@ class QuotaAwareContinuity:
             return AVAILABLE
         return r["state"]
 
-    # 2 + 3. Checkpoint puis libÃ©ration du bail
+    # 2 + 3. Checkpoint puis libération du bail
     def checkpoint_and_release(
         self,
         mission_id: str,
@@ -250,9 +252,19 @@ class QuotaAwareContinuity:
         self.store.validate_fence(resource_id, agent_id, fence_seq)
         checkpoints = self.store.load_checkpoints(mission_id)
         ctx = self.engine.resume_mission(mission_id)
-        last = checkpoints[-1] if checkpoints else None
         with self._con() as c:
-            done = [r["step_id"] for r in c.execute("select step_id from qc_results where mission_id=? order by created_at asc", (mission_id,)).fetchall()]
+            h = c.execute(
+                "select checkpoint_sha256 from qc_handoffs where mission_id=? and resource_id=? order by from_fence desc limit 1",
+                (mission_id, resource_id)).fetchone()
+        # Resume from the exact checkpoint this resource's handoff sealed, not from whatever
+        # checkpoint another run of the same mission wrote last.
+        last = next((cp for cp in reversed(checkpoints) if h and cp["sha256"] == h["checkpoint_sha256"]), None)
+        if last is None and checkpoints and not h:
+            last = checkpoints[-1]
+        with self._con() as c:
+            done = [r["step_id"] for r in c.execute(
+                "select step_id from qc_step_results where mission_id=? and resource_id=? order by created_at asc",
+                (mission_id, resource_id)).fetchall()]
         return {
             "schema": "aspace.shf.quota-resume.v1",
             "mission_id": mission_id,
@@ -266,7 +278,7 @@ class QuotaAwareContinuity:
             "pending_outbox": len(ctx["pending_outbox"]),
         }
 
-    # 6. RÃ©conciliation sans doublon
+    # 6. Réconciliation sans doublon
     def submit_result(self, mission_id: str, resource_id: str, step_id: str, agent_id: str, fence_seq: int, output: Dict[str, Any]) -> Dict[str, Any]:
         try:
             self.store.validate_fence(resource_id, agent_id, fence_seq)
@@ -274,10 +286,13 @@ class QuotaAwareContinuity:
             return {"accepted": False, "reason": f"STALE_OR_FOREIGN_AGENT:{exc}"}
         digest = sha256_hex(output)
         with self._con() as c:
-            existing = c.execute("select * from qc_results where mission_id=? and step_id=?", (mission_id, step_id)).fetchone()
+            existing = c.execute(
+                "select * from qc_step_results where mission_id=? and resource_id=? and step_id=?",
+                (mission_id, resource_id, step_id)).fetchone()
             if existing:
                 return {"accepted": False, "reason": "DUPLICATE_STEP_RESULT", "kept_output_sha256": existing["output_sha256"], "kept_agent": existing["agent_id"]}
-            c.execute("insert into qc_results values(?,?,?,?,?,?)", (mission_id, step_id, agent_id, int(fence_seq), digest, now_iso()))
+            c.execute("insert into qc_step_results values(?,?,?,?,?,?,?)",
+                      (mission_id, resource_id, step_id, agent_id, int(fence_seq), digest, now_iso()))
             c.commit()
         return {"accepted": True, "output_sha256": digest}
 
@@ -287,6 +302,8 @@ class QuotaAwareContinuity:
             res = self.submit_result(mission_id, resource_id, r["step_id"], r["agent_id"], int(r["fence_seq"]), r["output"])
             (accepted if res["accepted"] else rejected).append({"step_id": r["step_id"], "agent_id": r["agent_id"], **res})
         with self._con() as c:
-            rows = c.execute("select step_id, output_sha256 from qc_results where mission_id=? order by step_id asc", (mission_id,)).fetchall()
+            rows = c.execute(
+                "select step_id, output_sha256 from qc_step_results where mission_id=? and resource_id=? order by step_id asc",
+                (mission_id, resource_id)).fetchall()
         ledger = [dict(x) for x in rows]
         return {"accepted": accepted, "rejected": rejected, "unique_steps": len(ledger), "ledger_sha256": sha256_hex(ledger)}
