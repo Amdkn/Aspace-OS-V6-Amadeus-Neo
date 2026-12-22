@@ -16,8 +16,11 @@ import time
 import unittest
 from pathlib import Path
 
-V6_ROOT = Path(r"C:\Users\amado\.aspace\worktrees\genesis-shf-001\v6-shf")
-AMF_GW = Path(r"C:\Users\amado\.aspace\worktrees\genesis-shf-001\amf-v3-shf\10_Tech_OS\machine_fabric\gateway")
+# Portable roots (the independent reconstruction runs this suite on Linux from clean clones):
+# V6 is this checkout; AMF comes from SHF_AMF_RELEASE (an Aspace_OS_V3 checkout) when set.
+V6_ROOT = Path(__file__).resolve().parents[2]
+_AMF_REPO = os.environ.get("SHF_AMF_RELEASE") or str(Path.home() / ".aspace" / "worktrees" / "genesis-shf-001" / "amf-v3-shf")
+AMF_GW = Path(_AMF_REPO) / "10_Tech_OS" / "machine_fabric" / "gateway"
 sys.path.insert(0, str(V6_ROOT))
 sys.path.insert(0, str(AMF_GW))
 
