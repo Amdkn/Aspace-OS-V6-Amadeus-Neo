@@ -45,21 +45,32 @@ class AmfGatewayClient:
         with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
             self.session_id = r.headers.get("Mcp-Session-Id") or self.session_id
             raw = r.read().decode("utf-8", "replace")
-        if notify or not raw.strip():
+        if notify:
             return None
+        if not raw.strip():
+            raise RuntimeError(f"MCP_EMPTY_REPLY:{method}")
         if raw.lstrip().startswith("{"):
-            return json.loads(raw)
-        last = None
-        for line in raw.splitlines():
-            if line.startswith("data:"):
-                last = json.loads(line[5:].strip())
-        return last
+            messages = [json.loads(raw)]
+        else:
+            messages = [json.loads(line[5:].strip()) for line in raw.splitlines() if line.startswith("data:") and line[5:].strip()]
+        # Only the reply carrying this request's JSON-RPC id answers it: another id is
+        # never taken as this request's result (fail closed).
+        mine = [m for m in messages if isinstance(m, dict) and m.get("id") == body["id"]]
+        if not mine:
+            ids = [m.get("id") for m in messages if isinstance(m, dict)]
+            raise RuntimeError(f"MCP_RPC_ID_MISMATCH:expected={body['id']}:got={ids}")
+        return mine[-1]
 
     def call(self, tool: str, arguments: Dict[str, Any]) -> Any:
         res = self._rpc("tools/call", {"name": tool, "arguments": arguments}) or {}
         if res.get("error"):
             raise RuntimeError(f"MCP_ERROR:{res['error']}")
         r = res.get("result") or {}
+        if r.get("isError"):
+            detail = ""
+            if r.get("content"):
+                detail = str(r["content"][0].get("text", ""))[:200]
+            raise RuntimeError(f"MCP_TOOL_ERROR:{tool}:{detail}")
         val = (r.get("structuredContent") or {}).get("result")
         if val is None and r.get("content"):
             val = r["content"][0].get("text")
@@ -69,7 +80,11 @@ class AmfGatewayClient:
             return val
 
     def execute(self, capability: str, action: str, operation_id: str, payload: Dict[str, Any], risk_class: str, scope: str = "default") -> Dict[str, Any]:
-        return self.call("amf_execute", {
+        out = self.call("amf_execute", {
             "capability": capability, "action": action, "operation_id": operation_id,
             "payload": payload, "risk_class": risk_class, "scope": scope,
         })
+        # A receipt for another operation is never this operation's success.
+        if isinstance(out, dict) and "operation_id" in out and out["operation_id"] != operation_id:
+            raise RuntimeError(f"AMF_OPERATION_ID_MISMATCH:expected={operation_id}:got={out['operation_id']}")
+        return out
