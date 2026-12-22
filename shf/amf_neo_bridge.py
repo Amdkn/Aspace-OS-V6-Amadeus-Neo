@@ -57,6 +57,23 @@ def probe_amf_health_snapshot(
     }
 
 
+# Tolerated clock skew between the AMF host and this process for a "future" snapshot.
+MAX_HEALTH_CLOCK_SKEW_MS = 1000
+
+
+def _health_age(snapshot: Dict[str, Any], cur_ms: int, max_health_age_ms: int) -> tuple:
+    """Return (age_ms, reason). reason is None only for a timestamped, present, fresh snapshot."""
+    captured = snapshot.get("captured_at_ms") if isinstance(snapshot, dict) else None
+    if isinstance(captured, bool) or not isinstance(captured, (int, float)):
+        return None, "MISSING_HEALTH_TIMESTAMP"
+    age_ms = cur_ms - int(captured)
+    if age_ms < -MAX_HEALTH_CLOCK_SKEW_MS:
+        return age_ms, "FUTURE_HEALTH_TIMESTAMP"
+    if age_ms > max_health_age_ms:
+        return age_ms, "STALE_HEALTH_SNAPSHOT"
+    return age_ms, None
+
+
 def enrich_routing_constraints(
     mission_lane: str,
     health_snapshot: Dict[str, Any],
@@ -64,37 +81,32 @@ def enrich_routing_constraints(
     now_ms: Optional[int] = None,
     refresh_fn: Optional[Callable[[], Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    """Determines lane eligibility while rejecting stale health snapshots."""
+    """Determines lane eligibility, fail-closed on stale, future or untimestamped health."""
     cur_ms = int(now_ms if now_ms is not None else time.time() * 1000)
-    captured = health_snapshot.get("captured_at_ms")
     stale_rejected = False
     active_snap = health_snapshot
-    if captured is not None:
-        age_ms = cur_ms - int(captured)
-        if age_ms > max_health_age_ms:
-            stale_rejected = True
-            if refresh_fn is None:
-                return {
-                    "lane": mission_lane,
-                    "can_execute": False,
-                    "reason": "STALE_HEALTH_SNAPSHOT",
-                    "stale_rejected": True,
-                    "age_ms": age_ms,
-                    "max_health_age_ms": max_health_age_ms,
-                }
-            active_snap = refresh_fn()
-            captured2 = active_snap.get("captured_at_ms", cur_ms)
-            age_ms = cur_ms - int(captured2)
-            if age_ms > max_health_age_ms:
-                return {
-                    "lane": mission_lane,
-                    "can_execute": False,
-                    "reason": "STALE_HEALTH_SNAPSHOT_AFTER_REFRESH",
-                    "stale_rejected": True,
-                    "age_ms": age_ms,
-                }
-    else:
-        age_ms = None
+    age_ms, reason = _health_age(health_snapshot, cur_ms, max_health_age_ms)
+    if reason is not None:
+        stale_rejected = True
+        if reason != "STALE_HEALTH_SNAPSHOT" or refresh_fn is None:
+            return {
+                "lane": mission_lane,
+                "can_execute": False,
+                "reason": reason,
+                "stale_rejected": True,
+                "age_ms": age_ms,
+                "max_health_age_ms": max_health_age_ms,
+            }
+        active_snap = refresh_fn()
+        age_ms, reason2 = _health_age(active_snap, cur_ms, max_health_age_ms)
+        if reason2 is not None:
+            return {
+                "lane": mission_lane,
+                "can_execute": False,
+                "reason": reason2 + "_AFTER_REFRESH",
+                "stale_rejected": True,
+                "age_ms": age_ms,
+            }
 
     if mission_lane == "browser":
         if active_snap.get("browser_available"):
@@ -116,7 +128,7 @@ def enrich_routing_constraints(
         }
     return {
         "lane": mission_lane,
-        "can_execute": bool(active_snap.get("software_available", True)),
+        "can_execute": bool(active_snap.get("software_available", False)),
         "preferred_transport": "harness.cli_anything",
         "stale_rejected": stale_rejected,
         "age_ms": age_ms,

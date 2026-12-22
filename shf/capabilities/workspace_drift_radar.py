@@ -118,7 +118,9 @@ def inspect_amf(
 
         probe = probe_amf_health_snapshot
     snap = probe()
-    age_ms = int(time.time() * 1000) - int(snap.get("captured_at_ms", 0))
+    captured = snap.get("captured_at_ms")
+    has_ts = isinstance(captured, (int, float)) and not isinstance(captured, bool)
+    age_ms = int(time.time() * 1000) - int(captured) if has_ts else None
     backends = {
         k: {
             "aggregate": v.get("aggregate", "UNKNOWN"),
@@ -132,14 +134,18 @@ def inspect_amf(
         findings.append("AMF_RUNTIME_NOT_DECLARED")
     if offline:
         findings.append("AMF_BACKEND_OFFLINE")
-    if age_ms > max_health_age_ms:
+    if age_ms is None:
+        findings.append("AMF_HEALTH_TIMESTAMP_MISSING")
+    elif age_ms < -1000:
+        findings.append("AMF_HEALTH_FROM_FUTURE")
+    elif age_ms > max_health_age_ms:
         findings.append("AMF_HEALTH_STALE")
     return {
         "backends": backends,
         "offline": offline,
         "browser_available": bool(snap.get("browser_available")),
         "software_available": bool(snap.get("software_available")),
-        "fresh": age_ms <= max_health_age_ms,
+        "fresh": age_ms is not None and -1000 <= age_ms <= max_health_age_ms,
         "findings": findings,
         "status": "HEALTHY" if not findings else "DEGRADED",
     }

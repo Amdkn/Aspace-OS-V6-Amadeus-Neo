@@ -354,7 +354,7 @@ def main() -> int:
     # T24 & GENESIS — Golden Mission 001 (10-phase integrated scenario)
     snap_live = probe_amf_health_snapshot(rt["health_urls"])
     gm_c_browser = enrich_routing_constraints("browser", snap_live)
-    gm_c_outage = enrich_routing_constraints("browser", {"browser_available": False, "software_available": True})
+    gm_c_outage = enrich_routing_constraints("browser", {"captured_at_ms": int(time.time() * 1000), "browser_available": False, "software_available": True})
     gm_id = "GENESIS-GM-001"
     marshal.create_mission(gm_id, "Connect NEO-R04 routing to live AMF backend health", lane="software")
     gm_f1 = cont.acquire_lease("gm-001", "worker-gm-1", gm_id, ttl_s=0.05)
