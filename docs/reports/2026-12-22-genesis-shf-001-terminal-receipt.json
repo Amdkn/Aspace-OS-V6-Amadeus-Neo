@@ -1,0 +1,125 @@
+{
+  "schema": "aspace.genesis-shf-001.terminal-receipt.v2",
+  "mandate": "GENESIS-SHF-001",
+  "date": "2026-12-22",
+  "actor": "claude",
+  "supersedes_claims_of": {
+    "ledger_seq_7": "003dd086aa5abf0e605f9126554a5f2af039f82cc542fa7b3527064eb17b58f2",
+    "final_fusion_receipt": "c8cf16aad01b843ad1e778270493f8d9dd21ed1dd7dbfb73364ce1bdfad918a7",
+    "corrected_claim": "workspace_drift_radar C8 -> C7 (independent cold resume proves at most C7; C8 needs a verified autonomous-maintenance receipt)"
+  },
+  "integration_target": "release/genesis-shf-001",
+  "merges": {
+    "v6": {
+      "prs": [
+        85,
+        87,
+        88,
+        90,
+        91,
+        92
+      ],
+      "release_head": "3606d163311b61f46abfaabd13736e2cbe138dc5"
+    },
+    "amf_v3": {
+      "prs": [
+        595,
+        597,
+        598
+      ],
+      "release_head": "440b2665784e20d0d565a534b4bbdaae1f3371ab"
+    },
+    "ccw": {
+      "prs": [
+        2
+      ],
+      "release_head": "2e179ab83f40211befe57e73c9de6513a10e1b31"
+    }
+  },
+  "manifest": {
+    "composition_sha256": "ff98eb486715bd28ff685fa388917037c9a81e61b1f2e4953dbd4eaf6ecac6b8",
+    "pins": {
+      "v6": "01b7cdc52b297e931b4ee5af9a062065ca60a20b",
+      "amf_v3": "440b2665784e20d0d565a534b4bbdaae1f3371ab",
+      "ccw": "2e179ab83f40211befe57e73c9de6513a10e1b31"
+    },
+    "contracts": 10
+  },
+  "security_audit": {
+    "root": {
+      "base_48f014e": 10,
+      "final": 0
+    },
+    "launcher": {
+      "base_48f014e": 32,
+      "final": 0
+    },
+    "introduced": 0,
+    "audit_script": "bun audit (unchanged, no ignore flags)",
+    "residual_advisories": [],
+    "ccw_issue_3": "closed: residual minimatch removed by range-scoped override"
+  },
+  "quota_aware_continuity": {
+    "module": "shf/quota_continuity.py",
+    "engine": "existing 5th engine (not a 6th)",
+    "tests": "QA01-QA12 12/12",
+    "overages": "never enabled"
+  },
+  "post_merge_tests": {
+    "pc_release_worktrees": "7/7",
+    "independent_linux_rebuild": "6/7; test_07 needs the live AMF daemon, which the container does not run"
+  },
+  "independent_rebuild": {
+    "environment": "Linux container, fresh clones, Python 3.13, node 22, bun",
+    "manifest_reproduced": true,
+    "tree_shas_match": true,
+    "contracts_sha256_match": "10/10",
+    "v6_suites": "33 OK (antifragility, radar, quota continuity, chaos)",
+    "ccw_bun_audit": "0 root / 0 launcher",
+    "defects_found_and_fixed": [
+      "AMF #598 POSIX zombie stop",
+      "V6 #91 chaos test paths",
+      "V6 #92 ADR checker --amf"
+    ]
+  },
+  "engine_invocable_from_amadeus": {
+    "route": "AMF gateway machine.process start/read",
+    "audit_ok": true,
+    "radar": "C7"
+  },
+  "golden_mission": {
+    "run": "20261222d",
+    "receipt_sha256": "586d375157de4d722568b4ee2e96a75c4f5fa37ebf1dca37c2487215bd584b5a",
+    "chrome_tabs_read": "counts only",
+    "catalog_contract": "SUCCEEDED",
+    "quota_handoff": "HANDED_OFF -> resumed",
+    "duplicate_rejected": true,
+    "stale_fence_rejected": true
+  },
+  "adr_ratification_readiness": {
+    "adrs": [
+      "0034",
+      "0035"
+    ],
+    "status": "Proposée (unchanged)",
+    "pc_release": {
+      "all_green": true,
+      "sha256": "13cd05bb02592e8f298e6022be6dd26774b408f1dacea90501ca0fa7820d9b3f"
+    },
+    "linux_rebuild": {
+      "all_green": true,
+      "sha256": "80f2c0f61a4488a0788c06873db1bbdf9b6df7033cd9124851d92cf09ca890e9"
+    }
+  },
+  "maturity": {
+    "amadeus.shf.workspace_drift_radar": "C7",
+    "c8_claims": []
+  },
+  "not_done_by_design": {
+    "production": "NOT_ACTIVATED",
+    "merge_to_main_and_aspace_v5_native": "NOT_ACTIVATED_REQUIRES_GO_S0",
+    "adr_ratification": "S0 act of Amadeus",
+    "running_amf_daemon": "still on its principal checkout; #597/#598 go live only after a GO S0 merge to main"
+  },
+  "sha256": "73bb33d3a9874ab18d232149b1edfd89e18d0f824236fbb7db0b028256a0ef42"
+}
