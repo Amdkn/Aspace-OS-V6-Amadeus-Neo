@@ -115,6 +115,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     amf, ccw = Path(a.amf).resolve(), Path(a.ccw).resolve()
+    # Sub-tests (e.g. the chaos suite) locate the AMF gateway through this variable;
+    # pass the checkout given on the command line so the proof runs on any machine.
+    os.environ["SHF_AMF_RELEASE"] = str(amf)
     static = _static_checks()
     router = _router_check(amf)
     af = _antifragility_check()
