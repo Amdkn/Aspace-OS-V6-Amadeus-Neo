@@ -286,6 +286,22 @@ class ContinuityStore:
     def reclaim_orphan_lease(self, resource_id: str, new_worker_id: str, mission_id: str, ttl_s: float = 30.0) -> int:
         return self.acquire_lease(resource_id, new_worker_id, mission_id, ttl_s=ttl_s)
 
+    def release_lease(self, resource_id: str, worker_id: str, fence_seq: int) -> Dict[str, Any]:
+        """Clean, fenced release: only the current holder with the current fence may release.
+
+        The fence counter is kept, so a released (or later reclaimed) resource keeps
+        rejecting the old worker's stale fence.
+        """
+        self.validate_fence(resource_id, worker_id, fence_seq)
+        with self._con() as c:
+            c.execute("BEGIN IMMEDIATE")
+            cur = c.execute(
+                "delete from leases where resource_id=? and worker_id=? and fence_seq=?",
+                (resource_id, worker_id, int(fence_seq)),
+            )
+            c.commit()
+        return {"resource_id": resource_id, "released_by": worker_id, "fence_seq": int(fence_seq), "released": cur.rowcount == 1}
+
     def save_checkpoint(
         self,
         resource_id: str,

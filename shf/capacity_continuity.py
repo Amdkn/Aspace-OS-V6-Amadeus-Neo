@@ -16,7 +16,9 @@ Maturity scale C0-C8:
   C5 Integrated & Post-Merge Verified
   C6 Invocable by AMADEUS
   C7 Recoverable after interruption (cold process discovery + invocation)
-  C8 Maintained with regression test & antifragile lesson
+  C8 Autonomously maintained: C7 + antifragile lesson + verified receipt of a real
+     autonomous maintenance (regression detected, repaired, re-verified, no human).
+     Independent cold resume alone proves at most C7.
   Only >= C7 counts as ACQUIRED.
 
 Standard library only (reuses ContinuityStore, MarshalEngine, go_gate, fleet/gh.py).
@@ -237,7 +239,7 @@ class GitHubRestAdapter:
         return json.loads(raw)
 
     def find_issue_by_marker(self, repo: str, marker: str) -> Optional[Dict[str, Any]]:
-        issues = self._call("GET", f"repos/{repo}/issues?state=all&per_page=100")
+        issues = self._call("GET", f"repos/{repo}/issues?state=all&per_page=100&sort=created&direction=desc")
         for it in issues or []:
             if "pull_request" in it:
                 continue
@@ -1218,6 +1220,7 @@ class SourceControlCapacityEngine:
         antifragile_lesson_id: Optional[str] = None,
         invoke_cwd: Optional[str | Path] = None,
         metadata: Optional[Dict[str, Any]] = None,
+        autonomous_maintenance_receipt_id: Optional[str] = None,
     ) -> Dict[str, Any]:
         probe = self._invoke_capability_probe(invoke_cmd, cwd=invoke_cwd)
         cs = self.get_changeset(changeset_id) if changeset_id else None
@@ -1228,7 +1231,15 @@ class SourceControlCapacityEngine:
         if not probe["ok"]:
             level = "C3" if is_remote_saved or is_integrated else "C2"
             status = "DEMOTED_UNINVOCABLE"
-        elif cold_recovery_verified and antifragile_lesson_id and is_integrated:
+        elif (
+            cold_recovery_verified
+            and antifragile_lesson_id
+            and is_integrated
+            and self.verify_autonomous_maintenance(autonomous_maintenance_receipt_id, capability_id)
+        ):
+            # C8 n'est pas acquis par une reprise indépendante, même avec une leçon :
+            # il faut la preuve vérifiée d'une maintenance autonome réelle (régression détectée,
+            # réparée et re-vérifiée sans humain, attestée par un vérificateur distinct).
             level = "C8"
             status = "ACQUIRED_AUTONOMOUS"
         elif cold_recovery_verified and is_integrated:
@@ -1270,6 +1281,40 @@ class SourceControlCapacityEngine:
             c.commit()
         self._sync_registry_catalog()
         return self.get_capability(capability_id)
+
+    def verify_autonomous_maintenance(self, receipt_id: Optional[str], capability_id: str) -> bool:
+        """Preuve C8 : un reçu persistant et intègre d'une maintenance autonome réelle.
+
+        Exigences (toutes) : le reçu existe et son empreinte se recalcule ; kind ==
+        'autonomous_maintenance' pour cette capacité ; une régression a été détectée
+        puis réparée, avec l'empreinte de la sonde de re-vérification ; le producteur
+        est un agent (pas 'human:') et un vérificateur distinct l'a attesté.
+        Une reprise indépendante seule ne prouve que C7.
+        """
+        if not receipt_id:
+            return False
+        rec = self.continuity.get_receipt(receipt_id)
+        if not rec:
+            return False
+        body = dict(rec["receipt"])
+        stored = body.pop("sha256", None)
+        if not stored or stored != rec["sha256"] or sha256_hex(body) != stored:
+            return False
+        produced_by = str(body.get("produced_by") or "")
+        verified_by = str(body.get("verified_by") or "")
+        if not produced_by or produced_by.startswith("human:"):
+            return False
+        if not verified_by or verified_by == produced_by:
+            return False
+        p = body.get("payload") or {}
+        return bool(
+            p.get("kind") == "autonomous_maintenance"
+            and p.get("capability_id") == capability_id
+            and p.get("regression_detected") is True
+            and p.get("repaired") is True
+            and p.get("reverify_probe_receipt_sha256")
+            and p.get("human_intervention") is False
+        )
 
     def get_capability(self, capability_id: str) -> Dict[str, Any]:
         with self._con() as c:
@@ -1377,6 +1422,7 @@ def _cli_main(argv: Optional[List[str]] = None) -> int:
     p_cv.add_argument("--capability", required=True)
     p_cv.add_argument("--cwd", default=None)
     p_cv.add_argument("--lesson-id", default=None)
+    p_cv.add_argument("--maintenance-receipt", default=None, help="Receipt id of a verified autonomous maintenance (required for C8)")
 
     args = ap.parse_args(argv)
     eng = SourceControlCapacityEngine(db_path=args.db, registry_path=args.registry)
@@ -1409,6 +1455,7 @@ def _cli_main(argv: Optional[List[str]] = None) -> int:
             antifragile_lesson_id=args.lesson_id or cap.get("antifragile_lesson_id"),
             invoke_cwd=args.cwd,
             metadata=cap.get("metadata"),
+            autonomous_maintenance_receipt_id=args.maintenance_receipt,
         )
         prov = build_w3c_prov(
             mission_id=args.mission,

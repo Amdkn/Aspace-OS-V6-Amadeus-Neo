@@ -140,12 +140,12 @@
       "name": "Workspace Drift Radar",
       "repo": "Amdkn/Aspace-OS-V6-Amadeus-Neo",
       "entrypoint": "shf/capabilities/workspace_drift_radar.py",
-      "maturity_level": "C8",
+      "maturity_level": "C7",
       "is_acquired": true,
-      "status": "ACQUIRED_AUTONOMOUS",
+      "status": "ACQUIRED_RECOVERABLE",
       "merged_sha": "96ef649389b7d2014b2f234112ed0f8709516985",
-      "invocation_receipt_sha256": "f137c91d42bfc74f6800133a5fb76a4ce0f7e179da6e4c8b79e8ff05fd9ce18b",
-      "recovery_receipt_sha256": "f137c91d42bfc74f6800133a5fb76a4ce0f7e179da6e4c8b79e8ff05fd9ce18b",
+      "invocation_receipt_sha256": "6c3bdabd66c555efefd779bc775ee2c5601355f3e86b25bbc4605032ed0794a8",
+      "recovery_receipt_sha256": "6c3bdabd66c555efefd779bc775ee2c5601355f3e86b25bbc4605032ed0794a8",
       "antifragile_lesson_id": "AF-LESSON-SHF-NARROW-FETCH-REFSPEC"
     }
   ]
