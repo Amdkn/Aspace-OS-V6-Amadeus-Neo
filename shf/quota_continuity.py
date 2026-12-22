@@ -1,4 +1,4 @@
-﻿"""Quota-aware Continuity â€” primitive du Source Control & Capacity Continuity Engine.
+"""Quota-aware Continuity â€” primitive du Source Control & Capacity Continuity Engine.
 
 Ce n'est pas un sixiÃ¨me moteur : c'est une extension du moteur de continuitÃ©
 (ContinuityStore + SourceControlCapacityEngine) et du courtier multimodÃ¨le.
